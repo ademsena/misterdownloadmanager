@@ -44,6 +44,41 @@ class BuildSaysWhatItLeftOut(unittest.TestCase):
                          f"build.py's GAPS: {gaps!r}")
 
 
+class DroppedConnectionIsRetried(unittest.TestCase):
+    """tools/contributors.py: GitHub closing one connection of the many pages a build reads (as it
+    did in this pull request's first run) is asked again, instead of a build without the
+    contributors."""
+
+    def test_remote_disconnected(self):
+        import http.client
+        sys.path.insert(0, str(HERE.parent))
+        import contributors
+        calls = []
+
+        class Answer:
+            headers: dict = {}
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self, *a):
+                return b"[]"
+
+        def urlopen(req, timeout=0):
+            calls.append(req.full_url)
+            if len(calls) < 3:
+                raise http.client.RemoteDisconnected("Remote end closed connection without response")
+            return Answer()
+
+        with mock.patch.object(contributors.urllib.request, "urlopen", urlopen), \
+                mock.patch.object(contributors.time, "sleep", lambda s: None):
+            self.assertEqual(contributors._get("https://api.github.com/x")[0], [])
+        self.assertEqual(len(calls), 3)
+
+
 class RunKeepsRowsAPartialBuildLeftOut(unittest.TestCase):
     """translate_site.py --langs de, with a made-up English build: a row the build didn't show is
     kept when the build couldn't read GitHub, and dropped when it read everything."""

@@ -171,7 +171,9 @@ NOT_BUILT = "the site of release day (--no-build reads target/site only)"
 
 def build_english(released: bool = False) -> list[str]:
     """Build the English pages into target/site; what the build couldn't read (build.py GAPS)."""
-    env = dict(os.environ, MDM_SITE_NO_STATS="1", MDM_SITE_GAPS=str(GAPS_FILE))
+    # MDM_SITE_NOT_DEPLOYED: these pages are only read, so release day's may be built on
+    # GitHub's runners too (the release workflow's site_complete_check.py).
+    env = dict(os.environ, MDM_SITE_NO_STATS="1", MDM_SITE_GAPS=str(GAPS_FILE), MDM_SITE_NOT_DEPLOYED="1")
     env.pop("MDM_SITE_RELEASED", None)
     if released:
         env["MDM_SITE_RELEASED"] = "1"

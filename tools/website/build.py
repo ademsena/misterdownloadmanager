@@ -133,9 +133,11 @@ def latest_tag_from_web() -> dict:
 # MDM_SITE_RELEASED=1: the site as it will be the day Cargo.toml's version is released (its
 # banner says "is here", every file of the release counts as published; no release is read from GitHub).
 # For a local look and for translating that day's words before it (translate_site.py); never
-# deployed: on GitHub's runners the build refuses it.
+# deployed: on GitHub's runners the build refuses it, unless MDM_SITE_NOT_DEPLOYED=1 says the
+# pages are only read (translate_site.py's English builds, as the release workflow's
+# site_complete_check.py makes them).
 RELEASE_PREVIEW = os.environ.get("MDM_SITE_RELEASED") == "1"
-if RELEASE_PREVIEW and os.environ.get("GITHUB_ACTIONS"):
+if RELEASE_PREVIEW and os.environ.get("GITHUB_ACTIONS") and os.environ.get("MDM_SITE_NOT_DEPLOYED") != "1":
     sys.exit("error: MDM_SITE_RELEASED=1 is a local preview of a release that isn't out; never deployed")
 LATEST = ({"tag_name": f"v{mdm_version.current().base}", "assets": []} if RELEASE_PREVIEW else
           github(f"repos/{REPO.split('github.com/')[1]}/releases/latest") or latest_tag_from_web())
