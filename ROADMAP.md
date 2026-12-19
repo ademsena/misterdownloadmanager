@@ -3613,12 +3613,9 @@ These ship in a later version, when they're ready.
   [#2736](https://github.com/anefzaoui/misterdownloadmanager/issues/2736))
 - ✅ Android and computers: downloads started together (a playlist's videos, a queue's files) no
   longer start beyond the free space: each one's check counts what the others on the same drive
-  still need ([#3228](https://github.com/anefzaoui/misterdownloadmanager/issues/3228), in
+  still need, and one refused for lack of space takes nothing from the others
+  ([#3228](https://github.com/anefzaoui/misterdownloadmanager/issues/3228), in
   [#2736](https://github.com/anefzaoui/misterdownloadmanager/issues/2736))
-- ✅ A download refused for a file too big for its drive is never counted by another download's
-  space check, so a small download started at the same moment on that drive is no longer refused
-  with "not enough space" too; two that each fit but not together are still caught
-  ([#2730](https://github.com/anefzaoui/misterdownloadmanager/issues/2730))
 - ✅ Android: a download added with Later isn't listed (or counted on Home) while the Download later
   sheet asks for its queue; Back cancels the add, so it no longer shows and then vanishes
   ([#2736](https://github.com/anefzaoui/misterdownloadmanager/issues/2736))
