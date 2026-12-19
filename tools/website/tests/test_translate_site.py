@@ -150,6 +150,10 @@ class NamesCheck(unittest.TestCase):
              "Windows 10과 11을 모든 종류의 PC에서 지원합니다."),
             # 윈도우 is the word "window", not the name.
             ("ko", "MDM opens a small window on Windows.", "MDM은 Windows에서 작은 윈도우를 엽니다."),
+            # "Windows" as the word, first in a sentence (#3483's run refused it in 16 languages).
+            ("fr", "Windows that stack in a corner", "Fenêtres qui s’empilent dans un coin"),
+            ("de", "<g1>Dialogs:</g1> the window was out of sight. Windows now open centred on the main window.",
+             "<g1>Dialoge:</g1> Das Fenster war nicht zu sehen. Fenster öffnen sich jetzt mittig über dem Hauptfenster."),
         ]
         for code, src, text in cases:
             with self.subTest(code=code, src=src):
@@ -165,6 +169,8 @@ class NamesCheck(unittest.TestCase):
             ("ko", "Open it in Firefox.", "Firefox(파이어폭스)에서 여세요.", "Firefox"),
             # Cyrillic letters that look Latin.
             ("ru", "MDM runs on Windows and macOS.", "MDM и МDМ работает в Windows и macOS.", "MDM"),
+            # "Windows" the name, first in a sentence too.
+            ("de", "Windows 11 and Linux are supported.", "Linux und Fenster 11 werden unterstützt.", "Windows"),
             # macOS only as a transliteration.
             ("ja", "MDM runs on macOS.", "MDMはマックOSで動作します。", "macOS"),
         ]

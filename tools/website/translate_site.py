@@ -320,12 +320,30 @@ LOOKALIKE = str.maketrans("АВЕКМНОРСТХаеорсхіІјЈѕЅΑΒΕ�
                           "ABEKMHOPCTXaeopcxiIjJsSABEHIKMNOPTXYZoa")
 
 
+# Kept names that are also English words: one that starts a sentence and goes on with a small
+# letter ("Windows now open centred", "Windows that stack in a corner") may be the word, which a
+# translation rightly translates; anywhere else it is the name.
+WORD_NAMES = {"Windows", "Edge", "Brave", "Opera", "Metal", "Metro", "Emerald", "Aqua", "Luna", "Prism",
+              "Safari"}
+
+
+def names_in(name: str, src: str) -> int:
+    """How many times `src` names `name` for sure (WORD_NAMES: not as a sentence's first word)."""
+    hits = list(re.finditer(r"(?<![0-9A-Za-zÀ-ɏ])" + re.escape(name), src))
+    if name not in WORD_NAMES:
+        return len(hits)
+    bare = PH.sub("", src)
+    hits = list(re.finditer(r"(?<![0-9A-Za-zÀ-ɏ])" + re.escape(name), bare))
+    return sum(1 for m in hits if not (re.search(r"(?:^|[.:;!?]\s)\s*$", bare[:m.start()])
+                                       and re.match(r"\s+[a-z]", bare[m.end():])))
+
+
 def names_kept(code: str, src: str, text: str) -> str | None:
     """Why `text` doesn't keep the names `src` has (KEEP, OWN_SPELLING), or None."""
     for name in KEEP:
         written = OWN_SPELLING.get(code, {}).get(name, name)
         # Counted in the English as a word of its own: "IP" inside "ZIP" isn't the name.
-        if not re.search(r"(?<![0-9A-Za-zÀ-ɏ])" + re.escape(name), src):
+        if not names_in(name, src):
             continue
         # A longer kept name holds it ("Windows" in a name that has it): checked as that one.
         if any(name in k and k != name and k in src for k in KEEP):
@@ -573,6 +591,9 @@ def main() -> int:
     ap.add_argument("--budget", type=float, default=15.0, help="stop spending at this many dollars")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--no-build", action="store_true", help="use target/site as it is")
+    ap.add_argument("--keep-unused", action="store_true",
+                    help="drop no row: for texts of another tree translated ahead (the version bump's "
+                         "branch before it is merged), whose site lacks some of main's")
     ap.add_argument("--rereview", action="store_true",
                     help="review every existing translation in place (translate.py's reviewer and arbiter)")
     args = ap.parse_args()
@@ -614,7 +635,7 @@ def main() -> int:
                 break
         return 0
     for code in codes:
-        r = run_language(code, rows, key, spend, args.workers, False, prune=not gaps)
+        r = run_language(code, rows, key, spend, args.workers, False, prune=not gaps and not args.keep_unused)
         results.append(r)
         print(f"  {code}: {r.get('translated', 0)} translated, {r.get('failed', 0)} failed, "
               f"${spend.cost:.2f} so far", flush=True)

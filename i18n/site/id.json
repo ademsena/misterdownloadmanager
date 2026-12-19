@@ -714,6 +714,10 @@
    "source": "Don't make MDM reachable from the internet (a router's port forwarding): the remote control is made for your home network. To reach it while away, use a VPN to your home network instead (WireGuard, Tailscale): with Tailscale, choose its address in <g1>Listen on</g1>.",
    "text": "Jangan membuat MDM dapat dijangkau dari internet (penerusan port router): kontrol jarak jauh dibuat untuk jaringan rumah Anda. Untuk menjangkaunya saat jauh, gunakan VPN ke jaringan rumah Anda sebagai gantinya (WireGuard, Tailscale): dengan Tailscale, pilih alamatnya di <g1>Dengarkan di</g1>."
   },
+  "0505d808fc05b1d6": {
+   "source": "a stream whose site refuses MDM's own connection (its bot check answers its playlist with 403 or with a web page, or its first pieces with 403) and then the <g1>browser-like connection</g1> too. MDM first asks again the way a browser connects, without any setting; only if that is refused as well does yt-dlp take the video, and the download's log says why. When yt-dlp's own look-up meets Cloudflare's check and suggests impersonating a browser, MDM looks the page up once more that way.",
+   "text": "aliran yang situsnya menolak koneksi MDM sendiri (pemeriksaan bot-nya merespons daftar putarnya dengan 403 atau halaman web, atau potongan pertamanya dengan 403) dan kemudian <g1>koneksi mirip peramban</g1> juga ditolak. MDM awalnya meminta kembali seperti cara peramban terhubung, tanpa pengaturan apa pun; hanya jika itu juga ditolak, yt-dlp akan mengambil alih video tersebut, dan log unduhan akan menyatakan alasannya. Saat pencarian yt-dlp sendiri menemui pemeriksaan Cloudflare dan menyarankan untuk meniru peramban, MDM akan mencari halaman tersebut sekali lagi dengan cara itu."
+  },
   "050988a5d66f5eb1": {
    "source": "A big fixes release: YouTube and video downloads, crashes and freezes, downloads on slow disks, the Mac helper, plus a Safari extension, far more file types and a few new columns and options.",
    "text": "Rilis perbaikan besar: unduhan YouTube dan video, crash dan hang, unduhan di disk lambat, helper Mac, ditambah ekstensi Safari, lebih banyak jenis file, serta beberapa kolom dan opsi baru."
@@ -3822,6 +3826,10 @@
    "source": "Jump to the item that starts with it, in a list or a drop-down",
    "text": "Lompat ke item yang diawali dengan huruf itu, dalam daftar atau drop-down"
   },
+  "1b3f7ae4790808c5": {
+   "source": "<g1>Dialogs on a monitor with another display scale:</g1> with the laptop's screen at 125 % and a second monitor at 100 %, <g2>Options</g2>, <g3>Scheduler</g3> and the other windows opened from the main window on the 100 % monitor showed nowhere: the window was there (its button in the taskbar) but out of sight, as its place was read at the laptop's scale. Windows now open centred on the main window, on its monitor, at that monitor's scale, whatever the scales of the others; and a window that would open on no screen at all is brought onto the main window's (<g4>#1311</g4>).",
+   "text": "<g1>Kotak dialog pada monitor dengan skala tampilan berbeda:</g1> saat layar laptop berada pada 125 % dan monitor kedua pada 100 %, jendela <g2>Opsi</g2>, <g3>Penjadwal</g3>, serta jendela lain yang dibuka dari jendela utama di monitor 100 % tidak terlihat di mana pun: jendelanya ada (tombolnya ada di taskbar) tetapi berada di luar layar karena posisinya dihitung menurut skala laptop. Kini jendela terbuka di tengah jendela utama, di monitor tempat jendela utama berada, sesuai skala monitor tersebut, apa pun skala monitor lainnya; dan jendela yang tadinya akan terbuka di luar layar sama sekali kini dialihkan ke monitor jendela utama (<g4>#1311</g4>)."
+  },
   "1b3f954132679636": {
    "source": "<g1>Download File Info's errors are worded in the interface language</g1>, as the list's are.",
    "text": "<g1>Kesalahan Info file unduhan diungkapkan dalam bahasa antarmuka</g1>, seperti halnya daftar."
@@ -4169,6 +4177,10 @@
   "1d4ee2f96c724f0f": {
    "source": "A torrent: what it sends to peers, while it runs.",
    "text": "Torrent: apa yang dikirim ke rekan saat berjalan."
+  },
+  "1d52856a77709b19": {
+   "source": "<g1>Your system's copy:</g1> where MDM has a gallery-dl of its own (Windows and Linux x86-64), it uses that one, and a gallery-dl on your computer only if you pick it with <g2>Use another program...</g2> in <g3>Helpers...</g3>. On macOS and Linux on ARM, where it has none, MDM finds one on your <x4/> and in the usual package-manager folders, including Homebrew's, and your package manager keeps it up to date.",
+   "text": "<g1>Salinan di sistem Anda:</g1> jika MDM memiliki gallery-dl bawaan (Windows dan Linux x86-64), MDM akan menggunakannya, dan hanya menggunakan gallery-dl di komputer Anda jika Anda memilihnya melalui <g2>Gunakan program lain...</g2> di <g3>Pembantu...</g3>. Di macOS dan Linux pada ARM, yang tidak menyediakannya secara bawaan, MDM akan mencari salinan di <x4/> Anda dan di folder manajer paket biasa, termasuk Homebrew, dan manajer paket Anda yang akan memperbaruinya."
   },
   "1d553552662b145f": {
    "source": "<g1>Import from clipboard and Export to clipboard in Tasks</g1>: <g2>Tasks → Import → From clipboard</g2> reads copied download links or <x3/> blocks straight into <g4>Link grabber</g4> without saving a text file first, and <g5>Tasks → Export → To clipboard</g5> copies every download address in the list (one per line) to the clipboard.",
@@ -5230,10 +5242,6 @@
    "source": "Closed",
    "text": "Tertutup"
   },
-  "25178dc9fdce05ab": {
-   "source": "On Linux and macOS, MDM finds yt-dlp, ffmpeg and gallery-dl on your <x1/> and in the usual package-manager folders, including Homebrew's. A program you selected yourself takes priority, followed by MDM's own installed copy. The system copy is used when neither is present, and your package manager keeps it up to date: MDM never downloads over it on its own. If your distribution's yt-dlp or ffmpeg is old, <g2>Use MDM's own copy</g2> in Helpers downloads MDM's, which keeps itself current and is used from then on. In a Flatpak, ffmpeg comes with its runtime and MDM offers no copy of its own.",
-   "text": "Di Linux dan macOS, MDM mencari yt-dlp, ffmpeg, dan gallery-dl di <x1/> Anda serta di folder pengelola paket yang umum, termasuk Homebrew. Program yang Anda pilih sendiri akan diprioritaskan, diikuti oleh salinan terinstal milik MDM sendiri. Salinan sistem digunakan jika keduanya tidak ada, dan pengelola paket Anda menjaganya tetap terbaru: MDM tidak pernah menimpanya secara otomatis. Jika yt-dlp atau ffmpeg distribusi Anda sudah usang, <g2>Gunakan salinan MDM sendiri</g2> di Pembantu akan mengunduh versi MDM, yang selalu memperbarui dirinya sendiri dan digunakan sejak saat itu. Di Flatpak, ffmpeg disertakan bersama runtime-nya dan MDM tidak menyediakan salinannya sendiri."
-  },
   "251d114981dfc785": {
    "source": "Right-click it in the list and choose <g1>Move/Rename</g1>. See <g2>How do I rename a download, or move it to another folder?</g2>",
    "text": "Klik kanan unduhan di daftar dan pilih <g1>Pindahkan/Ganti Nama</g1>. Lihat <g2>Bagaimana cara mengganti nama unduhan, atau memindahkannya ke folder lain?</g2>"
@@ -5617,10 +5625,6 @@
   "278b137e16d025a9": {
    "source": "What the page does",
    "text": "Fungsi halaman"
-  },
-  "278efae7472c5c89": {
-   "source": "the rare streams in pieces of other kinds (Adobe's HDS, Microsoft's Smooth Streaming), and one whose key the site hands yt-dlp directly.",
-   "text": "aliran langka dalam potongan jenis lain (HDS Adobe, Smooth Streaming Microsoft), dan aliran yang kuncinya langsung diberikan situs kepada yt-dlp."
   },
   "279917f920570b70": {
    "source": "Point at the video and click <g1>Download video</g1> on MDM's button above it.",
@@ -6602,6 +6606,10 @@
    "source": "<g1>A failed download says why in MDM's log too</g1> (<x2/>), not only in its progress window: the site's name and the reason, such as yt-dlp's for a video (<g3>HTTP Error 414: URI Too Long</g3>). Addresses in the reason keep no query (<x4/>), as those often carry a sign-in token, so the log can be attached to a report as it is (<g5>#1262</g5>).",
    "text": "<g1>Unduhan yang gagal kini mencantumkan alasannya di log MDM juga</g1> (<x2/>), bukan hanya di jendela progresnya: nama situs dan alasannya, seperti dari yt-dlp untuk video (<g3>HTTP Error 414: URI Too Long</g3>). Alamat pada alasan tersebut tidak menyertakan kueri (<x4/>), karena sering kali memuat token masuk, sehingga log dapat dilampirkan ke laporan apa adanya (<g5>#1262</g5>)."
   },
+  "2f1433ed4d4be279": {
+   "source": "<g1>Use system settings</g1>, the default, takes the proxy set in Windows. <g2>No proxy/socks</g2> connects directly, around any proxy of the system's, for video pages too. <g3>Manual proxy/socks configuration</g3> takes the proxy's address and <g4>Port</g4>, a <g5>UserName</g5> and <g6>Password</g6> if it needs them, and the protocols it is for. Write a SOCKS proxy as <x7/>. <g8>Get System</g8> fills the fields in from Windows' settings, to adjust from there.",
+   "text": "Pilihan bawaan, <g1>Gunakan pengaturan sistem</g1>, memakai proksi yang diatur di Windows. <g2>Tanpa proksi/SOCKS</g2> tersambung langsung tanpa melewati proksi sistem apa pun, termasuk untuk halaman video. <g3>Konfigurasi proxy/socks manual</g3> memerlukan alamat dan <g4>Port</g4> proksi, <g5>Nama Pengguna</g5> dan <g6>Kata Sandi</g6> jika diperlukan, serta protokol yang didukungnya. Tulis proksi SOCKS sebagai <x7/>. <g8>Dapatkan sistem</g8> mengisi kolom-kolom tersebut dari pengaturan Windows agar dapat disesuaikan lebih lanjut."
+  },
   "2f165cd363bc55e2": {
    "source": "<g1>AI assistants</g1>: <x2/>, an MCP server that comes with MDM, lets Claude, Cursor, VS Code and other MCP assistants list, add, pause, resume and remove the running app's downloads and start its queue, through the automation API (<g3>how to set it up</g3>).",
    "text": "<g1>Asisten AI</g1>: <x2/>, server MCP yang disertakan dengan MDM, memungkinkan Claude, Cursor, VS Code, dan asisten MCP lainnya untuk mencantumkan, menambahkan, menjeda, melanjutkan, dan menghapus unduhan aplikasi yang sedang berjalan serta memulai antreannya, melalui API otomatisasi (<g3>cara mengaturnya</g3>)."
@@ -7506,6 +7514,10 @@
    "source": "Open <g1>Downloads → Options</g1> (or <g2>Options</g2> on the toolbar) and go to the <g3>Save to</g3> page.",
    "text": "Buka <g1>Unduhan → Opsi</g1> (atau <g2>Opsi</g2> pada toolbar) dan buka halaman <g3>Simpan ke</g3>."
   },
+  "36b3c77dc595f487": {
+   "source": "<g1>No proxy/socks</g1> connects directly, and nothing else: no proxy of the system's (Windows' settings, macOS' settings, a proxy program such as Clash or v2rayN that sets itself as the system's proxy), and none from the <x2/> / <x3/> / <x4/> variables. That holds for downloads, MDM's own requests (looking a link up, the update check, crash reports, the network check), torrents' HTTP trackers (unless Torrent settings send torrents through a SOCKS5 proxy), and video pages and image galleries: yt-dlp, gallery-dl and the ffmpeg they start are kept off every proxy too. <g5>Use proxy/socks from a browser's request…</g5> doesn't change it; it only hands over a proxy the browser really used for a download (a VPN or proxy extension's, <g6>below</g6>).",
+   "text": "<g1>Tanpa proksi/SOCKS</g1> terhubung secara langsung tanpa perantara apa pun: tanpa proksi sistem (pengaturan Windows, pengaturan macOS, program proksi seperti Clash atau v2rayN yang mengatur dirinya sebagai proksi sistem), dan tanpa proksi dari variabel <x2/> / <x3/> / <x4/>. Hal ini berlaku untuk unduhan, permintaan MDM sendiri (memeriksa tautan, pemeriksaan pembaruan, laporan crash, pemeriksaan jaringan), pelacak HTTP torrent (kecuali jika Pengaturan torrent mengarahkan torrent melalui proksi SOCKS5), serta halaman video dan galeri gambar: yt-dlp, gallery-dl, dan ffmpeg yang dijalankannya juga dijauhkan dari semua proksi. <g5>Use proxy/socks from a browser's request…</g5> tidak mengubah hal ini; opsi tersebut hanya meneruskan proksi yang benar-benar digunakan peramban untuk unduhan (milik VPN atau ekstensi proksi, <g6>di bawah</g6>)."
+  },
   "36b50b082aa81155": {
    "source": "Add a download from your phone, or from another computer at home, and watch it run on the computer where MDM is: paste a link or a magnet link, send a…",
    "text": "Tambahkan unduhan dari ponsel Anda, atau dari komputer lain di rumah, dan saksikan unduhan tersebut berjalan di komputer tempat MDM berada: tempel tautan atau tautan magnet, kirim…"
@@ -7902,6 +7914,10 @@
    "source": "Click <g1>OK</g1>.",
    "text": "Klik <g1>OK</g1>."
   },
+  "39cab6f5823e16b4": {
+   "source": "MDM on your phone: downloads that keep going in the background, video, torrents, queues and a browser, laid out for a finger. Android 8.0 or later.",
+   "text": "MDM di ponsel Anda: unduhan yang terus berjalan di latar belakang, video, torrent, antrean, dan browser yang dirancang untuk jari. Android 8.0 atau yang lebih baru."
+  },
   "39d007c214979796": {
    "source": "If you want <g1>Internet Download Manager (IDM)</g1>'s layout without its price, the free alternative is <g2>Mister Download Manager (MDM)</g2>: a free, open-source download manager for Windows 10 and 11, Linux and macOS. It looks and works like IDM, imports your IDM download list, downloaded a 1 GiB file 5.4 times faster than IDM 6.42 in <g3>our published benchmark</g3> (a loopback test, from a server on the same PC), and downloads torrents, magnet links and videos too.",
    "text": "Jika menginginkan tata letak <g1>Internet Download Manager (IDM)</g1> tanpa biayanya, alternatif gratisnya adalah <g2>Mister Download Manager (MDM)</g2>: pengelola unduhan gratis dan sumber terbuka untuk Windows 10 dan 11, Linux, serta macOS. Tampilan dan cara kerjanya mirip IDM, dapat mengimpor daftar unduhan IDM Anda, mengunduh file 1 GiB 5,4 kali lebih cepat daripada IDM 6.42 dalam <g3>tolok ukur yang kami publikasikan</g3> (uji loopback, dari server di PC yang sama), serta dapat mengunduh torrent, tautan magnet, dan video."
@@ -8257,10 +8273,6 @@
   "3cc4f48aaeb666b9": {
    "source": "Steps",
    "text": "Langkah-langkah"
-  },
-  "3ccaf5a331b1edd2": {
-   "source": "A stopped torrent keeps none of its files open: you can move, rename or delete them, or open them in another program, while it waits. When you start it again, MDM opens them where they are; a file that was moved away or deleted meanwhile is made again and its pieces downloaded again. A finished torrent that is shared (<g1>Keep sharing torrents after they finish</g1>, in Torrent settings) keeps its files open only to read them: other programs can open, copy, run, move or rename them meanwhile.",
-   "text": "Torrent yang dihentikan tidak menjaga file-nya tetap terbuka: Anda dapat memindahkan, mengganti nama, atau menghapusnya, atau membukanya di program lain, selagi menunggu. Saat Anda memulainya lagi, MDM membukanya di tempatnya; file yang dipindahkan atau dihapus sementara itu akan dibuat lagi dan bagian-bagiannya diunduh lagi. Torrent yang selesai dan dibagikan (<g1>Terus berbagi torrent setelah selesai</g1>, di Pengaturan torrent) hanya menjaga file-nya tetap terbuka untuk membacanya: program lain dapat membuka, menyalin, menjalankan, memindahkan, atau mengganti namanya sementara itu."
   },
   "3cd06de0c90d3e8f": {
    "source": "Open Tasks → Torrent settings... and tick Leave magnet links to another program, then click OK. Magnet links you click in the browser, or that other programs open, then go to your other torrent program. MDM still opens .torrent files as before, and a magnet link you paste into Add URL yourself still opens in MDM.",
@@ -8997,10 +9009,6 @@
   "42e1293edb63f891": {
    "source": "<g1>Language and dark mode</g1> — the language, dark mode, the theme and the size.",
    "text": "<g1>Bahasa dan mode gelap</g1> — bahasa, mode gelap, tema, dan ukuran antarmuka."
-  },
-  "42f13ba00e15c0ff": {
-   "source": "<g1>No proxy/socks</g1> connects directly; it is the default. <g2>Use system settings</g2> takes the proxy set in Windows. <g3>Manual proxy/socks configuration</g3> takes the proxy's address and <g4>Port</g4>, a <g5>UserName</g5> and <g6>Password</g6> if it needs them, and the protocols it is for. Write a SOCKS proxy as <x7/>. <g8>Get System</g8> fills the fields in from Windows' settings, to adjust from there.",
-   "text": "<g1>Tanpa proksi/SOCKS</g1> terhubung langsung; ini adalah pengaturan bawaan. <g2>Gunakan pengaturan sistem</g2> mengambil proksi yang diatur di Windows. <g3>Konfigurasi proksi/socks manual</g3> mengambil alamat proksi dan <g4>Port</g4>, <g5>Nama Pengguna</g5> dan <g6>Kata Sandi</g6> jika diperlukan, serta protokol yang digunakannya. Tulis proksi SOCKS sebagai <x7/>. <g8>Dapatkan sistem</g8> mengisi kolom dari pengaturan Windows, untuk disesuaikan dari sana."
   },
   "42f4f0619ff54504": {
    "source": "Tick <g1>Save every download in \"General\" category's folder</g1> and click <g2>OK</g2>.",
@@ -9877,6 +9885,10 @@
   "4995b6a8dc343fea": {
    "source": "YouTube: a video from the browser's button that failed with <g1>HTTP Error 403: Forbidden</g1> where a private window, or the same address in <g2>Add URL</g2>, downloaded it (<g3>#686</g3>). The button sends MDM the page's cookies, so a private or a members' video downloads as it plays in the browser; signed in that way, yt-dlp asks YouTube as a signed-in viewer, and YouTube refuses those more often (it wants proofs from them yt-dlp can't give): its servers answered the video's streams with 403, or the look-up with its bot check. When YouTube refuses a video that way with the cookies, MDM now looks it up once more without them, as a private window would, and downloads it from there; that video's later look-ups (a new address, another try) go without them too, and the progress window's log says which way worked. A video only signed-in viewers may watch (private, members', age-restricted) keeps the cookies, and other sites are as before.",
    "text": "YouTube: video dari tombol browser yang gagal dengan <g1>HTTP Error 403: Forbidden</g1>, padahal berhasil diunduh lewat jendela penjelajahan pribadi atau dengan memasukkan alamat yang sama ke <g2>Tambah URL</g2> (<g3>#686</g3>). Tombol tersebut mengirimkan cookie halaman ke MDM agar video pribadi atau khusus anggota dapat diunduh seperti saat diputar di browser; saat login seperti itu, yt-dlp meminta data ke YouTube sebagai penonton yang masuk log, dan YouTube lebih sering menolak permintaan ini (memerlukan bukti verifikasi yang tidak dapat disediakan yt-dlp): server YouTube merespons stream video dengan kode 403 atau menuntut pemeriksaan bot. Jika YouTube menolak video dengan cookie tersebut, MDM kini akan memproses ulang URL sekali lagi tanpa cookie, persis seperti penjelajahan pribadi, lalu mengunduhnya; pengecekan berikutnya untuk video tersebut (alamat baru atau percobaan ulang) juga dilakukan tanpa cookie, dan log jendela progres akan mencatat metode yang berhasil. Video yang memang hanya dapat ditonton setelah masuk log (pribadi, khusus anggota, pembatasan usia) tetap menggunakan cookie, dan situs lain berfungsi seperti biasa."
+  },
+  "499abfa4a832480d": {
+   "source": "Downloads can go to a folder on an SD card or a USB drive: choose it with the folder button and allow MDM to use it when Android asks. MDM keeps that permission after a restart; a folder on such a drive that was chosen before MDM could do this needs to be chosen again once. Not yet in such a folder: video downloads (they need yt-dlp and ffmpeg), torrents, moving or renaming a finished download, and <g1>Repair</g1>; and <g2>Replace existing</g2> saves a numbered copy there instead of replacing the file.",
+   "text": "Unduhan dapat disimpan ke folder di kartu SD atau drive USB: pilih foldernya dengan tombol folder dan izinkan MDM mengaksesnya saat Android memintanya. MDM mempertahankan izin tersebut setelah mulai ulang; folder di drive semacam itu yang dipilih sebelum MDM mendukung fitur ini perlu dipilih ulang sekali. Belum didukung di folder seperti itu: unduhan video (memerlukan yt-dlp dan ffmpeg), torrent, memindahkan atau mengganti nama unduhan yang sudah selesai, serta <g1>Repair</g1>; dan <g2>Replace existing</g2> akan menyimpan salinan bernomor di sana alih-alih mengganti file."
   },
   "499bdc1bfed9df4b": {
    "source": "<g1>A download too big for the drive is refused on a busy computer too</g1> (<g2>#224</g2>): before a download starts, MDM checks the drive has room for it. It gave up checking after 5 seconds (a network drive that no longer answers can hang), counted from when it asked; on a very busy computer the check could wait longer than that just to start, and a download too big for its drive started anyway. The 5 seconds now count from when the check runs, and it asks only the folder's own drive instead of listing every drive, which takes well under a millisecond. A shared network folder (<x3/>) is checked too, which it wasn't before, and a folder that doesn't exist yet is checked on the drive it will be made on.",
@@ -10882,6 +10894,10 @@
    "source": "<g1>The toolbar's buttons work again</g1>: Add URL, Add Torrent, Delete Completed, Options, Scheduler, Start Queue and the others did nothing when clicked in 0.2.3; their drop-down arrows did.",
    "text": "<g1>Tombol bilah alat berfungsi kembali</g1>: Tambah URL, Tambah Torrent, Hapus yang Selesai, Opsi, Penjadwal, Mulai Antrean, dan tombol lainnya tidak berfungsi saat diklik di versi 0.2.3; panah tarik-turunnya berfungsi."
   },
+  "5169978b1a773564": {
+   "source": "The assistant can list your downloads with their status, size, progress and speed, and filter them by status or by name. It can add an http, https, ftp or ftps address and start it or only queue it, in the folder and under the name you say. A magnet link opens <g1>Add torrent</g1> in MDM, for you to choose the files. A video's page, such as a YouTube or Vimeo video, opens MDM's <g2>Download video</g2> window instead, in the folder you said, for you to pick the quality and start it. It can pause, resume and remove downloads, deleting the files only when asked, and start the main download queue.",
+   "text": "Asisten ini dapat menampilkan daftar unduhan Anda beserta status, ukuran, kemajuan, dan kecepatannya, serta memfilternya berdasarkan status atau nama. Asisten ini dapat menambahkan alamat http, https, ftp, atau ftps dan langsung memulainya atau hanya memasukkannya ke antrean, di folder dan dengan nama yang Anda tentukan. Tautan magnet akan membuka <g1>Tambahkan torrent</g1> di MDM agar Anda dapat memilih filenya. Halaman video, seperti video YouTube atau Vimeo, akan membuka jendela <g2>Unduh video</g2> MDM di folder yang Anda tentukan, agar Anda dapat memilih kualitas dan memulainya. Asisten ini juga dapat menjeda, melanjutkan, dan menghapus unduhan, menghapus file hanya jika diminta, serta memulai antrean unduhan utama."
+  },
   "516c64704a14b921": {
    "source": "Type",
    "text": "Tipe"
@@ -11358,6 +11374,10 @@
    "source": "Click <g1>Yes</g1> to delete, or <g2>No</g2> to keep everything.",
    "text": "Klik <g1>Ya</g1> untuk menghapus, atau <g2>Tidak</g2> untuk menyimpan semuanya."
   },
+  "55729f1294769686": {
+   "source": "MDM uses the yt-dlp, ffmpeg and gallery-dl it downloads and keeps up to date, on every system where it has a copy of its own to offer. A copy that happens to be on your computer (on your <x1/>, from pip, a package manager or Homebrew) is not used on its own: an old one there would make every video fail, and MDM couldn't update it. To use yours anyway, pick it with <g2>Use another program...</g2> (below). Only where MDM has no copy of its own for your system or processor (gallery-dl on macOS and on Linux on ARM, ffmpeg in a Flatpak, which comes with its runtime) does it use the one it finds on your <x3/> and in the usual package-manager folders, which your package manager keeps up to date.",
+   "text": "MDM menggunakan yt-dlp, ffmpeg, dan gallery-dl yang diunduhnya serta selalu diperbarui, pada setiap sistem tempat tersedianya salinan sendiri. Salinan yang kebetulan ada di komputer Anda (pada <x1/> Anda, dari pip, pengelola paket, atau Homebrew) tidak digunakan secara otomatis: versi lama di sana akan membuat setiap video gagal, dan MDM tidak dapat memperbaruinya. Untuk tetap menggunakan milik Anda, pilih dengan <g2>Gunakan program lain...</g2> (di bawah). Hanya jika MDM tidak memiliki salinannya sendiri untuk sistem atau prosesor Anda (gallery-dl di macOS dan di Linux pada ARM, ffmpeg dalam Flatpak yang disertakan dengan runtime-nya), barulah MDM menggunakan versi yang ditemukannya pada <x3/> Anda dan di folder pengelola paket yang lazim, yang selalu diperbarui oleh pengelola paket Anda."
+  },
   "5574eb71be4cbc57": {
    "source": "Set Download [N] files at the same time to 1 (four is the default).",
    "text": "Atur Unduh [N] file secara bersamaan ke 1 (standarnya adalah empat)."
@@ -11365,10 +11385,6 @@
   "557accf0aacea5ac": {
    "source": "Link grabber listing the links of a page in packages, with their names, sizes and whether they are online",
    "text": "Link grabber mencantumkan tautan sebuah halaman dalam paket, dengan nama, ukuran, dan status online-nya"
-  },
-  "558472156817aafd": {
-   "source": "MDM for Android is coming with version 0.6 (Android 8.0 or later). Send a download from your computer to your phone, or control MDM from your phone's browser.",
-   "text": "MDM untuk Android akan hadir di versi 0.6 (Android 8.0 atau lebih baru). Kirim unduhan dari komputer ke ponsel Anda, atau kontrol MDM dari browser ponsel."
   },
   "5586e9c27d735100": {
    "source": "How AI assistants, agents and search tools can read misterdownloadmanager.com: every page in Markdown, llms.txt, what the site allows, its API catalog, MDM's own MCP server, and how the site's star ratings work.",
@@ -12285,6 +12301,10 @@
   "5c4e6e0ab78713c3": {
    "source": "The button over a video names its best quality. Click it and it downloads. Open its menu to pick another quality, with its size, and only a small progress window shows: MDM's main window stays where it is. On many sites it works before you press play, and it can be smaller, moved or switched off for chosen sites. See <g1>The video button</g1>.",
    "text": "Tombol di atas video menampilkan kualitas terbaiknya. Klik untuk langsung mengunduh. Buka menunya untuk memilih kualitas lain beserta ukurannya, dan hanya jendela progres kecil yang akan muncul: jendela utama MDM tetap di tempatnya. Di banyak situs, fitur ini berfungsi bahkan sebelum Anda memutar video, serta ukurannya bisa diperkecil, dipindahkan, atau dimatikan untuk situs tertentu. Lihat <g1>Tombol video</g1>."
+  },
+  "5c52df35c34c2358": {
+   "source": "\"Download this YouTube video to D:\\Videos.\" (MDM opens <g1>Download video</g1> for you to pick the quality.)",
+   "text": "\"Unduh video YouTube ini ke D:\\Videos.\" (MDM membuka <g1>Unduh video</g1> agar Anda dapat memilih kualitasnya.)"
   },
   "5c5347c29ed999a9": {
    "source": "The download list, settings, helpers for video and galleries (yt-dlp, ffmpeg, gallery-dl; the zip's own ffmpeg, in its <x1/> folder, is put there at the first start), torrent data, your <g2>theme files</g2> (<x3/>) and the logs are kept in <x4/>, not in your Windows profile.",
@@ -13657,10 +13677,6 @@
   "67023357dcafeecd": {
    "source": "Everything except downloads from YouTube; coming soon",
    "text": "Semua fitur kecuali unduhan dari YouTube; segera hadir"
-  },
-  "6705947109ff8a1b": {
-   "source": "MDM on your phone: downloads that keep going in the background, video, torrents, queues and a browser, laid out for a finger. Not released yet. Comes with 0.6.0; Android 8.0 or later.",
-   "text": "MDM di ponsel Anda: unduhan yang terus berjalan di latar belakang, video, torrent, antrean, dan browser yang dirancang untuk jari. Belum dirilis. Hadir di 0.6.0; Android 8.0 atau yang lebih baru."
   },
   "670bb10cde757ad1": {
    "source": "MDM never writes the token to its event log, crash reports, the automation API or the command line's output.",
@@ -15122,6 +15138,10 @@
    "source": "Each download keeps its file name, and its folder when that folder is on this computer: finished downloads point at their files there. A download whose folder isn't on this computer saves to its category's folder here instead (put finished files there to find them again). So does one whose folder in the file isn't one downloads may go to: a system folder, a startup folder, a network share, a name Windows keeps for devices such as <x1/>, or a path with <x2/> in it. The import window says how many go to their category's folder. The backup holds the list, not the downloaded data.",
    "text": "Setiap unduhan mempertahankan nama filenya, dan foldernya jika folder tersebut ada di komputer ini: unduhan yang selesai mengarah ke filenya di sana. Unduhan yang foldernya tidak ada di komputer ini akan disimpan ke folder kategorinya di sini (letakkan file yang sudah selesai di sana untuk menemukannya kembali). Demikian pula jika folder di dalam file bukan lokasi yang diperbolehkan untuk unduhan: folder sistem, folder startup, share jaringan, nama yang dicadangkan Windows untuk perangkat seperti <x1/>, atau jalur yang memuat <x2/>. Jendela impor menampilkan berapa banyak yang dialihkan ke folder kategorinya. Cadangan hanya menyimpan daftar, bukan data yang diunduh."
   },
+  "71bea452fe73580c": {
+   "source": "The default is <g1>Use system settings</g1> (<g2>below</g2>). In versions before 0.6.1, <g3>No proxy/socks</g3> with <g4>Use proxy/socks from a browser's request…</g4> ticked (the default) went through the system's proxy all the same; updating keeps that: such a setting is switched to <g5>Use system settings</g5> once, so nothing changes for you. Settings exported from those versions, and their download list backups, come in switched the same way. If you want direct connections, choose <g6>No proxy/socks</g6> again: it now really goes direct. The command line's <x7/> is direct the same way.",
+   "text": "Pengaturan default-nya adalah <g1>Gunakan pengaturan sistem</g1> (<g2>di bawah</g2>). Pada versi sebelum 0.6.1, opsi <g3>Tanpa proksi/SOCKS</g3> dengan <g4>Use proxy/socks from a browser's request…</g4> dicentang (default) tetap melewati proksi sistem; pembaruan akan mempertahankan hal itu: pengaturan tersebut otomatis dialihkan ke <g5>Gunakan pengaturan sistem</g5> sekali, sehingga tidak ada yang berubah bagi Anda. Pengaturan yang diekspor dari versi tersebut, serta cadangan daftar unduhannya, juga disesuaikan dengan cara yang sama saat diimpor. Jika menginginkan koneksi langsung, pilih kembali <g6>Tanpa proksi/SOCKS</g6>: sekarang koneksi benar-benar langsung. Opsi baris perintah <x7/> juga terhubung langsung dengan cara yang sama."
+  },
   "71cdb318bbd7d713": {
    "source": "<g1>Google Drive support:</g1> links now download the actual file instead of Drive's web page.",
    "text": "<g1>Dukungan Google Drive:</g1> tautan kini mengunduh file sebenarnya alih-alih halaman web Drive."
@@ -15441,10 +15461,6 @@
   "742c050cadf52aa8": {
    "source": "Send to",
    "text": "Kirim ke"
-  },
-  "743483ed1a2011f3": {
-   "source": "The assistant can list your downloads with their status, size, progress and speed, and filter them by status or by name. It can add an http, https, ftp or ftps address and start it or only queue it, in the folder and under the name you say. A magnet link opens <g1>Add torrent</g1> in MDM, for you to choose the files. It can pause, resume and remove downloads, deleting the files only when asked, and start the main download queue.",
-   "text": "Asisten dapat membuat daftar unduhan Anda dengan status, ukuran, progres, dan kecepatannya, serta memfilternya berdasarkan status atau nama. Asisten dapat menambahkan alamat http, https, ftp, atau ftps dan memulainya atau hanya mengantrekannya, di folder dan dengan nama yang Anda sebutkan. Tautan magnet membuka <g1>Tambahkan torrent</g1> di MDM, agar Anda dapat memilih file. Asisten dapat menjeda, melanjutkan, dan menghapus unduhan, menghapus file hanya jika diminta, dan memulai antrean unduhan utama."
   },
   "743dc22192909507": {
    "source": "Click Apply, then Close. Leave MDM running. Closing the main window is fine: MDM keeps going in the tray. Don't use Tasks → Exit. Make sure the computer doesn't go to sleep before the start time. Once the downloads are running, MDM keeps the computer from going to sleep by itself until they're done; the screen still turns off as usual. At the start time the queue starts on its own. In the morning, the finished files are under Finished in the categories.",
@@ -15966,10 +15982,6 @@
    "source": "<g1>Redownload</g1> downloads a file again from the start, one download at a time. A finished file stays as it is while the new copy comes in, and the new copy takes its place, under the same name, only once it is complete: if the new download fails or you stop it, you still have your file. If another program has the file open at that moment (on Windows), MDM keeps both, saves the new copy beside it with a number (<x2/>) and tells you. Torrents, videos and image galleries don't have it: a torrent's <g3>Recheck files</g3> finds and fetches its damaged pieces, and a finished gallery's <g4>Resume Download</g4> fetches the files it is missing.",
    "text": "<g1>Unduh ulang</g1> mengunduh file lagi dari awal, satu unduhan pada satu waktu. File yang sudah selesai tetap ada saat salinan baru masuk, dan salinan baru akan menggantikannya, dengan nama yang sama, hanya setelah selesai: jika unduhan baru gagal atau Anda menghentikannya, Anda tetap memiliki file Anda. Jika program lain membuka file pada saat itu (di Windows), MDM menyimpan keduanya, menyimpan salinan baru di sampingnya dengan nomor (<x2/>) dan memberi tahu Anda. Torrent, video, dan galeri gambar tidak memiliki fitur ini: <g3>Periksa ulang file</g3> pada torrent menemukan dan mengambil bagian-bagian yang rusak, dan <g4>Lanjutkan Unduhan</g4> pada galeri yang sudah selesai mengambil file yang hilang."
   },
-  "78569f9aba7d6a53": {
-   "source": "Last updated 2026-12-14 · applies to the app, the browser extension and misterdownloadmanager.com",
-   "text": "Terakhir diperbarui 2026-12-14 · berlaku untuk aplikasi, ekstensi browser, dan misterdownloadmanager.com"
-  },
   "785864276f8d6c6e": {
    "source": "<g1>No more reconnecting in waves:</g1> connections that share your line are no longer dropped as \"much slower than the other connections\" and reconnected together every few seconds. A connection was measured against the speed the first one reached while it had the line to itself, before the others opened; once the line was shared, every one of them fell under that bar. Now it is measured against its share of what the connections bring together, and one that crawls on a bad path is still replaced. Downloading a GitHub release (352 MB) on a 50 Mbit/s line, 56 to 72 reconnects became none; against a test server whose line 8 connections share, 20 became none (<g2>#896</g2>, found by <g3>@mhmdeve</g3>).",
    "text": "<g1>Tidak ada lagi penyambungan ulang massal berkala:</g1> koneksi yang berbagi saluran tidak lagi diputus karena dianggap \"jauh lebih lambat dibanding koneksi lain\" lalu disambungkan ulang bersamaan setiap beberapa detik. Sebelumnya, koneksi dibandingkan dengan kecepatan koneksi pertama saat memakai seluruh saluran sendirian sebelum koneksi lain dibuka; begitu saluran dibagi, semuanya berada di bawah batas tersebut. Kini kecepatannya dibandingkan dengan porsi rata-rata dari seluruh koneksi yang berjalan, dan koneksi yang tersendat di jalur yang buruk tetap akan diganti. Saat mengunduh rilis GitHub (352 MB) di saluran 50 Mbit/s, proses yang tadinya menyambung ulang 56 sampai 72 kali kini menjadi nol; pada server uji coba dengan 8 koneksi bersamaan, yang tadinya 20 kali kini menjadi nol (<g2>#896</g2>, ditemukan oleh <g3>@mhmdeve</g3>)."
@@ -16270,6 +16282,10 @@
    "source": "Give the video's page address to <g1>Add URL</g1> (<g2>Ctrl+N</g2>). MDM recognises video pages and opens the video window, already looking the page up.",
    "text": "Berikan alamat halaman video ke <g1>Tambah URL</g1> (<g2>Ctrl+N</g2>). MDM mengenali halaman video dan membuka jendela video, yang sudah mencari halaman tersebut."
   },
+  "7aeedfc209d773ee": {
+   "source": "MDM for Android is out as an APK (Android 8.0 or later). Send a download from your computer to your phone, or control MDM from your phone's browser.",
+   "text": "MDM untuk Android kini tersedia sebagai APK (Android 8.0 atau versi lebih baru). Kirim unduhan dari komputer ke ponsel Anda, atau kontrol MDM dari browser ponsel Anda."
+  },
   "7af5ca6faf28c4f5": {
    "source": "Translated from Italian",
    "text": "Diterjemahkan dari bahasa Italia"
@@ -16417,10 +16433,6 @@
   "7c11fce14bd94d6a": {
    "source": "Sign in one of these ways: - <g1>Sign in in the browser</g1> (Real-Debrid, AllDebrid and TorBox): MDM shows a code (<g2>Copy code</g2> copies it) and <g3>Open the page</g3> opens the service's page. Type the code there and allow MDM; the window notices on its own. - <g4>User name</g4> and <g5>Password</g5>, then <g6>Sign in</g6> (Mega-Debrid). After a few wrong passwords the service blocks the connection for some minutes. - Or paste your API token or key, then <g7>Use the token</g7>. <g8>Find my token</g8> opens the service's page that shows it. Premiumize signs in this way only.",
    "text": "Masuk dengan salah satu cara berikut: - <g1>Masuk di browser</g1> (Real-Debrid, AllDebrid, dan TorBox): MDM menampilkan kode (<g2>Salin kode</g2> untuk menyalinnya) dan <g3>Buka halaman</g3> membuka halaman layanan tersebut. Masukkan kodenya di sana dan beri izin untuk MDM; jendela akan mendeteksinya secara otomatis. - <g4>Nama pengguna</g4> dan <g5>Kata Sandi</g5>, lalu <g6>Masuk</g6> (Mega-Debrid). Setelah beberapa kali kata sandi salah, layanan akan memblokir koneksi selama beberapa menit. - Atau tempel token atau kunci API Anda, lalu <g7>Gunakan token</g7>. <g8>Temukan token saya</g8> membuka halaman layanan yang menampilkannya. Premiumize hanya mendukung cara masuk ini."
-  },
-  "7c13b99aeb6bd7c5": {
-   "source": "A playlist is listed whole, as its videos come in: the line above the list says how far it is (\"Listing the videos: 1,200 of 6,000\"). <g1>Stop listing</g1> keeps the ones listed so far, and <g2>List the rest</g2> carries on from there. If the site stops answering part-way (YouTube may, when it's asked too often), the window says after how many videos and why, and <g3>List the rest</g3> tries again from there.",
-   "text": "Daftar putar dicantumkan seluruhnya, seiring video-videonya masuk: baris di atas daftar menunjukkan seberapa jauh prosesnya (\"Mencantumkan video: 1.200 dari 6.000\"). <g1>Hentikan pencantuman</g1> menyimpan yang sudah dicantumkan sejauh ini, dan <g2>Daftar sisanya</g2> melanjutkannya dari sana. Jika situs berhenti merespons di tengah jalan (YouTube mungkin, jika terlalu sering diminta), jendela akan mengatakan setelah berapa video dan mengapa, dan <g3>Daftar sisanya</g3> mencoba lagi dari sana."
   },
   "7c1d1b5172af3e2c": {
    "source": "Delete",
@@ -18086,6 +18098,10 @@
    "source": "The Scheduler: the queues on the left with Download limits, the selected queue's Schedule tab on the right",
    "text": "Penjadwal: antrean di kiri dengan Batas unduhan, tab Jadwal antrean yang dipilih di kanan"
   },
+  "8858d08f0cee41a4": {
+   "source": "A stopped torrent keeps none of its files open: you can move, rename or delete them, or open them in another program, while it waits. When you start it again (<g1>Resume</g1>), MDM opens them where they are; a file that was moved away or deleted meanwhile is made again and its pieces downloaded again. A finished torrent that is shared (<g2>Keep sharing torrents after they finish</g2>, in Torrent settings) keeps its files open only to read them: other programs can open, copy, run, move or rename them meanwhile.",
+   "text": "Torrent yang dihentikan tidak membiarkan filenya tetap terbuka: Anda dapat memindahkan, mengganti nama, atau menghapusnya, atau membukanya di program lain selagi menunggu. Saat Anda memulainya kembali (<g1>Lanjutkan</g1>), MDM membukanya di lokasi file tersebut berada; file yang dipindahkan atau dihapus sementara itu akan dibuat kembali dan bagian-bagiannya diunduh ulang. Torrent selesai yang dibagikan (<g2>Terus berbagi torrent setelah selesai</g2>, di Pengaturan torrent) membiarkan filenya tetap terbuka hanya untuk dibaca: program lain tetap dapat membuka, menyalin, menjalankan, memindahkan, atau mengganti namanya sementara itu."
+  },
   "886265d0b60e8070": {
    "source": "<g1>How pairing proves who's who.</g1> The code is never sent over the network. Both MDMs run SPAKE2, a password-authenticated key exchange, over it: each side gets the same key only if it used the same code, and each proves it holds that key with a check over the whole exchange, which names the certificate the receiving MDM serves and the one the sending MDM saw. So someone else on the network who doesn't know the code gets one guess per try (and the tries are limited as for a typed code), and someone relaying between the two, with a certificate of its own, is found out: the check names the wrong certificate, and nothing is paired. Once paired, the sending MDM keeps the other's certificate and checks it on every connection: if it ever changes, nothing is sent and MDM says so; pair again only if you trust it. A device that moved to another address (a new DHCP lease) is found again on the network by itself, recognised by that certificate.",
    "text": "<g1>Bagaimana pemasangan membuktikan identitas.</g1> Kode tidak pernah dikirim melalui jaringan. Kedua MDM menjalankan SPAKE2, pertukaran kunci yang diautentikasi kata sandi, di atasnya: setiap sisi mendapatkan kunci yang sama hanya jika menggunakan kode yang sama, dan masing-masing membuktikan bahwa ia memegang kunci tersebut dengan pemeriksaan atas seluruh pertukaran, yang menyebutkan sertifikat yang dilayani MDM penerima dan yang dilihat MDM pengirim. Jadi, orang lain di jaringan yang tidak tahu kode mendapatkan satu tebakan per percobaan (dan percobaan dibatasi seperti untuk kode yang diketik), dan seseorang yang merelai antara keduanya, dengan sertifikatnya sendiri, akan ketahuan: pemeriksaan menyebutkan sertifikat yang salah, dan tidak ada yang dipasangkan. Setelah dipasangkan, MDM pengirim menyimpan sertifikat yang lain dan memeriksanya pada setiap koneksi: jika pernah berubah, tidak ada yang dikirim dan MDM akan memberitahukannya; pasangkan lagi hanya jika Anda mempercayainya. Perangkat yang berpindah ke alamat lain (sewa DHCP baru) ditemukan lagi di jaringan dengan sendirinya, dikenali oleh sertifikat tersebut."
@@ -19142,10 +19158,6 @@
    "source": "<g1>Whole folders in one go</g1>: FTP and web server folders, Google Drive shared folders, Hugging Face models and datasets, and GitHub releases, listed in Link grabber.",
    "text": "<g1>Seluruh isi folder sekaligus</g1>: folder FTP dan server web, folder bersama Google Drive, model dan dataset Hugging Face, serta rilis GitHub, tercantum di Link grabber."
   },
-  "90a9823a50f8a074": {
-   "source": "Sites change often, and a newer yt-dlp usually fixes a video that stopped working. Until version 0.6, MDM doesn't update yt-dlp on its own; <g1>the help</g1> shows how to get the newest one.",
-   "text": "Situs web sering berubah, dan versi yt-dlp yang lebih baru biasanya mengatasi video yang tidak bisa diunduh. Hingga versi 0.6, MDM tidak memperbarui yt-dlp secara otomatis; <g1>bantuan</g1> menjelaskan cara mendapatkan versi terbaru."
-  },
   "90b3e4ba23d3ab6b": {
    "source": "The <x1/> copy has no installer, but you can register the helper yourself. Open a command prompt in MDM's folder and run:",
    "text": "Versi <x1/> tidak memiliki penginstal, tetapi Anda dapat mendaftarkan program pembantu sendiri. Buka command prompt di folder MDM, lalu jalankan:"
@@ -19389,6 +19401,10 @@
   "924459f1594756a8": {
    "source": "Pick another folder in <g1>Download File Info</g1> and, by default, it becomes the category's folder from then on. <g2>Options → Save to</g2> shows each category's file types and folder in one place.",
    "text": "Pilih folder lain di <g1>Info file unduhan</g1> dan, secara default, folder tersebut akan menjadi folder kategori mulai saat itu. <g2>Opsi → Simpan ke</g2> menampilkan jenis file dan folder setiap kategori di satu tempat."
+  },
+  "92607f0bb5847077": {
+   "source": "Going back to an older version: MDM 0.5.2 and older can't read a list that holds something added after them (a debrid account of a service they don't know, for one). They put it aside (<x1/>) and start an empty list. This version keeps a copy of its own list that older versions never touch (<x2/>). When it starts again after an older one that couldn't read its list, it brings that list back, settings included (or, if a version in between such as 0.6.0 went on with the list after that, the list that version left), adds the downloads the older version added meanwhile, and keeps the older version's list beside it (<x3/>, the newest three). If the older version went on from an earlier copy of the list it could read, the downloads you removed there stay removed. A list from 0.6.0 had no such copy: its downloads come back from the copy the older version put aside, if that was in the last 30 days (the settings stay as they are now). A list the older version could read and went on with is kept as that version left it, with the downloads it removed still gone.",
+   "text": "Kembali ke versi yang lebih lama: MDM 0.5.2 dan versi yang lebih lama tidak dapat membaca daftar yang memuat sesuatu yang ditambahkan setelah versi tersebut (misalnya akun debrid dari layanan yang tidak dikenali). Versi tersebut akan menyisihkannya (<x1/>) dan memulai daftar kosong. Versi ini menyimpan salinan daftarnya sendiri yang tidak pernah disentuh oleh versi lama (<x2/>). Saat dimulai kembali setelah versi lama yang tidak dapat membaca daftarnya, versi ini akan memulihkan daftar tersebut, termasuk pengaturan (atau, jika versi perantara seperti 0.6.0 melanjutkan daftar setelahnya, daftar yang ditinggalkan versi tersebut), menambahkan unduhan yang ditambahkan oleh versi lama sementara itu, dan menyimpan daftar milik versi lama di sampingnya (<x3/>, tiga yang terbaru). Jika versi lama melanjutkan dari salinan daftar terdahulu yang dapat dibacanya, unduhan yang Anda hapus di sana tetap terhapus. Daftar dari 0.6.0 tidak memiliki salinan seperti itu: unduhannya dipulihkan dari salinan yang disisihkan oleh versi lama, jika itu terjadi dalam 30 hari terakhir (pengaturan tetap seperti sekarang). Daftar yang dapat dibaca dan dilanjutkan oleh versi lama akan dipertahankan sebagaimana versi tersebut meninggalkannya, dengan unduhan yang dihapusnya tetap hilang."
   },
   "92670ed7435746ae": {
    "source": "You can also paste a magnet link into <g1>Add URL</g1>, or drop a magnet link or a <x2/> file on the drop target (<g3>Tasks → Show drop target</g3>). If a torrent is already in the list (finished ones too), MDM says so instead of adding it twice. When the new <x4/> file or magnet link lists trackers the list's torrent doesn't have, <g5>Add torrent</g5> asks whether to add them: <g6>Add trackers</g6> gives them to the torrent in the list (its <g7>Trackers</g7> tab shows them and its event log says how many), <g8>Cancel</g8> leaves it as it is. A magnet link of a torrent in the list is recognised at once, without asking peers for its files. Trackers on your computer or your local network are never offered (<g9>why</g9>).",
@@ -19689,6 +19705,10 @@
   "9477ed80cbf9fa78": {
    "source": "Forum post on <g1><x2/></g1>, <x3/>",
    "text": "Postingan forum di <g1><x2/></g1>, <x3/>"
+  },
+  "947def9267fecd77": {
+   "source": "the rare streams in pieces of other kinds (Adobe's HDS, Microsoft's Smooth Streaming), and one whose key the site hands yt-dlp directly;",
+   "text": "aliran langka dalam potongan jenis lain (HDS Adobe, Smooth Streaming Microsoft), dan aliran yang kuncinya diberikan langsung oleh situs ke yt-dlp;"
   },
   "948b3826142be87f": {
    "source": "<g1>Ctrl+A</g1> selects all.",
@@ -21082,10 +21102,6 @@
    "source": "<g1>Update now finds the Linux and macOS files by either name</g1>: a release's AppImage, .deb, .rpm, .tar.gz and .dmg were named <x2/>; MDM now looks for the name without it first and still takes the older one, so Update now keeps working whichever a release uses.",
    "text": "<g1>“Perbarui sekarang” menemukan file Linux dan macOS dengan salah satu nama</g1>: AppImage, .deb, .rpm, .tar.gz, dan .dmg rilis diberi nama <x2/>; MDM sekarang mencari nama tanpa itu terlebih dahulu dan masih mengambil yang lebih lama, jadi “Perbarui sekarang” tetap berfungsi apa pun yang digunakan rilis."
   },
-  "9e5d5af3ede9886f": {
-   "source": "<g1>0.6.0</g1> <g2>33.6 MB</g2>",
-   "text": "<g1>0.6.0</g1> <g2>33.6 MB</g2>"
-  },
   "9e5d8a0e755a745b": {
    "source": "Torrents through the proxy",
    "text": "Torrent melalui proxy"
@@ -21966,6 +21982,10 @@
    "source": "Mister Download Manager for Android",
    "text": "Mister Download Manager untuk Android"
   },
+  "a51131df34d3cb90": {
+   "source": "Opens MDM's <g1>Download video</g1> window for the video on any web page, also one <x2/> doesn't know as a video's page, where you pick the quality and start it.",
+   "text": "Membuka jendela <g1>Unduh video</g1> MDM untuk video di halaman web mana pun, termasuk halaman yang tidak dikenali oleh <x2/> sebagai halaman video, tempat Anda dapat memilih kualitas dan memulainya."
+  },
   "a51b37558abe6a60": {
    "source": "The app talks to <g1>the servers you download from</g1>, to <g2>GitHub</g2> to check for updates when it starts (you can turn that off), and to GitHub again for <g3>yt-dlp and ffmpeg</g3> if you download videos.",
    "text": "Aplikasi ini berkomunikasi dengan <g1>server tempat Anda mengunduh</g1>, dengan <g2>GitHub</g2> untuk memeriksa pembaruan saat dimulai (Anda dapat mematikannya), dan dengan GitHub lagi untuk <g3>yt-dlp dan ffmpeg</g3> jika Anda mengunduh video."
@@ -22277,6 +22297,10 @@
   "a75934827acdedbf": {
    "source": "MDM uses your browser's cookies for that site, or a cookies.txt you exported. They never leave your computer.",
    "text": "MDM menggunakan cookie browser Anda untuk situs tersebut, atau file cookies.txt yang Anda ekspor. Semuanya tidak pernah keluar dari komputer Anda."
+  },
+  "a7593643017cdeb3": {
+   "source": "To start over with an empty list, quit MDM and remove <x1/> and every <x2/> beside it, <x3/> included: with any of them there, MDM brings the list back from it.",
+   "text": "Untuk memulai kembali dengan daftar kosong, keluar dari MDM lalu hapus <x1/> dan setiap <x2/> di sampingnya, termasuk <x3/>: jika salah satunya masih ada, MDM akan memulihkan daftar dari file tersebut."
   },
   "a75b7714fd1e69a2": {
    "source": "Files for Windows on ARM, 32-bit Windows 10 and Linux on ARM come with version 0.6.0. They are new files, not yet proven on every kind of computer, so please <g1>tell us how they go</g1>. See <g2>Windows, Mac and Linux</g2>.",
@@ -22665,6 +22689,10 @@
   "a9e931861de964cf": {
    "source": "Catch downloads from your browser",
    "text": "Tangkap unduhan dari browser Anda"
+  },
+  "a9f6a0ba295928e2": {
+   "source": "Sites change often, and a newer yt-dlp usually fixes a video that stopped working. MDM keeps its own yt-dlp up to date by itself; <g1>the help</g1> shows how to get the newest one at once.",
+   "text": "Situs sering kali berubah, dan versi yt-dlp yang lebih baru biasanya mengatasi masalah video yang tidak bisa diunduh. MDM otomatis memperbarui yt-dlp bawaannya; <g1>bantuan</g1> menjelaskan cara segera mendapatkan versi terbarunya."
   },
   "a9f6a1bd795629db": {
    "source": "A link to one video inside a playlist or a mix downloads just that video, not the whole list.",
@@ -23318,6 +23346,10 @@
    "source": "<g1>Pause sharing on metered connections (mobile data, hotspots)</g1> is on by default. While your connection is metered, finished torrents pause their sharing (<g2>Paused (metered)</g2> in the list), and go on once it isn't. Windows counts a phone's hotspot, mobile broadband, and a Wi-Fi or Ethernet you set as metered in its settings; Linux goes by NetworkManager; on Android, anything but Wi-Fi or Ethernet. macOS doesn't tell MDM, so nothing counts as metered there.",
    "text": "<g1>Jeda berbagi pada koneksi terukur (data seluler, hotspot)</g1> aktif secara default. Saat koneksi Anda terukur, torrent yang selesai akan menjeda proses berbagi (<g2>Dijeda (terukur)</g2> pada daftar), dan berlanjut kembali saat koneksi normal. Windows menghitung hotspot ponsel, pita lebar seluler, serta Wi-Fi atau Ethernet yang Anda tandai sebagai terukur di pengaturannya; Linux mendeteksinya melalui NetworkManager; di Android, semua koneksi selain Wi-Fi atau Ethernet dianggap terukur. macOS tidak meneruskan info ini ke MDM, sehingga tidak ada koneksi yang dianggap terukur di sana."
   },
+  "aeb7550b3421eb61": {
+   "source": "A playlist is listed whole, as its videos come in: the line above the list says how far it is (\"Listing the videos: 1,200 of 6,000\"). <g1>Stop listing</g1> keeps the ones listed so far, and <g2>List the rest</g2> carries on from there. If the site stops answering part-way (YouTube may, when it's asked too often), the window says after how many videos and why, and <g3>List the rest</g3> tries again from there. That includes a list yt-dlp ends early without an error: its warning is shown (for example \"Incomplete data received. Giving up after 3 retries\", when the site's next page never came).",
+   "text": "Daftar putar dimuat secara utuh seiring videonya masuk: baris di atas daftar menunjukkan kemajuannya (\"Mencantumkan video: 1.200 dari 6.000\"). <g1>Hentikan pencantuman</g1> menyimpan video yang sudah terdaftar sejauh ini, dan <g2>Daftar sisanya</g2> melanjutkan dari titik tersebut. Jika situs berhenti merespons di tengah proses (YouTube mungkin melakukannya jika diminta terlalu sering), jendela akan menampilkan setelah berapa video dan alasannya, lalu <g3>Daftar sisanya</g3> akan mencoba lagi dari titik tersebut. Ini mencakup daftar yang diakhiri lebih awal oleh yt-dlp tanpa pesan kesalahan: peringatannya akan ditampilkan (misalnya \"Incomplete data received. Giving up after 3 retries\", saat halaman situs berikutnya tidak pernah muncul)."
+  },
   "aeb93f94d6804680": {
    "source": "Downloads that wait their turn",
    "text": "Unduhan yang menunggu giliran"
@@ -23569,10 +23601,6 @@
   "b0c0ef4ee0008226": {
    "source": "— FTP secured with TLS from the start of the session (explicit FTPS, <x1/>, usually port 21). Use it when the server says it supports TLS.",
    "text": "— FTP yang diamankan dengan TLS sejak awal sesi (FTPS eksplisit, <x1/>, biasanya menggunakan port 21). Gunakan opsi ini jika server menyatakan mendukung TLS."
-  },
-  "b0c48cfa88a9866d": {
-   "source": "<g1>Your system's copy:</g1> on Linux and macOS, MDM finds a gallery-dl on your <x2/> and in the usual package-manager folders, including Homebrew's, as it does yt-dlp. A program you chose yourself comes first, then MDM's own copy; the system's is used when neither is there, and your package manager keeps it up to date. If yours is too old for a site, <g3>Use MDM's own copy</g3> in <g4>Helpers...</g4> downloads MDM's (Windows and Linux x86-64), used from then on.",
-   "text": "<g1>Salinan sistem Anda:</g1> di Linux dan macOS, MDM menemukan gallery-dl di <x2/> Anda dan di folder manajer paket biasa, termasuk Homebrew, seperti halnya yt-dlp. Program yang Anda pilih sendiri didahulukan, lalu salinan MDM sendiri; salinan sistem digunakan jika keduanya tidak ada, dan manajer paket Anda menjaganya tetap mutakhir. Jika versi Anda terlalu lama untuk suatu situs, <g3>Gunakan salinan MDM sendiri</g3> di <g4>Pembantu...</g4> akan mengunduh salinan MDM (Windows dan Linux x86-64), yang akan digunakan mulai saat itu."
   },
   "b0c69399ed328758": {
    "source": "<g1>Claude Desktop</g1>: <g2>Settings → Developer → Edit Config</g2> opens <x3/>. Add the server, then restart Claude Desktop:",
@@ -25394,6 +25422,10 @@
    "source": "<g1>A whole playlist or channel</g1> — every video, one quality, numbered names.",
    "text": "<g1>Seluruh daftar putar atau channel</g1> — semua video, satu kualitas, nama berpenomoran."
   },
+  "bd643c046de4a916": {
+   "source": "Last updated <x1/> · applies to the app, the browser extension and misterdownloadmanager.com",
+   "text": "Terakhir diperbarui <x1/> · berlaku untuk aplikasi, ekstensi browser, dan misterdownloadmanager.com"
+  },
   "bd6e46ff15f9ded8": {
    "source": "There, MDM connects itself to your browsers at each start, has its tray icon, follows the system's light or dark look and uses the system's fonts and ffmpeg. Running downloads show their progress on MDM's icon, as on the Windows taskbar: in the macOS Dock, and in Linux docks that can show it (Ubuntu Dock, Dash to Dock, KDE Plasma's task manager). The Mac app isn't notarized by Apple yet, so macOS asks before its first start: right-click it and choose <g1>Open</g1> (on macOS 15 and later, <g2>System Settings → Privacy &amp; Security → Open Anyway</g2>). A <x3/> or <x4/> update opens in the system's installer. A few parts work only on Windows, and the help says so where it matters.",
    "text": "MDM akan terhubung ke peramban Anda setiap kali dimulai, memiliki ikon di baki sistem, mengikuti tampilan terang atau gelap sistem, serta menggunakan fon dan ffmpeg sistem. Unduhan yang sedang berjalan menampilkan progresnya pada ikon MDM, seperti pada bilah tugas Windows: di Dock macOS, dan di dok Linux yang dapat menampilkannya (Ubuntu Dock, Dash to Dock, pengelola tugas KDE Plasma). Aplikasi Mac belum disahkan oleh Apple, jadi macOS akan bertanya sebelum dijalankan pertama kali: klik kanan dan pilih <g1>Buka</g1> (di macOS 15 dan yang lebih baru, <g2>Pengaturan Sistem → Privasi &amp; Keamanan → Tetap Buka</g2>). Pembaruan <x3/> atau <x4/> akan terbuka di penginstal sistem. Beberapa bagian hanya berfungsi di Windows, dan bantuan akan menjelaskannya di bagian yang relevan."
@@ -25981,10 +26013,6 @@
   "c27329c2429bd994": {
    "source": "<g1>A file name you type that is too long for its folder is caught as you type it</g1> (<g2>#1102</g2>): in <g3>Download video</g3>'s File name, <g4>Download File Info</g4>'s Save As and a download's <g5>Rename</g5>, the box turns red and says how much to shorten, and Download Now or Start Download waits until it fits, instead of the download failing at 0%. A download that already failed at 0% that way takes its new name from <g6>Rename</g6> when it is resumed. Thanks to <g7>@LiemFrans</g7>.",
    "text": "<g1>Nama file yang Anda ketikkan dan terlalu panjang untuk foldernya terdeteksi saat diketik</g1> (<g2>#1102</g2>): pada Nama file di <g3>Unduh video</g3>, Simpan Sebagai di <g4>Info file unduhan</g4>, serta <g5>Ubah nama</g5> pada unduhan, kotak teks akan memerah dan menampilkan berapa banyak karakter yang perlu dikurangi, dan Unduh sekarang atau Mulai Unduhan akan menunggu hingga panjangnya sesuai, alih-alih unduhan gagal di 0%. Unduhan yang terlanjur gagal di 0% akibat masalah ini akan memakai nama baru dari <g6>Ubah nama</g6> saat dilanjutkan. Terima kasih kepada <g7>@LiemFrans</g7>."
-  },
-  "c279eeb475517cdc": {
-   "source": "<g1>No proxy/socks</g1> connects directly. This is the default. Chosen here (clicked, or with <g2>Use proxy/socks from a browser's request…</g2> unticked while it's on), video pages and image galleries connect directly too: yt-dlp and gallery-dl are kept off Windows' proxy and the <x3/> / <x4/> / <x5/> variables. Left at the default, they follow the system's settings, as downloads do (below). When the browser used no proxy for a download, and <g6>No proxy/socks</g6> is chosen, MDM uses Windows' proxy settings, as browsers do.",
-   "text": "<g1>Tanpa proksi/SOCKS</g1> menyambung secara langsung. Ini adalah setelan default. Jika dipilih di sini (diklik, atau dengan <g2>Use proxy/socks from a browser's request…</g2> tidak dicentang saat aktif), halaman video dan galeri gambar juga terhubung langsung: yt-dlp dan gallery-dl tidak menggunakan proksi Windows serta variabel <x3/> / <x4/> / <x5/>. Jika dibiarkan default, keduanya mengikuti pengaturan sistem, seperti halnya unduhan (di bawah). Ketika browser tidak menggunakan proksi untuk suatu unduhan, dan <g6>Tanpa proksi/SOCKS</g6> dipilih, MDM menggunakan pengaturan proksi Windows, sebagaimana browser melakukannya."
   },
   "c27c225c710cb53f": {
    "source": "Windows <g1>10 and 11 · x64, ARM64 and 32-bit</g1>",
@@ -27054,6 +27082,10 @@
    "source": "Zip preview listing the files inside a ZIP on its server, with their file name, packed size, size and date, the first three ticked, and OK and Cancel buttons",
    "text": "Pratinjau ZIP yang mencantumkan file di dalam ZIP di servernya, dengan nama file, ukuran terkompresi, ukuran, dan tanggalnya, tiga yang pertama dicentang, serta tombol OK dan Batal"
   },
+  "c9dab58ac51595e6": {
+   "source": "Adds an http, https, ftp or ftps address and starts it, or only queues it (into the main queue by default, or a designated queue). It can say which folder, file name and category to use, the checksum the finished file must have, in the same form as the command line's <x1/> (hex MD5, SHA-1, SHA-256, SHA-512 or CRC32, optionally named, e.g. <x2/>), and a custom Referer, User-Agent, or Cookie header. A magnet link opens <g3>Add torrent</g3> in MDM, for you to choose the files. A video's page (a YouTube, Vimeo, Dailymotion, TikTok, X, Instagram or other video, the ones the <g4>Add URL</g4> window sends to <g5>Download video</g5>) isn't saved as a file: it opens MDM's <g6><g7>Download video</g7></g6> window with the folder, file name and Referer, User-Agent or Cookie given, for you to pick the quality and start it. MDM has to run with its window for that: started with <x8/>, it says it can't.",
+   "text": "Menambahkan alamat http, https, ftp, atau ftps lalu memulainya, atau hanya memasukkannya ke antrean (ke antrean utama secara default, atau antrean tertentu). Fitur ini dapat menentukan folder, nama file, dan kategori yang digunakan, checksum yang harus dimiliki file yang selesai, dalam format yang sama seperti <x1/> baris perintah (MD5, SHA-1, SHA-256, SHA-512, atau CRC32 heksadesimal, opsional dengan nama algoritma, mis. <x2/>), serta header Referer, User-Agent, atau Cookie kustom. Tautan magnet akan membuka <g3>Tambahkan torrent</g3> di MDM agar Anda dapat memilih file. Halaman video (video YouTube, Vimeo, Dailymotion, TikTok, X, Instagram, atau video lainnya, yang biasanya dialihkan oleh jendela <g4>Tambah URL</g4> ke <g5>Unduh video</g5>) tidak disimpan sebagai file: tindakan ini membuka jendela <g6><g7>Unduh video</g7></g6> MDM beserta folder, nama file, dan Referer, User-Agent, atau Cookie yang ditentukan, agar Anda dapat memilih kualitas dan memulainya. Untuk melakukan ini, jendela MDM harus sedang berjalan: jika dijalankan dengan <x8/>, MDM akan menyatakan tidak bisa."
+  },
   "c9de754399e8b628": {
    "source": "Found a security problem? Please tell us privately first, so it can be fixed before it's public.",
    "text": "Menemukan masalah keamanan? Harap beritahukan kami secara pribadi terlebih dahulu, agar dapat diperbaiki sebelum dipublikasikan."
@@ -27926,6 +27958,10 @@
    "source": "A greyed toolbar label",
    "text": "Label bilah alat yang berwarna abu-abu"
   },
+  "cfb10172037fbf03": {
+   "source": "Last updated <x1/>",
+   "text": "Terakhir diperbarui <x1/>"
+  },
   "cfbdfbf8de96d169": {
    "source": "Build it yourself",
    "text": "Buat sendiri"
@@ -28053,6 +28089,10 @@
   "d0ba446fb5b81e81": {
    "source": "<g1>One sound track per file.</g1> The file has the language chosen, never two.",
    "text": "<g1>Satu trek suara per file.</g1> File tersebut memiliki bahasa yang dipilih, tidak pernah dua."
+  },
+  "d0bb3897cc33c4e8": {
+   "source": "<g1>The phone side is <g2>the Android app</g2>.</g1> Without it, send from one computer to another.",
+   "text": "<g1>Di ponsel, Anda memerlukan <g2>aplikasi Android</g2>.</g1> Tanpa aplikasi tersebut, kirim dari satu komputer ke komputer lain."
   },
   "d0c34ce4f6749bce": {
    "source": "Options, Downloads, with Exit MDM when all downloads finish ringed",
@@ -28933,6 +28973,10 @@
   "d6e8e0aa63b8b40e": {
    "source": "<g1>The download list's progress moves at one steady pace.</g1> While a download ran, the list redrew four times a second on its own, but every movement of the mouse over the window drew a frame too: the downloaded bytes and the % raced while the pointer moved and slowed down again when it stopped, so the list looked stuck next to it. They now change on a steady clock, four times a second, whatever the mouse does, and the list redraws as that clock ticks. The speed still changes twice a second, so it can be read (<g2>#1441</g2>; thanks to <g3>@rohan-rusho</g3>).",
    "text": "<g1>Kemajuan daftar unduhan bergerak dengan kecepatan yang stabil.</g1> Saat unduhan berjalan, daftar digambar ulang empat kali per detik secara otomatis, tetapi setiap gerakan mouse di atas jendela juga menggambar sebuah bingkai: bita yang diunduh dan persentase bertambah cepat saat kursor bergerak dan melambat lagi saat kursor berhenti, sehingga daftar tampak tersendat di sampingnya. Nilai-nilai tersebut kini diperbarui secara berkala, empat kali per detik, terlepas dari gerakan mouse, dan daftar digambar ulang mengikuti ritme tersebut. Kecepatan tetap diperbarui dua kali per detik agar mudah dibaca (<g2>#1441</g2>; terima kasih kepada <g3>@rohan-rusho</g3>)."
+  },
+  "d6f5360e73386195": {
+   "source": "A playlist's or channel's videos, one line each as they're listed: its place, length, title and address. Then how many were listed, and yt-dlp's last warning when it gave one (a list that came short says why there: yt-dlp gave up on the site's next page).",
+   "text": "Video dari daftar putar atau saluran, masing-masing satu baris sesuai urutannya: posisi, durasi, judul, dan alamat. Lalu jumlah yang terdaftar, serta peringatan terakhir dari yt-dlp jika ada (daftar yang terpotong menjelaskan alasannya di sana: yt-dlp gagal memuat halaman situs berikutnya)."
   },
   "d6f7e49bf7283d95": {
    "source": "It's for computers and Android phones: open this page on your computer to download it.",
@@ -30618,6 +30662,10 @@
    "source": "Every other option of aria2's own is accepted and left to MDM's settings; a name aria2 doesn't know is refused, as aria2 refuses it.",
    "text": "Setiap opsi lain dari aria2 diterima dan diserahkan ke pengaturan MDM; nama yang tidak dikenal aria2 ditolak, seperti aria2 menolaknya."
   },
+  "e3ead98b57025441": {
+   "source": "The older version removes from the system's keychain the passwords and keys its own list doesn't name, so after going back to it, the passwords of Sites Logins, the proxy and debrid accounts may need typing again.",
+   "text": "Versi lama menghapus kata sandi dan kunci dari rantai kunci sistem yang tidak tercantum dalam daftarnya sendiri, sehingga setelah kembali ke versi tersebut, kata sandi Login Situs, proksi, dan akun debrid mungkin perlu diketik ulang."
+  },
   "e3eba271b7c54f2e": {
    "source": "Options → Accounts",
    "text": "Opsi → Akun"
@@ -31033,10 +31081,6 @@
   "e6f6fa266306e7ff": {
    "source": "When a graphics driver draws MDM wrongly",
    "text": "Saat driver grafis merender MDM dengan salah"
-  },
-  "e6fb09616e0e3e04": {
-   "source": "<g1>The phone side comes with the Android app</g1>, which is <g2>coming with version 0.6</g2>. Until then, send from one computer to another.",
-   "text": "<g1>Sisi ponsel akan hadir melalui aplikasi Android</g1>, yang <g2>akan dirilis bersama versi 0.6</g2>. Sebelum versi tersebut hadir, Anda dapat mengirim antar-komputer."
   },
   "e700b8b592a5b4c0": {
    "source": "Free forever: no trial, no ads, no key",
@@ -31870,10 +31914,6 @@
    "source": "Safari lets an extension neither see nor stop the browser's downloads, so what works differs from the other browsers:",
    "text": "Safari tidak mengizinkan ekstensi untuk melihat maupun menghentikan unduhan browser, jadi cara kerjanya berbeda dari browser lain:"
   },
-  "ece98002476bc0b7": {
-   "source": "Last updated 2026-12-14",
-   "text": "Terakhir diperbarui 2026-12-14"
-  },
   "ece9fd24c79f10c2": {
    "source": "The windows are the ones described in this help, with the desktop's fonts, file icons and title bars:",
    "text": "Jendela-jendela adalah yang dijelaskan dalam bantuan ini, dengan font, ikon file, dan bilah judul desktop:"
@@ -32502,10 +32542,6 @@
    "source": "<g1>Proxy</g1> — <g2>As in Options</g2> (the default: <g3>Options → Proxy / Socks</g3> decides), <g4>No proxy</g4> (straight to the site, whatever Options says), or <g5>This proxy:</g5> one of its own, typed as a download's own proxy is, <x6/>, <x7/>, <x8/>, <x9/> (<x10/> to have the proxy look the site's name up). <g11>Proxy user</g11> and <g12>Password</g12> are its login, if it needs one; the password is kept with MDM's other passwords (in the system's keychain), never in the settings file as it is. This replaces switching Options back and forth, or writing a proxy auto-config script, when only some sites need a proxy.",
    "text": "<g1>Proksi</g1> — <g2>Seperti di Opsi</g2> (standar: <g3>Opsi → Proksi / Socks</g3> yang memutuskan), <g4>Tanpa proksi</g4> (langsung ke situs, apa pun yang dikatakan Opsi), atau <g5>Proksi ini:</g5> salah satu proksi sendiri, diketik seperti proksi unduhan sendiri, <x6/>, <x7/>, <x8/>, <x9/> (<x10/> agar proksi mencari nama situs). <g11>Pengguna proksi</g11> dan <g12>Kata Sandi</g12> adalah loginnya, jika diperlukan; kata sandi disimpan bersama kata sandi MDM lainnya (di rantai kunci sistem), tidak pernah di file pengaturan seperti adanya. Ini menggantikan bolak-balik mengubah Opsi, atau menulis skrip konfigurasi otomatis proksi, ketika hanya beberapa situs yang memerlukan proksi."
   },
-  "f10113695e758efd": {
-   "source": "A playlist's or channel's videos, one line each as they're listed: its place, length, title and address.",
-   "text": "Video dari daftar putar atau saluran, satu video per baris sesuai urutan yang tercantum: nomor urut, durasi, judul, dan alamat."
-  },
   "f1049590a0018070": {
    "source": "<g1>Started with the computer, MDM waits in the notification area</g1> (<g2>#226</g2>): with <g3>Options → General → Launch Mister Download Manager on startup</g3>, MDM no longer opens its window in front at every sign-in. It starts hidden, its icon in the notification area, with its downloads, queues, Scheduler and browser hand-overs running; its icon, or starting MDM again, shows the window as before. The same on Linux and macOS; where no notification area shows MDM's icon (some Linux desktops), it starts minimized, and the option's tooltip says so (it waits for one up to 30 seconds after its icon is made, its window hidden: a desktop's can come up after MDM at sign-in). The startup entry now passes <x4/> (new on the <g5>command line</g5>); an entry written by an earlier version or its installer is written again at the next start, and the installer writes the new one.",
    "text": "<g1>Mulai bersama komputer, MDM menunggu di area notifikasi</g1> (<g2>#226</g2>): dengan <g3>Opsi → Umum → Jalankan Mister Download Manager saat Windows dimulai</g3>, MDM tidak lagi membuka jendelanya di depan setiap kali masuk. MDM dimulai tersembunyi, ikonnya di area notifikasi, dengan unduhan, antrean, Penjadwal, dan serah terima peramban yang berjalan; ikonnya, atau memulai MDM lagi, menampilkan jendela seperti sebelumnya. Sama di Linux dan macOS; di mana tidak ada area notifikasi yang menampilkan ikon MDM (beberapa desktop Linux), MDM dimulai diminimalkan, dan tooltip opsi tersebut mengatakannya (MDM menunggu hingga 30 detik setelah ikonnya dibuat, jendelanya tersembunyi: desktop dapat muncul setelah MDM saat masuk). Entri startup sekarang melewati <x4/> (baru di <g5>baris perintah</g5>); entri yang ditulis oleh versi sebelumnya atau penginstalnya ditulis lagi pada startup berikutnya, dan penginstal menulis yang baru."
@@ -32621,10 +32657,6 @@
   "f1ca1210ebccd0f8": {
    "source": "Dark mode no longer draws a bright white line under the menu bar, across the whole window, in the Classic and Native themes (<g1>#379</g1>).",
    "text": "Mode gelap tidak lagi menampilkan garis putih terang di bawah bilah menu di seluruh jendela pada tema Klasik dan Sistem (<g1>#379</g1>)."
-  },
-  "f1e5fd56626cd5d4": {
-   "source": "The torrent can only write into files MDM has checked, however it starts (<g1>Download Now</g1>, <g2>Resume</g2>, the Files tab, <g3>Recheck</g3>, or when MDM opens). If a file is at one of its paths and MDM did not make it (saved there after the torrent was added, replaced while the torrent was stopped, or moved to another drive by something other than MDM), MDM asks before using it. <g4>Yes</g4> lets the torrent use the file and write into it, and MDM never deletes it; <g5>No</g5> leaves it as it is and the torrent does not start. Starting it again asks again. An empty file is asked about too (a <x6/>, or a file another program has just made and is about to write). If you replace a file while its torrent is stopped, starting the torrent adds it again on the file that is there now, so what you agreed to is what it writes to. When MDM opens, finished torrents are shared again only if their files are as MDM left them; one with a file that would need your permission is left stopped, and MDM asks nothing then.",
-   "text": "Torrent hanya dapat menulis ke file yang telah diperiksa MDM, bagaimanapun cara dimulainya (<g1>Unduh sekarang</g1>, <g2>Lanjutkan</g2>, tab File, <g3>Periksa ulang</g3>, atau saat MDM dibuka). Jika sebuah file berada di salah satu jalurnya dan MDM tidak membuatnya (disimpan di sana setelah torrent ditambahkan, diganti saat torrent dihentikan, atau dipindahkan ke drive lain oleh sesuatu selain MDM), MDM akan bertanya sebelum menggunakannya. <g4>Ya</g4> memungkinkan torrent menggunakan file dan menulis ke dalamnya, dan MDM tidak pernah menghapusnya; <g5>Tidak</g5> membiarkannya apa adanya dan torrent tidak dimulai. Memulainya lagi akan bertanya lagi. File kosong juga ditanyakan (sebuah <x6/>, atau file yang baru saja dibuat program lain dan akan ditulis). Jika Anda mengganti file saat torrentnya dihentikan, memulai torrent akan menambahkannya lagi pada file yang ada sekarang, jadi apa yang Anda setujui adalah apa yang ditulisnya. Saat MDM dibuka, torrent yang sudah selesai dibagikan lagi hanya jika filenya seperti yang ditinggalkan MDM; torrent dengan file yang memerlukan izin Anda akan dibiarkan berhenti, dan MDM tidak bertanya apa pun saat itu."
   },
   "f1ee92efff9ac821": {
    "source": "<g1>Menus on macOS and Linux</g1>: clicking a menu item did nothing (the click moved the focus to the menu's own window, which closed it first). The list's right-click menu and the toolbar's drop-downs had the same fault.",
@@ -33438,6 +33470,10 @@
    "source": "From the plain zip",
    "text": "Dari file zip biasa"
   },
+  "f8c4cbcd0e6ec49d": {
+   "source": "The torrent can only write into files MDM has checked, however it starts (<g1>Download Now</g1>, <g2>Resume</g2>, the Files tab, <g3>Recheck</g3>, or when MDM opens). If a file is at one of its paths and MDM did not make it (saved there after the torrent was added, replaced while the torrent was stopped, or moved to another drive by something other than MDM), MDM asks before using it. <g4>Yes</g4> lets the torrent use the file and write into it, and MDM never deletes it; <g5>No</g5> leaves it as it is and the torrent does not start. Starting it again asks again. An empty file is asked about too (a <x6/>, or a file another program has just made and is about to write). If you replace a file while its torrent is stopped, starting the torrent adds it again on the file that is there now, so what you agreed to is what it writes to. When MDM opens, finished torrents are shared again only if their files are as MDM left them; one with a file that would need your permission, or a file that is gone (deleted, or moved away by something other than MDM), is not shared, and MDM asks nothing then: sharing never downloads anything. <g7>Recheck</g7> shows what is missing, and <g8>Resume</g8> then downloads it. If a finished torrent finds pieces missing while it is shared, it stops and says so in its event log; <g9>Resume</g9> downloads them again.",
+   "text": "Torrent hanya dapat menulis ke file yang telah diperiksa MDM, bagaimanapun cara memulainya (<g1>Unduh sekarang</g1>, <g2>Lanjutkan</g2>, tab File, <g3>Periksa ulang</g3>, atau saat MDM dibuka). Jika ada file di salah satu jalurnya dan MDM tidak membuatnya (disimpan di sana setelah torrent ditambahkan, diganti saat torrent dihentikan, atau dipindahkan ke drive lain oleh program selain MDM), MDM akan meminta izin sebelum menggunakannya. <g4>Ya</g4> mengizinkan torrent menggunakan file tersebut dan menulis ke dalamnya, dan MDM tidak akan pernah menghapusnya; <g5>Tidak</g5> membiarkannya apa adanya dan torrent tidak akan dimulai. Memulainya kembali akan menanyakannya lagi. File kosong juga akan ditanyakan (<x6/>, atau file yang baru saja dibuat program lain dan akan segera ditulis). Jika Anda mengganti file saat torrentnya dihentikan, memulai torrent akan menambahkannya kembali pada file yang ada saat ini, sehingga apa yang Anda setujui adalah apa yang akan ditulisi. Saat MDM dibuka, torrent yang sudah selesai dibagikan kembali hanya jika filenya tetap seperti yang ditinggalkan MDM; torrent dengan file yang memerlukan izin Anda, atau file yang hilang (dihapus, atau dipindahkan oleh program selain MDM), tidak akan dibagikan, dan MDM tidak menanyakan apa pun saat itu: berbagi tidak pernah mengunduh apa pun. <g7>Periksa ulang</g7> menunjukkan apa yang hilang, dan <g8>Lanjutkan</g8> kemudian akan mengunduhnya. Jika torrent yang sudah selesai mendapati ada bagian yang hilang saat sedang dibagikan, torrent akan berhenti dan mencatatnya di log peristiwa; <g9>Lanjutkan</g9> akan mengunduhnya kembali."
+  },
   "f8e0a9e7ee529ff0": {
    "source": "Select <g1>Main download queue</g1> on the left. The <g2>Schedule</g2> tab opens.",
    "text": "Pilih <g1>Antrean unduhan utama</g1> di sebelah kiri. Tab <g2>Jadwal</g2> akan terbuka."
@@ -33629,10 +33665,6 @@
   "fa55ccb9217efbb9": {
    "source": "Replaces the programs in their folder (a portable copy's <x1/> folder is kept).",
    "text": "Mengganti program di foldernya (folder <x1/> salinan portabel tetap dipertahankan)."
-  },
-  "fa576192df4bf13c": {
-   "source": "Adds an http, https, ftp or ftps address and starts it, or only queues it (into the main queue by default, or a designated queue). It can say which folder, file name and category to use, the checksum the finished file must have, in the same form as the command line's <x1/> (hex MD5, SHA-1, SHA-256, SHA-512 or CRC32, optionally named, e.g. <x2/>), and a custom Referer, User-Agent, or Cookie header. A magnet link opens <g3>Add torrent</g3> in MDM, for you to choose the files.",
-   "text": "Menambahkan alamat http, https, ftp, atau ftps dan memulainya, atau hanya mengantrekannya (ke antrean utama secara default, atau antrean yang ditentukan). Dapat menentukan folder, nama file, dan kategori yang akan digunakan, checksum yang harus dimiliki file yang sudah selesai, dalam bentuk yang sama dengan <x1/> baris perintah (hex MD5, SHA-1, SHA-256, SHA-512, atau CRC32, opsional diberi nama, mis. <x2/>), dan header Referer, User-Agent, atau Cookie kustom. Tautan magnet membuka <g3>Tambahkan torrent</g3> di MDM, agar Anda dapat memilih file."
   },
   "fa5983ecf8199d6b": {
    "source": "<g1>macOS</g1>: open the <g2>.dmg</g2> and drag Mister Download Manager to Applications, then right-click it and choose <g3>Open</g3> the first time.",
