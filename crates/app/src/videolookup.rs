@@ -377,7 +377,8 @@ impl Lookups {
         if !context.external_subs.is_empty()
             && let Found::Video(v, _) = &mut *lock(&found)
         {
-            merge_external_subs(v, &context.external_subs);
+            let all = all_external_subs(v, &context.external_subs);
+            merge_external_subs(v, &all);
         }
         self.make_room();
         let token = mdm_ipc::random_token();
@@ -730,12 +731,49 @@ pub fn context_of(ask: &mdm_ipc::VideoLookup, cmd: &mdm_ipc::Command) -> mdm_ipc
 }
 
 /// Append browser-discovered external subtitles (`ext:0`, `ext:1`, ...) into `v.subtitles`.
+/// Every subtitle file a video has, the browser's and the ones its own stream names (`an HLS
+/// playlist's renditions`, which yt-dlp may not list): what the Subtitles list offers and what
+/// the download brings in. The order is the place each `ext:<n>` code names, so both sides must
+/// build it the same way ([`merge_external_subs`] first).
+pub(crate) fn all_external_subs(
+    v: &Video,
+    browser: &[mdm_ipc::ExternalSub],
+) -> Vec<mdm_ipc::ExternalSub> {
+    let mut out = browser.to_vec();
+    for own in mdm_tools::resolve::own_external_subs(v) {
+        if !out.iter().any(|s| s.url == own.url) {
+            out.push(own);
+        }
+    }
+    out
+}
+
 pub(crate) fn merge_external_subs(v: &mut Video, subs: &[mdm_ipc::ExternalSub]) {
+    // One line per language: a native track already stands for it (the download still brings in
+    // its biggest file, [`mdm_tools::resolve::subs_left_to_ytdlp`]), and a track a site serves
+    // twice — its own rendition and the player's, say — is one line too.
+    let mut covered: Vec<String> = v
+        .subtitles
+        .iter()
+        .filter_map(|t| match t.code.strip_prefix("ext:") {
+            None => Some(t.code.to_ascii_lowercase()),
+            Some(i) => i
+                .parse::<usize>()
+                .ok()
+                .and_then(|i| subs.get(i))
+                .map(mdm_tools::resolve::sub_group_key),
+        })
+        .collect();
     for (i, sub) in subs.iter().enumerate() {
         let code = format!("ext:{i}");
         if v.subtitles.iter().any(|t| t.code == code) {
             continue;
         }
+        let group = mdm_tools::resolve::sub_group_key(sub);
+        if covered.contains(&group) {
+            continue;
+        }
+        covered.push(group);
         let lang = sub.lang.as_deref().map(str::trim).filter(|s| !s.is_empty());
         let name_field = sub.name.as_deref().map(str::trim).filter(|s| !s.is_empty());
         let ext = sub
@@ -757,8 +795,11 @@ pub(crate) fn merge_external_subs(v: &mut Video, subs: &[mdm_ipc::ExternalSub]) 
                 &[("n", &(i + 1).to_string()), ("ext", &ext)],
             ),
         };
-        v.subtitles
-            .push(mdm_tools::resolve::Track { code, name: label });
+        v.subtitles.push(mdm_tools::resolve::Track {
+            code,
+            name: label,
+            urls: Vec::new(),
+        });
     }
 }
 
@@ -805,7 +846,7 @@ fn menu_subtitles(
             label: t.name.clone(),
             automatic: t.automatic,
         });
-        if out.len() >= 32 {
+        if out.len() >= 128 {
             break;
         }
     }
@@ -1019,6 +1060,10 @@ pub fn video_add(
             }),
         None => crate::videodlg::default_subs(&p.video, &p.choice, pref),
     };
+    // The subtitles the stream itself names are brought in with it (`ext:<n>`: the list
+    // `menu_subtitles` offered was built over the same places).
+    let mut context = p.context;
+    context.external_subs = all_external_subs(&p.video, &context.external_subs);
     Some(VideoAdd {
         page,
         selector: p.choice.selector.clone(),
@@ -1027,7 +1072,7 @@ pub fn video_add(
         size: p.choice.size,
         start_now,
         subs,
-        context: p.context,
+        context,
         remember: None,
         preloaded: Some(Preloaded {
             slot: p.info,
@@ -1088,6 +1133,17 @@ fn settle(
     let mine = found.clone();
     let reading = rt.spawn(async move {
         if let Some(v) = fast.await {
+            // What MDM's own reading of the stream found, for the log: a page whose Sound or
+            // Subtitles list comes out empty is told apart from one whose stream has neither.
+            tracing::info!(
+                "video look-up: the stream's own reading: {} format(s), languages {:?}, {} subtitle(s)",
+                v.formats.len(),
+                mdm_tools::resolve::sound_languages(&v)
+                    .iter()
+                    .map(|l| l.code.clone())
+                    .collect::<Vec<_>>(),
+                v.subtitles.len()
+            );
             let mut found = lock(&mine);
             if matches!(*found, Found::Looking) {
                 *found = Found::of(Ok(Looked::Video(v)), merge);
@@ -1105,6 +1161,31 @@ fn settle(
     let mut found = lock(found);
     if matches!(*found, Found::Looking) {
         *found = Found::of(res, merge);
+        return;
+    }
+    // MDM's own reading of the stream answered first. It sees what a playlist says, and yt-dlp
+    // sees what a page's player says (a site's subtitle tracks are there, not in the playlist):
+    // what it found of the subtitles is kept, so neither reading loses the other's.
+    if let (Found::Video(shown, _), Ok(Looked::Video(theirs))) = (&mut *found, &res) {
+        let mut added = false;
+        for t in &theirs.subtitles {
+            if !shown.subtitles.iter().any(|s| s.code == t.code) {
+                shown.subtitles.push(t.clone());
+                added = true;
+            }
+        }
+        for t in &theirs.automatic {
+            if !shown.automatic.iter().any(|s| s.code == t.code) {
+                shown.automatic.push(t.clone());
+                added = true;
+            }
+        }
+        if shown.language.is_none() {
+            shown.language = theirs.language.clone();
+        }
+        if added {
+            tracing::info!("video look-up: yt-dlp's subtitles kept beside the stream's own");
+        }
     }
 }
 
@@ -1179,7 +1260,8 @@ pub fn run(job: Job, helpers: Helpers, rt: tokio::runtime::Handle) -> std::io::R
                 }
                 async move {
                     let mut v = mdm_tools::manifest::fetch(&address, &browser, &opts).await?;
-                    merge_external_subs(&mut v, &ext);
+                    let all = all_external_subs(&v, &ext);
+                    merge_external_subs(&mut v, &all);
                     Some(v)
                 }
             };
@@ -1188,7 +1270,8 @@ pub fn run(job: Job, helpers: Helpers, rt: tokio::runtime::Handle) -> std::io::R
             settle(&found, &info, merge, &rt, fast, || {
                 let (mut res, kept) = crate::videodlg::look_up_kept(&exe, &address, &browser, &rt);
                 if let Ok(Looked::Video(v)) = &mut res {
-                    merge_external_subs(v, &external_subs);
+                    let all = all_external_subs(v, &external_subs);
+                    merge_external_subs(v, &all);
                 }
                 (res, kept)
             });
@@ -1201,6 +1284,39 @@ pub fn run(job: Job, helpers: Helpers, rt: tokio::runtime::Handle) -> std::io::R
 mod tests {
     use super::*;
     use mdm_ipc::{Command, VideoLookup, VideoPick};
+
+    /// A language is one line in the Subtitles list: a native track stands for it (the download
+    /// still fetches its biggest file), and a track served twice is one line too.
+    #[test]
+    fn one_subtitle_line_per_language() {
+        let mut v = mdm_tools::resolve::parse(
+            br#"{"title":"A film","formats":[
+            {"format_id":"video","ext":"mp4","height":720,"vcodec":"avc1","acodec":"none"},
+            {"format_id":"audio","ext":"m4a","vcodec":"none","acodec":"mp4a"}],
+            "subtitles":{"tr":[{"ext":"vtt","url":"https://cdn.test/tur.vtt"}]} }"#,
+        )
+        .unwrap();
+        let sub = |lang: &str, url: &str| mdm_ipc::ExternalSub {
+            url: url.into(),
+            lang: Some(lang.into()),
+            name: Some(lang.into()),
+            ext: Some("vtt".into()),
+            referer: None,
+            origin: None,
+        };
+        let files = vec![
+            sub("tr", "https://cdn.test/tur.vtt"),
+            sub("tr", "https://cdn.test/tur-2.vtt"),
+            sub("en", "https://cdn.test/eng.vtt"),
+        ];
+        let all = all_external_subs(&v, &files);
+        merge_external_subs(&mut v, &all);
+        let shown: Vec<&str> = v.subtitles.iter().map(|t| t.code.as_str()).collect();
+        assert_eq!(shown, ["tr", "ext:2"], "{shown:?}");
+        // What the download is asked for is the language, and it fetches both its files.
+        let chosen = mdm_tools::resolve::sub_choices(&v, "tr");
+        assert!(chosen.iter().any(|c| c.code == "tr"));
+    }
 
     #[test]
     fn browser_menu_notice_is_reserved_for_a_missing_javascript_runtime() {
@@ -2566,7 +2682,8 @@ mod tests {
                 c.cookies = Some(format!("a={idx}"));
                 let job = l.begin(&look(SRC, None, None), &c, false, now).unwrap();
                 let mut v = mdm_tools::resolve::parse(STREAM.as_bytes()).unwrap();
-                merge_external_subs(&mut v, &job.external_subs);
+                let all = all_external_subs(&v, &job.external_subs);
+                merge_external_subs(&mut v, &all);
                 *lock(&job.found) = Found::of(Ok(Looked::Video(v)), false);
 
                 let polled = l.poll(&job.token, now);
