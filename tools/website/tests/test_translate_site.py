@@ -30,8 +30,11 @@ class BuildSaysWhatItLeftOut(unittest.TestCase):
     dropping "32-bit Windows", "Thanks to" and the Android rows from every language)."""
 
     def test_gaps_without_github(self):
+        # A local build: on GitHub's runners (GITHUB_ACTIONS) build.py stops instead when it can't
+        # read the latest release, which is what a deploy must do.
         env = {k: v for k, v in os.environ.items()
-               if k not in ("MDM_SITE_RELEASED", "GITHUB_TOKEN", "GH_TOKEN", "NO_PROXY", "no_proxy")}
+               if k not in ("MDM_SITE_RELEASED", "GITHUB_TOKEN", "GH_TOKEN", "NO_PROXY", "no_proxy",
+                            "GITHUB_ACTIONS")}
         # A proxy nobody listens on: every request to GitHub fails at once, as with no network.
         env.update(HTTPS_PROXY="http://127.0.0.1:9", HTTP_PROXY="http://127.0.0.1:9",
                    https_proxy="http://127.0.0.1:9", http_proxy="http://127.0.0.1:9")
