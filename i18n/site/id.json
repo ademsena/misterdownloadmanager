@@ -58,6 +58,10 @@
    "source": "When yt-dlp, ffmpeg or gallery-dl can't be downloaded, MDM says which server it couldn't reach and why, instead of a bare \"network error\": its name wasn't found, the connection was refused or cut, it didn't answer in time, the secure connection failed (an antivirus's web filter or a proxy reading HTTPS), it turned the request away (GitHub's limit on requests from one network, 403 or 429), or the download was cut short. It also says what to do: set your proxy in <g1>Options → Proxy / Socks</g1>, try again later, or download the program yourself and choose it in <g2>Helpers → Use another program</g2>. The helpers' release lists and checksum lists, and those of <g3>Update now</g3>, now go through the proxy set in <g4>Options → Proxy / Socks</g4>, as the downloads themselves did; they went through Windows' proxy settings instead (<g5>#816</g5>).",
    "text": "Saat yt-dlp, ffmpeg, atau gallery-dl tidak dapat diunduh, MDM memberi tahu server mana yang tidak dapat dijangkau beserta alasannya, bukan sekadar \"kesalahan jaringan\": namanya tidak ditemukan, sambungan ditolak atau terputus, server tidak merespons tepat waktu, sambungan aman gagal (filter web antivirus atau proksi yang memeriksa HTTPS), permintaan ditolak (batas permintaan dari satu jaringan di GitHub, 403 atau 429), atau unduhan terhenti di tengah jalan. MDM juga memberi tahu langkah yang perlu dilakukan: atur proksi di <g1>Opsi → Proksi / Socks</g1>, coba lagi nanti, atau unduh program tersebut secara manual lalu pilih di <g2>Pembantu → Gunakan program lain</g2>. Daftar rilis dan daftar checksum pembantu, serta daftar rilis untuk <g3>Perbarui sekarang</g3>, kini melewati proksi yang diatur di <g4>Opsi → Proksi / Socks</g4>, sebagaimana unduhan file itu sendiri; sebelumnya daftar tersebut melewati pengaturan proksi Windows (<g5>#816</g5>)."
   },
+  "007953fc645d3771": {
+   "source": "<g1>A damaged download list is told at the start</g1>: when the list was cut short or couldn't be read, MDM opened an earlier copy or started empty without a word, and downloads seemed to vanish. A notice now says which it was and where the damaged file is kept.",
+   "text": "<g1>Daftar unduhan yang rusak diberitahukan saat aplikasi dimulai</g1>: saat daftar terpotong atau tidak dapat dibaca, MDM sebelumnya membuka salinan lama atau mulai dalam keadaan kosong tanpa pemberitahuan, sehingga unduhan tampak hilang. Pemberitahuan kini menginformasikan kondisi tersebut dan lokasi file yang rusak disimpan."
+  },
   "009f4ca734a52165": {
    "source": "Open Options, go to the Connection page and raise Default max. conn. number (8 by default, up to 32; up to 128 after ticking Allow more than 32 connections). Click OK. More connections help only when the server sends each one at a limited speed and allows that many from one address. For a download that is already running, change Number of connections: in its progress window, on the Speed Limiter tab.",
    "text": "Buka Opsi, buka halaman Koneksi dan naikkan Jumlah koneksi maks. default (defaultnya 8, hingga 32; hingga 128 setelah mencentang Izinkan lebih dari 32 koneksi). Klik OK. Koneksi lebih banyak hanya membantu jika server membatasi kecepatan tiap koneksi dan mengizinkan jumlah koneksi sebanyak itu dari satu alamat. Untuk unduhan yang sudah berjalan, ubah Jumlah koneksi: di jendela kemajuannya, pada tab Pembatas Kecepatan."
@@ -742,6 +746,10 @@
    "source": "Names and categories come over",
    "text": "Nama dan kategori ikut dipindahkan"
   },
+  "053293259aee031e": {
+   "source": "<g1>Videos behind a site's bot check download again</g1> (<g2>#3370</g2>): since 0.6.0 such a video failed at once with \"the playlist: the server answered 403 Forbidden\". A playlist or first pieces the site refuses to MDM's own connection are now asked again the way a browser connects; refused that way too (or with no such connection, as on Windows 7), yt-dlp downloads the video itself, as it did before 0.6.0, and the download's log says why. A look-up the site's bot check refuses is made once more as yt-dlp suggests, impersonating a browser.",
+   "text": "<g1>Video yang berada di balik pemeriksaan bot situs dapat diunduh kembali</g1> (<g2>#3370</g2>): sejak 0.6.0 video semacam itu langsung gagal dengan pesan \"the playlist: the server answered 403 Forbidden\". Daftar putar atau potongan awal yang ditolak oleh situs untuk koneksi milik MDM sendiri kini diminta ulang menggunakan cara browser tersambung; jika tetap ditolak (atau jika tidak ada koneksi tersebut, seperti di Windows 7), yt-dlp mengunduh video itu sendiri, seperti sebelum versi 0.6.0, dan log unduhan menjelaskan alasannya. Pencarian yang ditolak pemeriksaan bot situs akan dicoba sekali lagi seperti anjuran yt-dlp, dengan meniru browser."
+  },
   "0533acda9da6cbfb": {
    "source": "<g1>Help → Report a problem</g1> filled the form's System and Installed with only for a moment; they stay filled now.",
    "text": "<g1>Bantuan → Laporkan masalah</g1> mengisi kolom Sistem dan Terinstal formulir hanya sesaat; sekarang tetap terisi."
@@ -945,6 +953,10 @@
   "06963b667716f236": {
    "source": "Control your downloads from an AI assistant (MCP server)",
    "text": "Kontrol unduhan Anda dari asisten AI (server MCP)"
+  },
+  "069bab5f8e5e656f": {
+   "source": "<g1>Help: more questions in the words people search with</g1> (<g2>#3154</g2>): sequential torrent downloads, a black or blank window, Google Drive, a whole FTP folder or \"Index of\" page, Instagram and Facebook videos, and Open folder's file manager on Linux, in <g3>the how-to guides</g3>; and that MDM's own motion stops while Windows' Animation effects are off, in <g4>Keyboard shortcuts</g4>.",
+   "text": "<g1>Bantuan: lebih banyak pertanyaan dengan kata yang sering dicari</g1> (<g2>#3154</g2>): unduhan torrent berurutan, jendela hitam atau kosong, Google Drive, seluruh folder FTP atau halaman \"Index of\", video Instagram dan Facebook, serta pengelola file untuk Buka folder di Linux, di <g3>panduan petunjuk</g3>; dan animasi MDM sendiri yang berhenti saat Efek animasi Windows dimatikan, di <g4>Pintasan keyboard</g4>."
   },
   "069ec2858561531e": {
    "source": "<g1><g2>Not listed</g2></g1><g3>not stated</g3>",
@@ -1365,6 +1377,10 @@
   "095bca31538b4ab7": {
    "source": "Download only the sound (MP3, M4A, Opus, FLAC)",
    "text": "Unduh audio saja (MP3, M4A, Opus, FLAC)"
+  },
+  "096f100c7ce02929": {
+   "source": "Version 0.6.1 · free and open source · no ads, no spyware, nothing bundled. <g1>What's new</g1> · <g2>Get it safely</g2>",
+   "text": "Versi 0.6.1 · gratis dan sumber terbuka · tanpa iklan, tanpa spyware, tanpa bundel. <g1>Yang baru</g1> · <g2>Dapatkan secara aman</g2>"
   },
   "096fd3030faf74c9": {
    "source": "If a newer version is out, read what is new, and click <g1>Update now</g1>.",
@@ -2097,6 +2113,10 @@
   "0e3593bc92a84680": {
    "source": "Reading a page: an element's text ends at its own closing tag, not at a longer tag that starts the same way (a <x1/> in <x2/>) (thanks to <g3>@riyazalsodie</g3>).",
    "text": "Membaca halaman: teks suatu elemen berakhir pada tag penutupnya sendiri, bukan pada tag lebih panjang yang diawali kata yang sama (seperti <x1/> di dalam <x2/>) (terima kasih kepada <g3>@riyazalsodie</g3>)."
+  },
+  "0e37b014aecf86eb": {
+   "source": "<g1>Release preparation</g1> restores the original <x2/> if Cargo fails to update the lock file. An edit made while Cargo was running is kept and the command warns about it.",
+   "text": "<g1>Persiapan rilis</g1> memulihkan <x2/> asli jika Cargo gagal memperbarui file kunci. Perubahan yang dibuat saat Cargo berjalan tetap dipertahankan dan perintah akan menampilkan peringatan."
   },
   "0e3a6d4472043764": {
    "source": "Each link opens its own window, so you can compare and start them side by side, with the free space shown.",
@@ -3106,6 +3126,10 @@
    "source": "An unknown question or action is answered <x1/>, as is a question while the API is off (then with <x2/>, for programs to check: the error text may change). A wrong token is answered <x3/>. When MDM is already handling as many requests as it takes at once, it answers <x4/>: nothing was done, and the line can be sent again a moment later.",
    "text": "Pertanyaan atau tindakan yang tidak dikenal dijawab <x1/>, begitu pula pertanyaan saat API mati (kemudian dengan <x2/>, untuk diperiksa program: teks kesalahan dapat berubah). Token yang salah dijawab <x3/>. Ketika MDM sudah menangani permintaan sebanyak yang diperlukan sekaligus, ia menjawab <x4/>: tidak ada yang dilakukan, dan baris tersebut dapat dikirim lagi beberapa saat kemudian."
   },
+  "159aadb34017703f": {
+   "source": "<g1>Chinese: the extension's \"Take downloads from this browser\" switch no longer reads backwards</g1> (<g2>#3305</g2>): the Simplified (<x3/>) and Traditional (<x4/>) texts began with <x5/>/<x6/>, which Chinese also reads as the adverb \"from now on\", so <x7/> + 「浏览器接管下载任务」 parsed as \"from now on the browser takes the downloads\" — the opposite of the switch. They now read <x8/> and <x9/>.",
+   "text": "<g1>Bahasa Mandarin: sakelar ekstensi \"Ambil unduhan dari browser ini\" tidak lagi bermakna terbalik</g1> (<g2>#3305</g2>): teks Sederhana (<x3/>) dan Tradisional (<x4/>) diawali dengan <x5/>/<x6/>, yang dalam bahasa Mandarin juga berarti keterangan \"mulai sekarang\", sehingga <x7/> + 「浏览器接管下载任务」 terbaca sebagai \"mulai sekarang browser yang mengambil alih tugas unduhan\" — kebalikan dari fungsi sakelar tersebut. Teks kini diubah menjadi <x8/> dan <x9/>."
+  },
   "15a3eebb1d793de6": {
    "source": "Download list backup",
    "text": "Cadangan daftar unduhan"
@@ -3294,6 +3318,14 @@
    "source": "Download Mister Download Manager",
    "text": "Unduh Mister Download Manager"
   },
+  "16db990372fc482e": {
+   "source": "The real app, version 0.6.1 on Windows 11 · every screenshot on this site is unretouched.",
+   "text": "Aplikasi aslinya, versi 0.6.1 di Windows 11 · setiap tangkapan layar di situs ini tanpa diedit."
+  },
+  "16e70dc9b064034a": {
+   "source": "<g1>Downloads started together no longer outgrow the free space</g1> (<g2>#2736</g2>): each download's space check counts what the downloads already under way on the same drive still need. A playlist's videos (or a queue's files) started together each saw the whole free space, so 4 GB of videos could start with 2 GB free; now the ones that can't fit stop at once with \"not enough disk space\".",
+   "text": "<g1>Unduhan yang dimulai bersamaan tidak lagi melebihi ruang kosong</g1> (<g2>#2736</g2>): pemeriksaan ruang setiap unduhan kini memperhitungkan sisa ruang yang dibutuhkan unduhan yang sedang berjalan di drive yang sama. Video daftar putar (atau file antrean) yang dimulai bersamaan sebelumnya masing-masing melihat total ruang kosong yang sama, sehingga video 4 GB bisa mulai berjalan saat ruang kosong hanya 2 GB; sekarang unduhan yang tidak muat langsung berhenti dengan pesan \"ruang disk tidak cukup\"."
+  },
   "16eb2e3593831c87": {
    "source": "In MDM, click Add URL on the toolbar (or press Ctrl+N). The address is already filled in.",
    "text": "Di MDM, klik Tambah URL pada toolbar (atau tekan Ctrl+N). Alamatnya sudah terisi otomatis."
@@ -3341,6 +3373,10 @@
   "1777ec4563260032": {
    "source": "<g1><g2>sitemap.xml</g2></g1>: every page, in every language.",
    "text": "<g1><g2>sitemap.xml</g2></g1>: setiap halaman, dalam setiap bahasa."
+  },
+  "1780bd42696671ed": {
+   "source": "<g1>Android: Helpers no longer offers Node.js, whose install could only fail</g1> (<g2>#3359</g2>): Node.js has no build for Android, and Android runs no program an app downloads; video pages run their JavaScript with the QuickJS the app carries.",
+   "text": "<g1>Android: Pembantu tidak lagi menawarkan Node.js, yang pemasangannya pasti gagal</g1> (<g2>#3359</g2>): Node.js tidak memiliki build untuk Android, dan Android tidak dapat menjalankan program yang diunduh oleh aplikasi; halaman video menjalankan JavaScript menggunakan QuickJS bawaan aplikasi."
   },
   "1783052717b1c1fc": {
    "source": "MDM remembers the columns, their widths and the sort order. A list from an earlier version gets <g1>Save To</g1> at its end (shown), and <g2>Download duration</g2> after <g3>Time left</g3> and <g4>Average speed</g4> after it (both hidden by default); right-click any column title or open <g5>Columns...</g5> to show or hide them.",
@@ -3525,6 +3561,10 @@
   "18db0a7c3a9ac76d": {
    "source": "In one browser only, the add-on's popup has <g1>Settings → Take downloads from this browser</g1>: off, every download stays with that browser until you turn it on again.",
    "text": "Khusus untuk satu browser saja, jendela sembulan add-on memiliki opsi <g1>Pengaturan → Ambil unduhan dari browser ini</g1>: jika dinonaktifkan, setiap unduhan akan tetap ditangani oleh browser tersebut sampai Anda mengaktifkannya kembali."
+  },
+  "18de47f9420dd562": {
+   "source": "<g1>Download windows open where you last moved them</g1> (<g2>#2728</g2>): since 0.6.0 every progress window and Download complete window opened in the stack in the corner of the screen, even after you had moved the last one to the middle. Each kind of window now remembers where you last moved one and the next one opens there, kept inside the screen (a step further for each one already there), with the stack on or off, after a restart too. A kind you never moved still opens in the stack. Turning \"Stack download windows\" on or off in Options forgets those places, so one accidental drag doesn't stay for good.",
+   "text": "<g1>Jendela unduhan terbuka di posisi terakhir Anda memindahkannya</g1> (<g2>#2728</g2>): sejak 0.6.0 setiap jendela progres dan jendela Unduhan selesai terbuka secara bertumpuk di sudut layar, meski Anda sudah memindahkan jendela terakhir ke tengah. Setiap jenis jendela kini mengingat posisi terakhirnya saat dipindahkan dan jendela berikutnya terbuka di sana, tetap berada di dalam layar (sedikit bergeser untuk setiap jendela yang sudah ada), baik tumpukan aktif maupun mati, juga setelah program dimulai ulang. Jenis jendela yang belum pernah dipindahkan tetap terbuka di tumpukan. Mengaktifkan atau mematikan opsi \"Tumpuk jendela unduhan\" di Opsi akan menghapus posisi tersimpan tersebut, sehingga seretan yang tidak sengaja tidak berlaku selamanya."
   },
   "18deff7d5c448ab9": {
    "source": "Statistics: what MDM did for you",
@@ -4041,6 +4081,10 @@
   "1c52821d14f52839": {
    "source": "The category also shows in the main window's categories tree, where right-click → <g1>Properties</g1> changes it later. See <g2>Categories</g2>.",
    "text": "Kategori ini juga muncul di hierarki kategori jendela utama, tempat Anda dapat mengeklik kanan → <g1>Properti</g1> untuk mengubahnya nanti. Lihat <g2>Kategori</g2>."
+  },
+  "1c5d2fedd3f6c7f0": {
+   "source": "<g1>Videos: a stream whose key comes compressed downloads again</g1> (<g2>#3430</g2>): an encrypted HLS stream whose server sent its key compressed (gzip or deflate) stopped with \"the key is 36 bytes, not 16\". The key, and a playlist or pieces sent the same way, are now uncompressed first, as browsers and yt-dlp do.",
+   "text": "<g1>Video: aliran dengan kunci terkompresi kini dapat diunduh kembali</g1> (<g2>#3430</g2>): aliran HLS terenkripsi yang kuncinya dikirim terkompresi oleh server (gzip atau deflate) sebelumnya berhenti dengan pesan \"the key is 36 bytes, not 16\". Kunci tersebut, serta daftar putar atau potongan yang dikirim dengan cara serupa, kini didekompresi terlebih dahulu, seperti yang dilakukan browser dan yt-dlp."
   },
   "1c5f1bf427c1cf81": {
    "source": "Can it resume broken downloads?",
@@ -4774,6 +4818,10 @@
    "source": "Why does Windows Firewall ask about MDM when a torrent starts?",
    "text": "Mengapa Windows Firewall menanyakan tentang MDM saat torrent dimulai?"
   },
+  "21b6c470fba5bea4": {
+   "source": "<g1>Android: MDM is offered for Firefox's downloads again</g1> (<g2>#3233</g2>): with Firefox for Android set to use an external download manager, its list of apps for a download shows MDM once more. It had dropped MDM since MDM became a browser too.",
+   "text": "<g1>Android: MDM kembali tersedia untuk unduhan Firefox</g1> (<g2>#3248</g2>): saat Firefox untuk Android diatur untuk menggunakan pengelola unduhan eksternal, daftar aplikasinya menampilkan MDM lagi. MDM sempat hilang dari daftar tersebut sejak ikut berfungsi sebagai browser."
+  },
   "21bc1db419022796": {
    "source": "<g1>Statcounter</g1> counts visits so we know which pages people read and where they come from. Its script records the page you open, the page that linked to it, your browser, system and screen size, and your approximate location from your IP address, and sets a cookie to tell new visitors from returning ones. We see these as statistics in Statcounter's dashboard; we don't use them to identify you, and we don't sell or share them. See <g2>Statcounter's privacy policy</g2>. Blocking cookies or scripts for statcounter.com in your browser, or a content blocker, keeps you out of the count; the site works the same.",
    "text": "<g1>Statcounter</g1> menghitung kunjungan agar kami tahu halaman mana yang dibaca orang dan dari mana mereka berasal. Skripnya mencatat halaman yang Anda buka, halaman yang menautkan ke halaman itu, peramban, sistem, ukuran layar, dan perkiraan lokasi Anda berdasarkan alamat IP, serta memasang cookie untuk membedakan pengunjung baru dan pengunjung yang kembali. Kami melihat data ini sebagai statistik di dasbor Statcounter; kami tidak menggunakannya untuk mengidentifikasi Anda, menjualnya, atau membagikannya. Lihat <g2>kebijakan privasi Statcounter</g2>. Memblokir cookie atau skrip untuk statcounter.com di peramban, atau menggunakan pemblokir konten, membuat kunjungan Anda tidak dihitung; situs tetap berfungsi sama."
@@ -5233,6 +5281,10 @@
   "24f19c529a71d5ab": {
    "source": "<g1>Folders shared with your account only.</g1> Sign in to Google in your browser, right-click the folder's link there and choose <g2>Download with Mister Download Manager</g2>: the browser add-on passes your Google sign-in with it, and MDM uses it for the folder's pages and its files, on Google Drive only. Pasted without one, the folder's row says <g3>Needs a sign-in</g3>.",
    "text": "<g1>Folder yang hanya dibagikan dengan akun Anda.</g1> Masuk ke Google di browser Anda, klik kanan tautan folder di sana dan pilih <g2>Unduh dengan Mister Download Manager</g2>: add-on browser meneruskan masuk Google Anda bersamanya, dan MDM menggunakannya untuk halaman folder dan file-nya, hanya di Google Drive. Jika ditempel tanpa itu, baris folder akan bertuliskan <g3>Memerlukan masuk</g3>."
+  },
+  "24f9267bc040c7c7": {
+   "source": "<g1>\"No proxy/socks\" connects directly</g1> (<g2>discussion #3214</g2>, <g3>#2730</g3>): with \"Use proxy/socks from a browser's request if there are download errors\" ticked, as it is by default, choosing No proxy/socks still sent downloads through the system's proxy. No proxy/socks now goes directly for everything: downloads, MDM's own requests (crash reports too), torrents' HTTP trackers, and video pages and galleries (yt-dlp, gallery-dl and the ffmpeg they start), never through the system's proxy or the <x4/> / <x5/> / <x6/> variables. The default is now <g7>Use system settings</g7>, which is how the old default behaved: updating switches a No proxy/socks that went through the system's proxy to Use system settings once (settings exported from an earlier version too), so nothing changes for you. If you want direct connections, choose No proxy/socks again.",
+   "text": "<g1>\"Tanpa proksi/SOCKS\" tersambung langsung</g1> (<g2>diskusi #3214</g2>, <g3>#2730</g3>): jika opsi \"Gunakan proksi/SOCKS dari permintaan browser jika terjadi kesalahan unduhan\" dicentang (aktif secara default), memilih Tanpa proksi/SOCKS sebelumnya tetap menyalurkan unduhan melalui proksi sistem. Tanpa proksi/SOCKS kini menghubungkan langsung untuk semuanya: unduhan, permintaan MDM sendiri (termasuk laporan crash), tracker HTTP torrent, serta halaman video dan galeri (yt-dlp, gallery-dl, dan ffmpeg yang dipanggil), tanpa melalui proksi sistem atau variabel <x4/> / <x5/> / <x6/>. Pilihan default kini adalah <g7>Gunakan pengaturan sistem</g7>, yang perilakunya sama seperti default lama: pembaruan akan mengalihkan pilihan Tanpa proksi/SOCKS yang melewati proksi sistem ke Gunakan pengaturan sistem satu kali (termasuk pengaturan yang diekspor dari versi sebelumnya), sehingga tidak ada yang berubah bagi Anda. Jika Anda ingin koneksi langsung, pilih kembali Tanpa proksi/SOCKS."
   },
   "24fd327a01fbb7a5": {
    "source": "An old torrent whose trackers went quiet can sit at zero peers. Turn on <g1>Add the trackers of this public list to public torrents</g1> in <g2>Tasks → Torrent settings...</g2>, and your public torrents, those already in your list and each one you add, also ask the trackers of <g3>ngosang/trackerslist</g3>'s best list, or of a list at an address you choose. MDM fetches the list once a day, through your proxy and network adapter, and keeps the last good copy, so adding a torrent never waits for it. Private torrents never get them: they may only ask their own trackers. The command line's <x4/> follows the same switch.",
@@ -5981,6 +6033,10 @@
   "2a6ff2c6c070bf78": {
    "source": "MDM comes with an MCP server, misterdownloadmanager-mcp, so an AI assistant that supports MCP (Claude Desktop, Claude Code, Cursor, VS Code and others) can…",
    "text": "MDM dilengkapi dengan server MCP, misterdownloadmanager-mcp, sehingga asisten AI yang mendukung MCP (Claude Desktop, Claude Code, Cursor, VS Code, dan lainnya) dapat…"
+  },
+  "2a719db4156973b5": {
+   "source": "<g1>Mister Download Manager 0.6.1</g1><g2>The free IDM alternative</g2>",
+   "text": "<g1>Mister Download Manager 0.6.1</g1><g2>Alternatif IDM gratis</g2>"
   },
   "2a737f9f3c493f67": {
    "source": "Machine translations in all 85 languages were checked again against the English and corrected.",
@@ -6766,6 +6822,10 @@
    "source": "<g1>Translators: a reviewed translation is never replaced by machine translation.</g1> A row whose <x2/> line a person deleted is kept by <x3/> in every case (<x4/> included; a check it fails is printed for the person to decide), and CI fails a pull request that drops such a row or marks it <x5/> again (<x6/>). The first reviewed catalog is Italian (<g7>#150</g7>).",
    "text": "<g1>Penerjemah: terjemahan yang telah ditinjau tidak pernah diganti dengan terjemahan mesin.</g1> Baris yang <x2/> barisnya dihapus oleh seseorang akan dipertahankan oleh <x3/> dalam setiap kasus (<x4/> termasuk; pemeriksaan yang gagal akan dicetak agar orang tersebut memutuskan), dan CI akan menolak permintaan tarik yang menghapus baris tersebut atau menandainya <x5/> lagi (<x6/>). Katalog yang ditinjau pertama adalah bahasa Italia (<g7>#150</g7>)."
   },
+  "2fe1e87dacfb9533": {
+   "source": "<g1>Safari</g1> The extension now recognises file types in links such as Report%2Ezip and respects the setting for files Safari can open itself.",
+   "text": "<g1>Safari</g1> Ekstensi kini mengenali jenis file pada tautan seperti Report%2Ezip dan mematuhi pengaturan untuk file yang dapat dibuka sendiri oleh Safari."
+  },
   "2fe5fdd952f3a4cd": {
    "source": "A file name that would land outside the torrent's folder (<x1/>) stops the download, and nothing is written.",
    "text": "Jika nama file akan menempatkannya di luar folder torrent (<x1/>), unduhan dihentikan dan tidak ada data yang ditulis."
@@ -7222,6 +7282,10 @@
    "source": "When you need it",
    "text": "Kapan Anda membutuhkannya"
   },
+  "33d47c1e98a87aa7": {
+   "source": "Fixes the most harmful bugs reported since 0.6.0: a freeze when Download complete opened, videos behind a site's bot check failing, a download list lost after going back to an older version, finished torrents downloading their deleted files again, No proxy not connecting directly, and the Android app not starting on Android 8 and 9.",
+   "text": "Memperbaiki bug paling mengganggu yang dilaporkan sejak 0.6.0: macet saat Unduhan selesai terbuka, video yang terhalang verifikasi bot situs gagal, daftar unduhan hilang setelah kembali ke versi lama, torrent selesai mengunduh ulang file yang telah dihapus, Tanpa proksi tidak tersambung langsung, dan aplikasi Android tidak bisa dibuka di Android 8 dan 9."
+  },
   "33d7f9590bf4cc4c": {
    "source": "Command line and automation: an MDM busy for a moment answers that it timed out, instead of being taken for an MDM that isn't running (thanks to <g1>@riyazalsodie</g1>).",
    "text": "Baris perintah dan otomatisasi: MDM yang sedang sibuk sesaat akan merespons bahwa batas waktu telah habis, bukan dianggap sebagai MDM yang tidak berjalan (terima kasih kepada <g1>@riyazalsodie</g1>)."
@@ -7585,6 +7649,10 @@
   "3715f35d869db6c7": {
    "source": "The file's name, after its type's icon: your system's own (Windows Explorer's, macOS Finder's, your Linux desktop's icon theme), or MDM's where the system has none.",
    "text": "Nama file, setelah ikon jenisnya: ikon sistem Anda sendiri (Windows Explorer, macOS Finder, tema ikon desktop Linux Anda), atau ikon MDM jika sistem tidak memilikinya."
+  },
+  "371a26f588fb3997": {
+   "source": "<g1>Android: Download later's sheet no longer shows the download in the list before you choose</g1> (<g2>#2736</g2>): the download appeared as waiting behind the sheet, then left the list when Back closed it (Back cancels the add). It is now listed once a queue is chosen.",
+   "text": "<g1>Android: lembar Unduh nanti tidak lagi menampilkan unduhan di daftar sebelum Anda memilih</g1> (<g2>#2736</g2>): unduhan sebelumnya muncul sebagai menunggu di balik lembar, lalu hilang dari daftar saat tombol Kembali menutupnya (Kembali membatalkan penambahan). Sekarang unduhan baru dicantumkan setelah antrean dipilih."
   },
   "371ee9a2cb4941fc": {
    "source": "Tooltips' text",
@@ -8042,6 +8110,10 @@
    "source": "The full guide is in the <g1>contributing guide</g1>, and <g2>Languages</g2> in the help explains the picker and right-to-left layouts.",
    "text": "Panduan lengkap ada di <g1>panduan kontribusi</g1>, dan <g2>Bahasa</g2> di bantuan menjelaskan pemilih dan tata letak kanan-ke-kiri."
   },
+  "3b28e82bc4c5cefb": {
+   "source": "<g1>Android: downloads to an SD card or a USB drive</g1> (<g2>#3243</g2>): a download folder picked on a removable drive failed with \"Permission denied\" on Android 11 and later. MDM now writes there through the access you give the folder in the picker, and keeps that access after a restart. A file of the same name that is already there is never overwritten: the download gets a numbered name, as elsewhere. A folder picked on such a drive with an earlier version needs to be picked again once. Not yet in such a folder: video downloads (yt-dlp and ffmpeg), torrents, moving or renaming a finished download, and Repair; \"Replace existing\" saves a numbered copy there instead of replacing the file.",
+   "text": "<g1>Android: unduhan ke kartu SD atau drive USB</g1> (<g2>#3243</g2>): folder unduhan yang dipilih di drive eksternal sebelumnya gagal dengan pesan \"Permission denied\" di Android 11 ke atas. MDM sekarang menulis ke drive tersebut melalui izin akses folder yang Anda berikan di pemilih file, dan mempertahankan izin tersebut setelah mulai ulang. File bernama sama yang sudah ada tidak akan pernah ditimpa: unduhan diberi nama bernomor, seperti di lokasi lain. Folder di drive tersebut yang dipilih pada versi sebelumnya perlu dipilih ulang sekali. Fitur yang belum mendukung folder ini: unduhan video (yt-dlp dan ffmpeg), torrent, memindahkan atau mengganti nama unduhan yang sudah selesai, serta Perbaiki; opsi \"Ganti yang ada\" akan menyimpan salinan bernomor alih-alih menimpa file."
+  },
   "3b2a82d357778526": {
    "source": "1 the queues, 2 Download limits, 3 the queue's schedule, 4 its files.",
    "text": "1 antrean, 2 Batas unduhan, 3 jadwal antrean, 4 berkas-berkasnya."
@@ -8230,6 +8302,10 @@
    "source": "<g1><x2/></g1> — single colour roles (such as <x3/>, <x4/> or <x5/>) on both sides; <g6><x7/></g6> and <g8><x9/></g8> on one side only. A colour is <x10/>, or <x11/> with transparency. The roles a file sets win over its seeds.",
    "text": "<g1><x2/></g1> — peran warna tunggal (seperti <x3/>, <x4/> atau <x5/>) di kedua sisi; <g6><x7/></g6> dan <g8><x9/></g8> hanya di satu sisi. Warna adalah <x10/>, atau <x11/> dengan transparansi. Peran yang ditetapkan file mengalahkan benihnya."
   },
+  "3c6be7573e0da2ab": {
+   "source": "Get Mister Download Manager 0.6.1",
+   "text": "Dapatkan Mister Download Manager 0.6.1"
+  },
   "3c6ca87ecec502a9": {
    "source": "SOCKS5",
    "text": "SOCKS5"
@@ -8361,6 +8437,10 @@
   "3d836c21b68654f0": {
    "source": "When a download finishes",
    "text": "Saat unduhan selesai"
+  },
+  "3d8516dc8a5917c0": {
+   "source": "<g1>MCP: a video's page opens Download video</g1> (<g2>#3163</g2>): <x3/> given a video's page (YouTube, Vimeo, ...) opens the Download video window, with the folder, file name and sign-in it was given, for you to pick the quality, instead of saving the page as a file and saying Complete. MDM started without its window says it can't.",
+   "text": "<g1>MCP: halaman video membuka Unduh video</g1> (<g2>#3163</g2>): <x3/> yang menerima halaman video (YouTube, Vimeo, ...) kini membuka jendela Unduh video, lengkap dengan folder, nama file, dan proses masuk yang diberikan, agar Anda dapat memilih kualitasnya, alih-alih menyimpan halaman sebagai file dan menandainya Selesai. MDM yang dibuka tanpa jendelanya akan memberitahukan bahwa tindakan tersebut tidak dapat dilakukan."
   },
   "3d851d3f6081d283": {
    "source": "<g1>No content of its own.</g1> MDM doesn't host, index, search for or recommend anything to download. What it downloads comes from the addresses you give it.",
@@ -10146,6 +10226,10 @@
    "source": "Sign in to <g1>Mega-Debrid</g1> or <g2>TorBox</g2>, and their unlocked file-host links, torrents and magnets download through your account. Both are experimental: they were built from the services' public documentation. Mega-Debrid doesn't handle torrents yet.",
    "text": "Masuk ke <g1>Mega-Debrid</g1> atau <g2>TorBox</g2>, lalu tautan file host yang telah dibuka, torrent, serta magnet akan diunduh melalui akun Anda. Keduanya bersifat eksperimental: dibuat berdasarkan dokumentasi publik dari layanan tersebut. Mega-Debrid belum mendukung torrent."
   },
+  "4b9e25f34ce0f604": {
+   "source": "<g1>All files and checksums</g1><g2>Version 0.6.1 on GitHub Releases, with SHA256SUMS.txt</g2>",
+   "text": "<g1>Semua file dan checksum</g1><g2>Versi 0.6.1 di GitHub Releases, dengan SHA256SUMS.txt</g2>"
+  },
   "4ba6679ca9b7841a": {
    "source": "Linux on X11 and XWayland with Mesa's drivers (Intel, AMD, nouveau, llvmpipe, a virtual machine's): MDM's windows no longer each wait for the screen's refresh, for the main window lagging as it's moved and the download dialog not answering clicks (<g1>#347</g1>). MDM draws all its windows in one pass, and each window's frame waited for the refresh on its own, so every open window (a progress window, a dialog, a menu) could add a refresh to the wait, and a window the system wasn't showing (minimized, or covered) could hold the pass far longer. Starting MDM with <x2/> made the lag rare; MDM now does the same by itself. On X11 only the main window waits for the refresh, while it shows, so it doesn't tear; the others draw at once. Under XWayland (MDM's default in a Wayland session) no window waits, with every driver, and MDM spaces its frames itself, 60 a second at most, as it already did with NVIDIA's driver (the log says which). Vulkan (<g3>View → Draw with</g3>) does the same on X11 and XWayland. Windows, macOS and Wayland's own windows are unchanged.",
    "text": "Linux di X11 dan XWayland dengan driver Mesa (Intel, AMD, nouveau, llvmpipe, mesin virtual): jendela MDM tidak lagi saling menunggu penyegaran layar, yang sebelumnya menyebabkan jendela utama tersendat saat digeser dan dialog unduhan tidak merespons klik (<g1>#347</g1>). MDM merender semua jendelanya sekaligus, dan setiap frame jendela menunggu penyegaran secara terpisah, sehingga setiap jendela yang terbuka (jendela progres, dialog, menu) dapat memperpanjang antrean penyegaran, dan jendela yang sedang tidak ditampilkan sistem (diminimalkan atau tertutup) bisa menahan proses render lebih lama lagi. Menjalankan MDM dengan <x2/> sebelumnya membuat jeda ini jarang terjadi; kini MDM melakukannya secara otomatis. Di X11, hanya jendela utama yang menunggu penyegaran layar selama ditampilkan agar gambar tidak robek (tearing); jendela lainnya langsung dirender. Di XWayland (default MDM pada sesi Wayland), tidak ada jendela yang menunggu penyegaran layar untuk semua jenis driver, dan MDM mengatur jeda framenya sendiri paling banyak 60 per detik, seperti yang sudah diterapkan pada driver NVIDIA (tercatat di log). Vulkan (<g3>Lihat → Render dengan</g3>) menerapkan hal yang sama di X11 dan XWayland. Jendela pada Windows, macOS, dan Wayland murni tidak mengalami perubahan."
@@ -10369,6 +10453,10 @@
   "4d49f22536306434": {
    "source": "<g1>Version 0.6</g1> <g2>and later</g2>",
    "text": "<g1>Versi 0.6</g1> <g2>dan yang lebih baru</g2>"
+  },
+  "4d4c02086cc85a5a": {
+   "source": "<g1>Download video: a playlist that lists only part of its videos says why</g1> (<g2>#2731</g2>): when yt-dlp gave up on the site's next page without an error (YouTube's \"Incomplete data received. Giving up after 3 retries\"), the list stopped short of the size the site gives with nothing said, and List the rest came back the same. The window now says after how many videos it stopped and shows yt-dlp's warning, and List the rest stays offered; <x3/> prints the warning too.",
+   "text": "<g1>Unduh video: daftar putar yang hanya memuat sebagian videonya memberitahukan alasannya</g1> (<g2>#2731</g2>): saat yt-dlp berhenti memuat halaman situs berikutnya tanpa pesan kesalahan (seperti pesan YouTube \"Incomplete data received. Giving up after 3 retries\"), daftar terhenti sebelum mencapai jumlah yang dilaporkan situs tanpa penjelasan, dan Daftar sisanya memberikan hasil yang sama. Jendela kini memberitahukan setelah berapa video proses terhenti dan menampilkan peringatan yt-dlp, serta tombol Daftar sisanya tetap tersedia; <x3/> juga mencetak peringatan tersebut."
   },
   "4d550058927147d3": {
    "source": "An accent button's bottom edge",
@@ -10930,6 +11018,10 @@
    "source": "IDM takes about three seconds to accept a download from its command line before it sends anything; downloads caught by its browser extension skip that step. That is why \"Transfer\" is the fair engine-to-engine view. \"End to end\" is here too.",
    "text": "IDM membutuhkan sekitar tiga detik untuk menerima unduhan melalui baris perintah sebelum mengirim apa pun; unduhan yang ditangkap oleh ekstensi perambannya melewati langkah itu. Karena itu, \"Transfer\" adalah perbandingan yang adil antara mesin kedua aplikasi. Tampilan \"Dari awal hingga akhir\" juga tersedia di sini."
   },
+  "51a9b2d053d8383e": {
+   "source": "<g1>The log no longer fills with the FTP library's \"transfer stream dropped\" notice</g1>: every stopped part of an FTP download wrote it at warning level, drowning the lines that matter. The FTP library now logs errors only.",
+   "text": "<g1>Log tidak lagi dipenuhi pemberitahuan pustaka FTP \"transfer stream dropped\"</g1>: setiap bagian unduhan FTP yang dihentikan mencatat peringatan tersebut, menutupi baris log penting lainnya. Pustaka FTP kini hanya mencatat kesalahan."
+  },
   "51be75ab69d3028b": {
    "source": "A scroll bar's thumb and arrows",
    "text": "Jempol dan panah bilah gulir"
@@ -11257,6 +11349,10 @@
   "5455f7d65862a1d2": {
    "source": "The free alternative to Internet Download Manager",
    "text": "Alternatif gratis untuk Internet Download Manager"
+  },
+  "545edd168483b66a": {
+   "source": "<g1>Android browser: room for the page with the phone on its side</g1> (<g2>#2736</g2>): MDM's pages move to a rail along the side and the browser's buttons into its address bar, as in the app, so the page is no longer left a third of the screen.",
+   "text": "<g1>Browser Android: ruang halaman lebih lega saat ponsel dalam posisi miring</g1> (<g2>#2736</g2>): halaman MDM berpindah ke bilah samping dan tombol browser berpindah ke bilah alamat, seperti pada aplikasi, sehingga halaman tidak lagi terpotong hingga tinggal sepertiga layar."
   },
   "5462fd259f03e081": {
    "source": "<g1>Check for updates and the helpers' downloads behind a shared internet address:</g1> <g2>Help → Check for updates</g2> said <g3>Updates could not be checked: HTTP status client error (403 rate limit exceeded)</g3>, and installing yt-dlp failed the same way. GitHub's API answers 60 requests an hour for each internet address, and on a network many people share (a mobile or home internet provider that puts many customers behind one address, a campus, an office) others use them up. When the API refuses for that limit, MDM now reads the release from github.com's own release pages: the latest version from where its <g4>releases/latest</g4> page leads, and the files at their usual download addresses. For MDM's own updates, the release notes and date come from the changelog at that version. What is downloaded is checked exactly as before: yt-dlp's and MDM's checksum lists must carry their publisher's signature, and every file must match its checksum. ffmpeg comes from its builder's <g5>latest</g5> release, checked against that release's checksum list. When GitHub refuses both, MDM says <g6>api.github.com refused the request (403 Forbidden): too many requests from your network for now</g6> instead of the raw error (<g7>#1337</g7>).",
@@ -11994,6 +12090,10 @@
    "source": "<g1>Extract in place with HatchZip</g1> (<g2>#37</g2>): when <g3>HatchZip</g3> is installed (its command line program, <x4/>), <g5>Options → Archives → Extract in place with HatchZip</g5> removes the archive while its files come out, so a large download on a nearly full disk needs room for its files only. Off by default. HatchZip checks that everything fits and proves a password before it changes anything; when it stops partway, the files extracted so far stay in a folder beside the archive and <g6>Extract</g6> continues (only a run MDM started: a HatchZip progress file that comes with a download starts nothing). Nothing HatchZip extracted is ever deleted: entries left out, or files a failed move couldn't put in place, stay in that folder and the log says where. 7z and RAR archives still need 7-Zip unless the option is on.",
    "text": "<g1>Ekstrak langsung di tempat dengan HatchZip</g1> (<g2>#37</g2>): jika <g3>HatchZip</g3> terpasang (program baris perintahnya, <x4/>), <g5>Opsi → Arsip → Ekstrak langsung di tempat dengan HatchZip</g5> akan menghapus arsip secara bertahap saat file dikeluarkan, sehingga unduhan besar pada disk yang hampir penuh hanya memerlukan ruang untuk file hasil ekstraknya. Nonaktif secara default. HatchZip memeriksa kecukupan ruang penyimpanan dan memverifikasi kata sandi sebelum mengubah apa pun; jika proses terhenti di tengah jalan, file yang sudah diekstrak tetap tersimpan di folder sebelah arsip dan <g6>Ekstrak</g6> dapat dilanjutkan (hanya untuk proses yang dimulai oleh MDM: file progres HatchZip bawaan dari unduhan lain tidak akan memicu apa pun). File yang berhasil diekstrak HatchZip tidak akan pernah dihapus: entri yang terlewat atau file yang gagal dipindahkan tetap berada di folder tersebut dan lokasinya dicatat di log. Arsip 7z dan RAR tetap memerlukan 7-Zip kecuali opsi ini diaktifkan."
   },
+  "59d92838ca7aa891": {
+   "source": "<g1>Linux:</g1> a video from the browser's button that MDM had to start no longer ends with \"yt-dlp said it saved the file, but it isn't there\". Vivaldi starts everything with its own copy of a video library preloaded (<x2/>), MDM inherited it, and the system ffmpeg crashed when joining the video and its sound. MDM now starts without the browser's preloaded libraries (#3212).",
+   "text": "<g1>Linux:</g1> video dari tombol browser yang harus dimulai oleh MDM tidak lagi berakhir dengan \"yt-dlp said it saved the file, but it isn't there\". Vivaldi memulai semuanya dengan salinan pustaka video miliknya sendiri yang dimuat sebelumnya (<x2/>), MDM mewarisinya, dan ffmpeg sistem mengalami crash saat menggabungkan video dan suaranya. MDM kini berjalan tanpa pustaka yang dimuat sebelumnya dari browser (#3212)."
+  },
   "59e8942a9af19309": {
    "source": "Open the torrent: click <g1>Add Torrent</g1> on the toolbar to choose a <x2/> file, or click the arrow next to it and choose <g3>Add magnet link...</g3>. A magnet link clicked in the browser opens the same window.",
    "text": "Buka torrent: klik <g1>Tambah Torrent</g1> pada toolbar untuk memilih file <x2/>, atau klik tanda panah di sampingnya dan pilih <g3>Tambah tautan magnet...</g3>. Tautan magnet yang diklik di browser akan membuka jendela yang sama."
@@ -12210,6 +12310,10 @@
    "source": "While a full-screen game, a film or a presentation is on, or the screen is locked, <g1>Download complete</g1> and MDM's other windows that come up by themselves wait. The download finishes as usual; its window shows when you're back, and several show one after the other, in the order they came. The tray icon's tip says how many wait. A link you click in the browser still opens at once. To have them show at once anyway, untick <g2>Don't show pop-ups while a full-screen app or presentation is running</g2> in <g3>Options → Downloads</g3>.",
    "text": "Saat game layar penuh, film, atau presentasi sedang berjalan, atau layar terkunci, jendela <g1>Unduhan selesai</g1> dan jendela MDM lainnya yang muncul secara otomatis akan menunggu. Unduhan selesai seperti biasa; jendelanya akan muncul saat Anda kembali, dan beberapa akan muncul satu per satu, sesuai urutan kemunculannya. Keterangan ikon baki akan menunjukkan berapa banyak yang menunggu. Tautan yang Anda klik di browser tetap akan terbuka segera. Untuk tetap menampilkannya sekaligus, hapus centang <g2>Jangan tampilkan pop-up saat aplikasi layar penuh atau presentasi sedang berjalan</g2> di <g3>Opsi → Unduhan</g3>."
   },
+  "5b8f2053241fb2b1": {
+   "source": "<g1>Delivery options</g1><g2>Version 0.6.1 · free for everyone</g2>",
+   "text": "<g1>Pilihan penginstalan</g1><g2>Versi 0.6.1 · gratis untuk semua orang</g2>"
+  },
   "5b9b7183f61c50e3": {
    "source": "<g1>The browser add-on's Download video button works before the video plays</g1> (<g2>#1826</g2>, thanks <g3>@zahef</g3>): on a site yt-dlp has no reader for, the button only found a video once it had started, since the tab had loaded no stream for it yet. Many pages write their stream's address (an HLS or DASH playlist) into the page for their player; the button now reads it from the page's scripts and its player's attributes and looks it up, so the qualities show and <g4>Download video</g4> works without playing the video first. Of several, it takes the master playlist, else the best quality the page names. Only addresses the page names are asked for, only on a page with one video, and within the look-up's one minute.",
    "text": "<g1>Tombol Unduh video pada ekstensi peramban berfungsi sebelum video diputar</g1> (<g2>#1826</g2>, terima kasih <g3>@zahef</g3>): pada situs yang tidak didukung pembaca yt-dlp, tombol tersebut sebelumnya hanya menemukan video setelah diputar, karena tab belum memuat aliran data untuk video tersebut. Banyak halaman menuliskan alamat streaming (playlist HLS atau DASH) ke dalam halaman untuk pemutar mereka; tombol ini sekarang membacanya dari skrip halaman dan atribut pemutarnya lalu memeriksanya, sehingga pilihan kualitas muncul dan <g4>Unduh video</g4> berfungsi tanpa harus memutar video terlebih dahulu. Jika ada beberapa, tombol akan memilih master playlist, atau kualitas terbaik yang tercantum di halaman. Hanya alamat yang tercantum pada halaman yang diminta, hanya pada halaman dengan satu video, dan dalam batas waktu pencarian satu menit."
@@ -12309,6 +12413,10 @@
   "5c5347c29ed999a9": {
    "source": "The download list, settings, helpers for video and galleries (yt-dlp, ffmpeg, gallery-dl; the zip's own ffmpeg, in its <x1/> folder, is put there at the first start), torrent data, your <g2>theme files</g2> (<x3/>) and the logs are kept in <x4/>, not in your Windows profile.",
    "text": "Daftar unduhan, pengaturan, modul bantuan untuk video dan galeri (yt-dlp, ffmpeg, gallery-dl; ffmpeg bawaan dari zip di folder <x1/> akan dipindahkan ke sana saat pertama kali dijalankan), data torrent, <g2>file tema</g2> Anda (<x3/>), serta log disimpan di <x4/>, bukan di profil Windows Anda."
+  },
+  "5c54fca29fc75fa6": {
+   "source": "<g1>Android browser: no more flicker near the bottom of a page a little taller than the screen</g1> (<g2>#3248</g2>): the bottom bars no longer hide when the page has less left below than their own height, which made them and the page jump back and forth (Google's home page, scrolled to its end).",
+   "text": "<g1>Browser Android: tidak ada lagi kedipan di dekat bagian bawah halaman yang sedikit lebih tinggi dari layar</g1> (<g2>#3248</g2>): bilah bawah tidak lagi bersembunyi saat sisa halaman di bawahnya lebih kecil dari tinggi bilah tersebut, yang sebelumnya membuat bilah dan halaman melompat-lompat (misalnya halaman utama Google saat digulir sampai habis)."
   },
   "5c57ede4ef1cce64": {
    "source": "A paired phone handles downloads and queues, nothing more: it can't change settings, open windows on the computer or see your folders.",
@@ -12585,6 +12693,10 @@
   "5e2b599e5502fd7a": {
    "source": "Release page and files on GitHub",
    "text": "Halaman rilis dan file di GitHub"
+  },
+  "5e30d005ba63788c": {
+   "source": "Download Mister Download Manager 0.6.1 — free for Windows, macOS and Linux",
+   "text": "Unduh Mister Download Manager 0.6.1 — gratis untuk Windows, macOS, dan Linux"
   },
   "5e45fe8471670a6c": {
    "source": "The divider's highlight",
@@ -13181,6 +13293,10 @@
   "629a3ec39aa41f11": {
    "source": "The command line's <x1/> and <x2/> support it via <x3/>.",
    "text": "Opsi baris perintah <x1/> dan <x2/> mendukungnya melalui <x3/>."
+  },
+  "62a3cafc480ded50": {
+   "source": "<g1>Browser add-on</g1> Wildcards such as <x2/> and <x3/> in File types now work for PDFs, music and videos when <g4>Also take files the browser would open</g4> is on.",
+   "text": "<g1>Pengaya browser</g1> Karakter pengganti seperti <x2/> dan <x3/> di Jenis file kini berfungsi untuk file PDF, musik, dan video saat opsi <g4>Ambil juga file yang akan dibuka browser</g4> aktif."
   },
   "62a614348ddae013": {
    "source": "Adds a download (http, https, ftp, ftps) or a magnet link; with several addresses, MDM downloads from the first.",
@@ -13898,6 +14014,10 @@
    "source": "MDM extracts safely. A name that would lead outside the folder is left out, and so is a link to somewhere else on the disk. An archive that would write far more than its size, or more than the disk has room for, stops before it fills it. When something goes wrong, nothing but the archive is left behind.",
    "text": "MDM mengekstrak dengan aman. Nama yang akan mengarah ke luar folder akan diabaikan, begitu pula tautan ke tempat lain di disk. Arsip yang akan menulis jauh lebih banyak dari ukurannya, atau lebih dari kapasitas disk, akan berhenti sebelum mengisinya. Jika terjadi kesalahan, tidak ada yang tersisa kecuali arsip."
   },
+  "68a84782cd4123e5": {
+   "source": "<g1>Lab menu screenshots</g1> (<g2>#2916</g2>) now wait for the requested menu or submenu. If it never opens, the script names the failed shot and stops.",
+   "text": "<g1>Tangkapan layar menu Lab</g1> (<g2>#2916</g2>) kini menunggu menu atau submenu yang diminta terbuka. Jika tidak pernah terbuka, skrip menyebutkan nama tangkapan yang gagal lalu berhenti."
+  },
   "68b88047fcca2939": {
    "source": "Queue downloads for later →",
    "text": "Tambahkan unduhan ke antrean untuk nanti →"
@@ -14334,6 +14454,10 @@
    "source": "For now the colours are read for the <x1/>, <x2/>, <x3/>, <x4/>, <x5/>, <x6/> and <x7/> buttons; the other looks' colours are still MDM's own, and the log says so if a theme sets them. On a round button (<x8/>, <x9/> and <x10/>) the face is the circle: <x11/> at rest shows only the glyph until the pointer is over it, as KDE's. In <x12/>, a face is shaded toward the theme's <x13/> in two halves, as Windows 7's buttons are; in <x14/>, from its top, as Windows XP's are; in <x15/>, as Mac OS X's gel buttons are: a bright top, a darker middle, light coming back at the bottom.",
    "text": "Untuk saat ini, warna diterapkan pada tombol <x1/>, <x2/>, <x3/>, <x4/>, <x5/>, <x6/>, dan <x7/>; warna tampilan lainnya masih menggunakan bawaan MDM, dan catatan log akan memberitahukannya jika tema mencoba mengaturnya. Pada tombol bulat (<x8/>, <x9/>, dan <x10/>), bagian permukaannya adalah lingkaran: <x11/> saat diam hanya menampilkan simbol sampai penunjuk berada di atasnya, seperti pada KDE. Pada <x12/>, bayangan permukaan mengarah ke <x13/> tema dalam dua bagian, seperti tombol Windows 7; pada <x14/>, dari bagian atasnya, seperti Windows XP; pada <x15/>, seperti tombol gel Mac OS X: bagian atas terang, bagian tengah lebih gelap, dan cahaya muncul kembali di bagian bawah."
   },
+  "6c14949054e4f264": {
+   "source": "<g1>Android: a download deleted just before leaving MDM stays deleted</g1>: it no longer comes back when MDM is closed from the recent apps while its Undo is still offered.",
+   "text": "<g1>Android: unduhan yang dihapus sesaat sebelum keluar dari MDM tetap terhapus</g1>: unduhan tidak lagi muncul kembali jika MDM ditutup dari aplikasi terbaru saat tombol Urungkan masih tersedia."
+  },
   "6c1c0e309b290a29": {
    "source": "<g1>The secret on disk</g1> is kept in the system's keychain (Windows Credential Manager, the Secret Service, the macOS keychain), as MDM's other passwords. A server without a window that made its own keeps it in <x2/> in its data folder, readable by its user only.",
    "text": "<g1>Rahasia di disk</g1> disimpan di rantai kunci sistem (Windows Credential Manager, Secret Service, rantai kunci macOS), seperti kata sandi MDM lainnya. Server tanpa jendela yang membuat sendiri menyimpannya di <x2/> di folder datanya, hanya dapat dibaca oleh penggunanya."
@@ -14465,6 +14589,10 @@
   "6d03cfd4d56383f1": {
    "source": "A text that hasn't been translated yet shows in English. Most translations were written by machine and are waiting for a native speaker to check them, so some wording may sound wrong.",
    "text": "Teks yang belum diterjemahkan akan ditampilkan dalam bahasa Inggris. Sebagian besar terjemahan dibuat oleh mesin dan masih menunggu pemeriksaan penutur asli, sehingga beberapa pilihan kata mungkin terdengar kurang tepat."
+  },
+  "6d0d50302050ca2d": {
+   "source": "<g1>MCP <x2/> tool:</g1> an AI assistant can open MDM's <g3>Download video</g3> window for the video on any web page, also one <x4/> doesn't know as a video's page, where you pick the quality and start it (#3163).",
+   "text": "<g1>Alat MCP <x2/>:</g1> asisten AI dapat membuka jendela <g3>Unduh video</g3> milik MDM untuk video di halaman web mana pun, termasuk halaman yang tidak dikenali <x4/> sebagai halaman video, agar Anda dapat memilih kualitas dan memulainya (#3163)."
   },
   "6d0f7f45f8191505": {
    "source": "When it last ran.",
@@ -14609,6 +14737,10 @@
   "6e409093f697abac": {
    "source": "Batch download numbered files and lists of links — Mister Download Manager",
    "text": "Unduh batch file bernomor dan daftar tautan — Mister Download Manager"
+  },
+  "6e430cbc05e8da30": {
+   "source": "<g1>Android browser: the shield's count and the address follow the page</g1> (<g2>#2736</g2>): on a site that moves to its next page without loading one, the shield counted on from the page before and the address bar kept the old address; a fast page's first requests could be left out of its count, or the last ones of the page before counted in; after Close private tabs the address bar was empty over the page shown.",
+   "text": "<g1>Browser Android: hitungan perisai dan alamat mengikuti halaman</g1> (<g2>#2736</g2>): pada situs yang berpindah ke halaman berikutnya tanpa memuat ulang, perisai sebelumnya terus menghitung dari halaman sebelumnya dan bilah alamat mempertahankan alamat lama; permintaan awal pada halaman yang cepat bisa terlewat dari hitungan, atau permintaan terakhir dari halaman sebelumnya ikut terhitung; setelah Tutup tab pribadi, bilah alamat sempat kosong di atas halaman yang ditampilkan."
   },
   "6e4856d6fc6c97d7": {
    "source": "Settings from an older MDM change only what they hold. Settings from a newer one are read as far as this version understands them, and the rest are kept for when MDM is updated.",
@@ -15190,6 +15322,10 @@
    "source": "The command line's <x1/> and <x2/> use the same accounts, and say <x3/>; <x4/> downloads the address itself (<g5>command line</g5>).",
    "text": "<x1/> dan <x2/> pada baris perintah menggunakan akun yang sama dan menampilkan <x3/>; <x4/> mengunduh alamat itu sendiri (<g5>baris perintah</g5>)."
   },
+  "7248d85dd14e0476": {
+   "source": "<g1>The Statistics window, torrents, the link grabber and the delete options now appear in your language</g1> (<g2>#3256</g2>): the texts added for 0.6 were still in English in every language. They are translated now (machine translations, marked for review).",
+   "text": "<g1>Jendela Statistik, torrent, pengambil tautan, dan opsi hapus kini tampil dalam bahasa Anda</g1> (<g2>#3256</g2>): teks yang ditambahkan untuk versi 0.6 sebelumnya masih berbahasa Inggris di semua bahasa. Teks tersebut kini telah diterjemahkan (terjemahan mesin, ditandai untuk ditinjau)."
+  },
   "7253386d6cdbc23f": {
    "source": "Cap each file instead",
    "text": "Batasi setiap berkas saja"
@@ -15474,6 +15610,10 @@
    "source": "Press <g1>Shift+Delete</g1>, or right-click and choose <g2>Remove with files</g2>.",
    "text": "Tekan <g1>Shift+Delete</g1>, atau klik kanan dan pilih <g2>Hapus dengan file</g2>."
   },
+  "745ed81a75bfd4ae": {
+   "source": "Download Mister Download Manager 0.6.1",
+   "text": "Unduh Mister Download Manager 0.6.1"
+  },
   "746280a2de6abd9d": {
    "source": "How-to guides",
    "text": "Panduan penggunaan"
@@ -15581,6 +15721,10 @@
   "7537997de54b70e3": {
    "source": "Once it is set up, a download link goes like this:",
    "text": "Setelah penyiapan selesai, tautan unduhan akan diproses seperti ini:"
+  },
+  "7545421a3f1b1372": {
+   "source": "MDM 0.6.1",
+   "text": "MDM 0.6.1"
   },
   "754a0b88e268a777": {
    "source": "Secondary text: notes, sizes, versions",
@@ -16465,6 +16609,10 @@
   "7c650ccb36c283ad": {
    "source": "Open <g1>Properties → Connection...</g1> and write the other addresses in <g2>Mirrors</g2>, one a line.",
    "text": "Buka <g1>Properti → Koneksi...</g1> dan tuliskan alamat-alamat lainnya di <g2>Cermin</g2>, satu alamat per baris."
+  },
+  "7c8a6cd858d2c8db": {
+   "source": "<g1>Mister Download Manager 0.6.1</g1><g2>The facts</g2>",
+   "text": "<g1>Mister Download Manager 0.6.1</g1><g2>Fakta singkat</g2>"
   },
   "7c8f22ab1a99da0f": {
    "source": "Press Shift+Delete, or right-click and choose Remove with files.",
@@ -18358,6 +18506,10 @@
    "source": "The phone app is read aloud by TalkBack and its text follows the system font size.",
    "text": "Aplikasi ponsel dapat dibacakan oleh TalkBack dan ukuran teksnya mengikuti pengaturan sistem."
   },
+  "89ee7805169b375f": {
+   "source": "<g1>Browser add-on</g1> A link to an address used by a recent form now downloads the file without submitting the form again. Refresh download address opens the page where the new download started.",
+   "text": "<g1>Pengaya browser</g1> Tautan ke alamat yang digunakan oleh formulir terbaru kini mengunduh file tanpa mengirim ulang formulir. Perbarui alamat unduhan membuka halaman tempat unduhan baru dimulai."
+  },
   "89f549746c4017f3": {
    "source": "<g1>Built by GitHub Actions</g1><g2>never on someone's laptop</g2>",
    "text": "<g1>Dibuat oleh GitHub Actions</g1><g2>tidak pernah di laptop seseorang</g2>"
@@ -18834,6 +18986,10 @@
    "source": "<g1>Over several connections</g1>: as many as <g2>Options → Connection</g2> gives a file. The progress window's connections table shows each one, and the segment map shows the video and then its sound.",
    "text": "<g1>Melalui beberapa koneksi</g1>: sebanyak yang diberikan <g2>Opsi → Koneksi</g2> untuk sebuah file. Tabel koneksi di jendela progres menunjukkan setiap koneksi, dan peta segmen menunjukkan video lalu suaranya."
   },
+  "8dc36e39d499d476": {
+   "source": "<g1>A video with a piece gone from the site downloads, as yt-dlp downloads it</g1> (<g2>#3285</g2>): when one piece of an HLS or DASH video answered 404 for good, MDM asked for a new list of pieces and, when that failed too (a playlist whose link works only a few times), the whole download failed at that piece, again on every try. Such a piece is now skipped as yt-dlp skips it, and the download's log says which one; the video plays its full length with those few seconds missing. The first piece, or several gone one after another, still stop the download.",
+   "text": "<g1>Video dengan potongan yang hilang dari situs tetap dapat diunduh, sebagaimana yt-dlp mengunduhnya</g1> (<g2>#3285</g2>): saat satu potongan video HLS atau DASH mengembalikan kode 404 secara permanen, MDM sebelumnya meminta daftar potongan baru dan, jika itu juga gagal (tautan daftar putar hanya berlaku beberapa kali), seluruh unduhan gagal pada potongan tersebut, berulang pada setiap percobaan. Potongan seperti itu kini dilewati seperti yang dilakukan yt-dlp, dan log unduhan mencatat potongan mana yang dilewati; video dapat diputar dengan durasi penuh meski beberapa detik tersebut hilang. Potongan pertama, atau beberapa potongan yang hilang berturut-turut, tetap akan menghentikan unduhan."
+  },
   "8dd172f00bd75694": {
    "source": "On 64-bit Windows 10 and 11, MDM is the stable, recommended build. The <g1>download page</g1> offers three files:",
    "text": "Di Windows 10 dan 11 (64-bit), MDM adalah versi stabil yang direkomendasikan. <g1>Halaman unduhan</g1> menawarkan tiga file:"
@@ -18913,6 +19069,10 @@
   "8e4c4a984da7391d": {
    "source": "Check that the Speed Limiter is off: <g1>Downloads → Speed Limiter → Turn off</g1>. Also look at <g2>Downloads → Speed Limiter → Settings... → Limit all downloads together to</g2>, which applies even with the limiter off.",
    "text": "Pastikan Pembatas Kecepatan mati: <g1>Unduhan → Pembatas Kecepatan → Matikan</g1>. Juga lihat <g2>Unduhan → Pembatas Kecepatan → Pengaturan... → Batasi semua unduhan bersama-sama hingga</g2>, yang berlaku bahkan saat pembatas mati."
+  },
+  "8e574df88ed75fcd": {
+   "source": "<g1>Translation imports</g1> now stop and name the affected file and entry when a translation field is missing. An incomplete PO file could erase a translation or mark a broken plural as reviewed.",
+   "text": "<g1>Impor terjemahan</g1> kini berhenti serta menyebutkan file dan entri terkait saat ada bidang terjemahan yang hilang. File PO yang tidak lengkap sebelumnya dapat menghapus terjemahan atau menandai bentuk jamak yang rusak sebagai telah ditinjau."
   },
   "8e69c7274e0aeb90": {
    "source": "By default MDM asks what to do when you add an address it already has. When a browser captures two different file names from the same download address, MDM adds each file separately. Capturing the same name again follows your duplicate setting, even if you renamed its local copy. You can choose a fixed answer in <g1>Options → Downloads → If a duplicate download link is added</g1>:",
@@ -19914,6 +20074,10 @@
    "source": "Download File Info for a ZIP file: its address, the Compressed category, the folder it goes to, its size, and the Download Later, Start Download and Cancel buttons",
    "text": "Info File Unduhan untuk file ZIP: alamatnya, kategori Terkompresi, folder tujuannya, ukurannya, dan tombol Unduh Nanti, Mulai Unduhan dan Batal"
   },
+  "961fb1e25d57624b": {
+   "source": "What's new in version 0.6.1 <g1>2026-12-19</g1>",
+   "text": "Yang baru di versi 0.6.1 <g1>19-12-2026</g1>"
+  },
   "96213037f232186b": {
    "source": "\"The site sent a web page instead of the file\"",
    "text": "\"Situs mengirim halaman web, bukan file\""
@@ -20117,6 +20281,10 @@
   "9726eab35581e2e5": {
    "source": "The browser extension for Firefox",
    "text": "Ekstensi peramban untuk Firefox"
+  },
+  "97293b6dd0372be1": {
+   "source": "<g1>Website checks</g1> report invalid calendar dates and times in sitemaps and structured data. A date such as 31 April could stop the check before it produced a report.",
+   "text": "<g1>Pemeriksaan situs web</g1> melaporkan tanggal dan waktu kalender yang tidak valid dalam peta situs dan data terstruktur. Tanggal seperti 31 April dapat menghentikan pemeriksaan sebelum laporan selesai dibuat."
   },
   "97408a3a460ac468": {
    "source": "Untick what you don't want, then Download Now.",
@@ -20701,6 +20869,10 @@
   "9b6e0916bcbf22ba": {
    "source": "A connection that fails is retried on its own. The progress window's table shows <g1>Retrying</g1> and the reason.",
    "text": "Koneksi yang gagal akan dicoba lagi secara otomatis. Tabel di jendela progres menampilkan <g1>Mencoba lagi</g1> dan alasannya."
+  },
+  "9b74e7214151c0c8": {
+   "source": "<g1>Website</g1> The build accepts links to a parent folder and catches broken links to the site that start with <x2/>.",
+   "text": "<g1>Situs web</g1> Proses build menerima tautan ke folder induk dan mendeteksi tautan rusak ke situs yang diawali dengan <x2/>."
   },
   "9b7bbff7b7e2f80b": {
    "source": "System",
@@ -23742,6 +23914,10 @@
    "source": "Download video: a piece that can't be saved (a full disk, a read-only folder) is tried again a few times and then fails with the reason, instead of asking yt-dlp for the video's addresses again and again (thanks to <g1>@riyazalsodie</g1>).",
    "text": "Unduh video: bagian yang tidak dapat disimpan (disk penuh, folder hanya-baca) dicoba lagi beberapa kali lalu gagal disertai alasannya, alih-alih terus-menerus meminta alamat video ke yt-dlp (terima kasih kepada <g1>@riyazalsodie</g1>)."
   },
+  "b198822fa561ceb0": {
+   "source": "<g1>Help: more answers in the words people search with</g1> (<g2>#556</g2>): how to keep every category's folder inside one folder by setting General's, why a download went to another folder or the folder box is greyed, how to rename or move a download, and how to download many links at once, in <g3>the how-to guides</g3>.",
+   "text": "<g1>Bantuan: lebih banyak jawaban dengan kata yang sering dicari</g1> (<g2>#556</g2>): cara menyimpan folder setiap kategori di dalam satu folder dengan mengatur folder Umum, penyebab unduhan masuk ke folder lain atau kotak folder berwarna abu-abu, cara mengganti nama atau memindahkan unduhan, dan cara mengunduh banyak tautan sekaligus, di <g3>panduan petunjuk</g3>."
+  },
   "b19be78b65cd834b": {
    "source": "The command line:",
    "text": "Baris perintah:"
@@ -23886,6 +24062,10 @@
    "source": "A calendar's day or arrow pressed",
    "text": "Hari atau panah kalender ditekan"
   },
+  "b282213dad166f70": {
+   "source": "<g1>A TikTok or Facebook share link goes to Download video</g1> (<g2>#2736</g2>): the short links TikTok's Share gives (<x3/>, <x4/>, <x5/>) and Facebook's reel and video share links (<x6/>, <x7/>, also on <x8/>), pasted in Add a link or shared to MDM, are looked up as videos instead of being downloaded as a small page or failing with \"400 Bad Request\".",
+   "text": "<g1>Tautan bagikan TikTok atau Facebook diarahkan ke Unduh video</g1> (<g2>#2736</g2>): tautan pendek dari tombol Bagikan TikTok (<x3/>, <x4/>, <x5/>) serta tautan bagikan reel dan video Facebook (<x6/>, <x7/>, juga di <x8/>), yang ditempel di Tambahkan tautan atau dibagikan ke MDM, kini diperiksa sebagai video alih-alih diunduh sebagai halaman kecil atau gagal dengan pesan \"400 Bad Request\"."
+  },
   "b28312b5fbe4c6b1": {
    "source": "Cookies never leave your computer: MDM sends them only to the video's own site, as your browser would.",
    "text": "Cookie tidak pernah keluar dari komputer Anda: MDM hanya mengirimkannya ke situs video itu sendiri, persis seperti yang dilakukan browser Anda."
@@ -23953,6 +24133,10 @@
   "b2fc02b26cb8300d": {
    "source": "Install or update gallery-dl, for image galleries: its checksum list is checked against its author's signing key, the program against that list (Windows and Linux x86-64; elsewhere install it yourself).",
    "text": "Instal atau perbarui gallery-dl untuk galeri gambar. Daftar checksum-nya diverifikasi dengan kunci penandatanganan pembuatnya, lalu programnya diverifikasi dengan daftar tersebut (Windows dan Linux x86-64; instal sendiri di sistem lain)."
+  },
+  "b30a7feb7dabd853": {
+   "source": "<g1>Help: what a download's error means</g1> (<g2>#3154</g2>): 403 Forbidden, 404 Not Found, an expired link, a busy server or a missing drive, each with what to do; and why a download starts before you click Start Download, which two windows a download opens, and one Download complete window for many downloads, in <g3>the how-to guides</g3>.",
+   "text": "<g1>Bantuan: arti kode kesalahan unduhan</g1> (<g2>#3154</g2>): 403 Forbidden, 404 Not Found, tautan kedaluwarsa, server sibuk, atau drive hilang, masing-masing disertai solusinya; serta alasan unduhan dimulai sebelum Mulai Unduhan diklik, dua jendela yang dibuka oleh unduhan, dan satu jendela Unduhan selesai untuk banyak unduhan, di <g3>panduan petunjuk</g3>."
   },
   "b30dd2c991d1d803": {
    "source": "Open <g1>Downloads → Options</g1> (or <g2>Options</g2> on the toolbar) and go to the <g3>File types</g3> page.",
@@ -24389,6 +24573,10 @@
   "b6590db023b237f0": {
    "source": "As links arrive, MDM asks each server about its file, a few at a time. Each link then shows its real name and size, and whether it is <g1>Online</g1>, <g2>Offline (404)</g2>, <g3>Needs a login</g3> or <g4>Busy, try later</g4>. Offline links come unticked, so you don't queue what isn't there. Links to web pages are hidden by default.",
    "text": "Saat tautan tiba, MDM menanyakan setiap server tentang filenya, beberapa sekaligus. Setiap tautan kemudian menunjukkan nama dan ukurannya yang sebenarnya, dan apakah itu <g1>Online</g1>, <g2>Offline (404)</g2>, <g3>Membutuhkan login</g3> atau <g4>Sibuk, coba lagi nanti</g4>. Tautan offline datang tidak dicentang, jadi Anda tidak mengantrekan apa yang tidak ada. Tautan ke halaman web disembunyikan secara default."
+  },
+  "b6673786bee8279b": {
+   "source": "<g1>Android: a downloaded .apk installs from MDM</g1> (<g2>#3248</g2>): Open hands it to Android's installer, which asks once to allow MDM under \"Install unknown apps\", instead of doing nothing. In the Google Play edition, which may not install apps, Open shows the file in its folder, where the Files app installs it.",
+   "text": "<g1>Android: file .apk yang diunduh dapat dipasang langsung dari MDM</g1> (<g2>#3248</g2>): tombol Buka meneruskannya ke penginstal Android, yang akan meminta izin sekali untuk mengizinkan MDM di menu \"Pasang aplikasi yang tidak dikenal\", alih-alih tidak merespons. Pada edisi Google Play yang tidak diizinkan memasang aplikasi, Buka menampilkan file di foldernya agar dapat dipasang melalui aplikasi File."
   },
   "b66e386cc2af66e1": {
    "source": "<g1>A torrent's unticked files stay out of its folder.</g1> Files you untick in <g2>Add torrent</g2> (or in a torrent's <g3>Files</g3> tab) are no longer made in the download's folder: MDM made every file of the torrent there, unticked ones empty, and small ones that share a piece with a ticked file (subtitles, <x4/> files, pictures beside a video) ended up whole, so it looked as if the whole folder had been downloaded. The parts of the pieces they share with ticked files are kept in MDM's own torrent data now, as other BitTorrent clients do, and a file ticked later gets them from there. A file of yours where an unticked one would be is no longer opened, nor asked about. Torrents added before keep the files they have.",
@@ -24970,6 +25158,10 @@
    "source": "When the video has subtitles, the <g1>Subtitles</g1> list offers them: the uploader's own languages first (and <g2>All the uploader's</g2> when there are several), then the site's automatic captions, marked <g3>automatic</g3>. Of those, only the ones in the language spoken and their translations into English and your interface language are listed; sites like YouTube offer a machine translation into every language they know.",
    "text": "Jika video memiliki subtitel, daftar <g1>Subtitel</g1> menampilkannya: bahasa yang disediakan pengunggah terlebih dahulu (dan <g2>Semua milik pengunggah</g2> jika ada beberapa), lalu teks otomatis dari situs yang diberi tanda <g3>otomatis</g3>. Dari teks otomatis tersebut, daftar hanya menampilkan bahasa yang digunakan dalam video dan terjemahannya ke bahasa Inggris serta bahasa antarmuka Anda. Situs seperti YouTube menawarkan terjemahan mesin ke setiap bahasa yang didukungnya."
   },
+  "ba5a0bd1466ccfb0": {
+   "source": "<g1>YouTube: a Look up that fails on an outdated system yt-dlp says so and offers MDM's own copy</g1> (<g2>#2973</g2>): YouTube's <x3/> error (returned to outdated yt-dlp releases with signed-in browser cookies) is now recognised as an out-of-date yt-dlp failure, so MDM's own copy updates automatically. When MDM ran a system-installed yt-dlp (which MDM never updates automatically) and a Look up fails with an outdated-yt-dlp error, <g4>Download video</g4> now explains why and offers <g5>Use MDM's own copy</g5> (looking the page up again once it is installed), and the browser's video menu shows the same note with its help link.",
+   "text": "<g1>YouTube: jika Cari gagal karena yt-dlp sistem usang, MDM memberitahukan alasannya dan menawarkan salinan MDM sendiri</g1> (<g2>#2973</g2>): kesalahan <x3/> dari YouTube (yang dikembalikan ke versi yt-dlp lama saat menggunakan cookie browser yang masuk) kini dikenali sebagai kegagalan yt-dlp usang, sehingga salinan milik MDM akan diperbarui otomatis. Jika MDM menjalankan yt-dlp yang terpasang di sistem (yang tidak pernah diperbarui otomatis oleh MDM) dan Cari gagal karena kesalahan yt-dlp usang, <g4>Unduh video</g4> kini menjelaskan penyebabnya dan menawarkan <g5>Gunakan salinan MDM sendiri</g5> (memeriksa halaman lagi setelah terpasang), dan menu video di browser menampilkan catatan yang sama beserta tautan bantuannya."
+  },
   "ba5be854c2e3600d": {
    "source": "My antivirus or VirusTotal flags MDM",
    "text": "Antivirus atau VirusTotal saya menandai MDM"
@@ -25058,6 +25250,10 @@
    "source": "The cause, in plain words",
    "text": "Penyebabnya, dengan penjelasan sederhana"
   },
+  "bb15197da0644196": {
+   "source": "<g1>No freeze when Download complete opens while the graphics card is busy</g1> (<g2>#3345</g2>): a new window (Download complete, a download's progress window, a dialog) waited for the graphics card to finish everything MDM had sent it, and a card held up by its driver or another program froze MDM's window for seconds. The window now opens once the card is done, and MDM's window keeps answering meanwhile.",
+   "text": "<g1>Tidak macet saat Unduhan selesai terbuka ketika kartu grafis sibuk</g1> (<g2>#3345</g2>): jendela baru (Unduhan selesai, jendela kemajuan unduhan, kotak dialog) sebelumnya menunggu kartu grafis menyelesaikan semua perintah dari MDM, dan kartu grafis yang tertahan oleh driver atau program lain membuat jendela MDM membeku selama beberapa detik. Sekarang jendela baru terbuka setelah kartu grafis selesai memproses, dan jendela MDM tetap merespons selama proses berjalan."
+  },
   "bb1d1434f0645e44": {
    "source": "Each setting comes from the first rule in the list that names the site and sets it, so put a narrower rule (<x1/>) above a wider one (<x2/>). Use it when one site wants a particular User-Agent, an extra header, fewer connections, only browsers, or a proxy the others don't need. Every field is explained in <g3>Site rules</g3>.",
    "text": "Setiap pengaturan diambil dari aturan pertama dalam daftar yang cocok dengan nama situs dan mengaturnya, jadi letakkan aturan yang lebih spesifik (<x1/>) di atas aturan yang lebih umum (<x2/>). Gunakan opsi ini saat satu situs memerlukan User-Agent tertentu, header tambahan, koneksi lebih sedikit, hanya browser, atau proksi yang tidak dibutuhkan situs lain. Setiap kolom dijelaskan di <g3>Aturan situs</g3>."
@@ -25085,6 +25281,10 @@
   "bb66b5a231ef607c": {
    "source": "<g1>The time</g1> is measured from the download's own connections, as each one opens: MDM sends nothing extra to the server. It is an estimate (the time to open a connection, divided by its round trips: one for http, two for https), so it says <g2>about</g2>. The quickest connection counts.",
    "text": "<g1>Waktu</g1> diukur dari koneksi unduhan itu sendiri, saat masing-masing terbuka: MDM tidak mengirim apa pun tambahan ke server. Ini adalah perkiraan (waktu untuk membuka koneksi, dibagi dengan perjalanan pulang-perginya: satu untuk http, dua untuk https), jadi dikatakan <g2>sekitar</g2>. Koneksi tercepat yang dihitung."
+  },
+  "bb750ceb62240ab0": {
+   "source": "<g1>Firefox and Waterfox</g1> respect the minimum download size when a server sends <x2/>. Small files below the limit stay in the browser.",
+   "text": "<g1>Firefox dan Waterfox</g1> mematuhi ukuran unduhan minimum saat server mengirim <x2/>. File kecil di bawah batas tersebut tetap ditangani browser."
   },
   "bb7b8395813d2ca2": {
    "source": "Chips for what's downloading, unfinished or failed; a failed one says why, with <g1>Retry</g1>.",
@@ -25129,6 +25329,10 @@
   "bbcbbba34c9472d0": {
    "source": "Splitting uses stream copy without re-encoding, so it runs losslessly and near-instantly. Each cut lands on a keyframe, so a chapter can start a second or a few early (yt-dlp's <x1/> makes it exact, but re-encodes, so MDM does not turn it on by default).",
    "text": "Pemotongan menggunakan salinan aliran tanpa pengodean ulang, sehingga berjalan tanpa kehilangan kualitas dan hampir instan. Setiap potongan mendarat pada keyframe, sehingga bab dapat dimulai satu detik atau beberapa detik lebih awal (opsi <x1/> yt-dlp membuatnya tepat, tetapi mengodekan ulang, jadi MDM tidak mengaktifkannya secara default)."
+  },
+  "bbcd0b2e4dfa66ac": {
+   "source": "<g1>A free connection helps the part that would finish last</g1>: it used to split the part with the most bytes left in half, whatever the speeds. It now picks the part that would finish last and takes a share that matches the two connections' speeds, so both end together and the end of a download waits less for a slow connection.",
+   "text": "<g1>Koneksi yang bebas membantu bagian yang diperkirakan selesai paling akhir</g1>: sebelumnya koneksi bebas membagi dua bagian yang memiliki sisa bita terbanyak, terlepas dari kecepatannya. Kini koneksi tersebut memilih bagian yang diperkirakan selesai paling akhir dan mengambil porsi yang sesuai dengan kecepatan kedua koneksi, sehingga keduanya selesai bersamaan dan akhir unduhan tidak terlalu lama menunggu koneksi yang lambat."
   },
   "bbd1168d6adb5cdd": {
    "source": "It knows where to allow MDM in Windows Security, Avast, AVG, Kaspersky, ESET, Norton, Bitdefender and McAfee on Windows, Little Snitch and LuLu on macOS, and OpenSnitch and ufw on Linux. For any other, it tells you where to look. macOS's own firewall only filters incoming connections, so it never blocks MDM.",
@@ -25926,6 +26130,10 @@
    "source": "<g1>It needs ffmpeg.</g1> Without it, or when the picture can't be had, the file is saved as before, without a cover, and the download's log says why.",
    "text": "<g1>Ini membutuhkan ffmpeg.</g1> Tanpa itu, atau ketika gambar tidak dapat diperoleh, file disimpan seperti sebelumnya, tanpa sampul, dan log unduhan menjelaskan alasannya."
   },
+  "c1bb84caeb43c35d": {
+   "source": "<g1>\"Why MDM can't connect\" no longer opens at start when nothing is downloading</g1> (<g2>#3335</g2>): with no internet yet when MDM starts (a VPN still to connect), the failed update check opened it. A failure of MDM's own request now stays in its log, and the notice opens only when one of your downloads can't connect.",
+   "text": "<g1>\"Alasan MDM tidak dapat tersambung\" tidak lagi terbuka saat mulai jika tidak ada yang sedang diunduh</g1> (<g2>#3335</g2>): jika belum ada koneksi internet saat MDM dimulai (misalnya VPN masih menyambung), pemeriksaan pembaruan yang gagal akan membuka dialog tersebut. Kegagalan permintaan milik MDM sendiri kini hanya dicatat di log, dan pemberitahuan hanya terbuka jika salah satu unduhan Anda gagal tersambung."
+  },
   "c1d77bb835bb6ef4": {
    "source": "Debrid service accounts",
    "text": "Akun layanan debrid"
@@ -26154,6 +26362,10 @@
    "source": "The progress window no longer shows scroll bars over content that fits: at an interface size above 100 % (125 %, say) the window's client comes back a pixel short of its content, which the pane read as content to scroll to, put up a horizontal bar and then a vertical one beside it (<g1>#672</g1>).",
    "text": "Jendela progres tidak lagi menampilkan bilah gulir pada konten yang pas: pada ukuran antarmuka di atas 100% (misalnya 125%), area klien jendela lebih pendek satu piksel dari kontennya, sehingga panel menganggap ada konten yang perlu digulir, lalu memunculkan bilah horizontal dan bilah vertikal di sampingnya (<g1>#672</g1>)."
   },
+  "c384b9d0cdae94c1": {
+   "source": "<g1>Android: the APKs carry a v1 (JAR) signature as well as v2 and v3</g1>, for package installers that read only the oldest kind of signature. The release check makes sure all three are there.",
+   "text": "<g1>Android: file APK kini menyertakan tanda tangan v1 (JAR) selain v2 dan v3</g1>, untuk penginstal paket yang hanya mengenali jenis tanda tangan terlama. Pemeriksaan rilis memastikan ketiganya tersedia."
+  },
   "c39475c811938808": {
    "source": "After deleting, the next download in the list is selected, so you can press <g1>Delete</g1> again.",
    "text": "Setelah menghapus, unduhan berikutnya dalam daftar akan dipilih, sehingga Anda dapat menekan <g1>Delete</g1> lagi."
@@ -26345,6 +26557,10 @@
   "c4f90bf5221911e1": {
    "source": "Batch downloads in Mister Download Manager: a numbered series of files from one address with an asterisk, or every link in a text file at once.",
    "text": "Unduhan batch di Mister Download Manager: serangkaian file bernomor dari satu alamat dengan tanda bintang, atau setiap tautan dalam file teks sekaligus."
+  },
+  "c4fd12c1bbdba40f": {
+   "source": "<g1>Finished torrents no longer download their deleted files again by themselves</g1> (<g2>#2732</g2>): with <g3>Keep sharing torrents after they finish</g3> on, a finished torrent whose files were deleted made them again when MDM started and downloaded them out of sight, while its row still said Complete, so <g4>Stop</g4> had nothing to stop. Now such a torrent isn't shared (<g5>Recheck</g5> shows what is missing, and <g6>Resume</g6> then downloads it); one that finds pieces missing while it is shared stops and says so in its event log, and <g7>Resume</g7> downloads them again.",
+   "text": "<g1>Torrent yang sudah selesai tidak lagi mengunduh ulang file yang dihapus secara otomatis</g1> (<g2>#2732</g2>): jika opsi <g3>Terus berbagi torrent setelah selesai</g3> aktif, torrent selesai yang filenya dihapus sebelumnya akan membuat ulang file tersebut saat MDM dimulai dan mengunduhnya di latar belakang, sementara barisnya tetap berstatus Selesai, sehingga tombol <g4>Hentikan</g4> tidak berfungsi. Kini torrent semacam itu tidak dibagikan (<g5>Periksa ulang</g5> menampilkan bagian yang hilang, dan <g6>Lanjutkan</g6> akan mengunduhnya); torrent yang mendeteksi potongan hilang saat sedang dibagikan akan berhenti dan mencatatnya di log peristiwa, lalu <g7>Lanjutkan</g7> akan mengunduh ulang potongan tersebut."
   },
   "c51273f7728c8c97": {
    "source": "Open Tasks → Torrent settings..., untick Keep sharing torrents after they finish and click OK. Finished torrents then stop at once instead of sharing…",
@@ -26974,6 +27190,10 @@
    "source": "<g1>Windows, macOS, Linux</g1><g2>The download list (help)<x3/></g2>",
    "text": "<g1>Windows, macOS, Linux</g1><g2>Daftar unduhan (bantuan)<x3/></g2>"
   },
+  "c948c86c083ff07b": {
+   "source": "<g1>Browser add-on</g1> Links from a paused or excluded site to a separate download server stay in the browser when the page hides the referrer and the browser identifies the source site (<g2>#2741</g2>).",
+   "text": "<g1>Ekstensi browser</g1> Tautan dari situs yang dijeda atau dikecualikan ke server unduhan terpisah tetap berada di browser jika halaman menyembunyikan perujuk dan browser mengenali situs asalnya (<g2>#2741</g2>)."
+  },
   "c951d2391df70c41": {
    "source": "A live stream is recorded as it plays. The progress window says <g1>Recording...</g1>. Click <g2>Stop and save</g2> when you have enough: MDM makes the recording an MP4 you can keep. The last few seconds before you stopped may be missing. If an MP4 can't be made, you get a <x3/> file that most players open.",
    "text": "Siaran langsung direkam saat sedang diputar. Jendela progres akan menampilkan <g1>Merekam...</g1>. Klik <g2>Hentikan dan simpan</g2> bila sudah selesai: MDM akan mengubah rekaman tersebut menjadi file MP4 yang siap disimpan. Beberapa detik terakhir sebelum dihentikan mungkin terlewat. Jika MP4 tidak dapat dibuat, Anda akan mendapatkan file <x3/> yang bisa dibuka oleh sebagian besar pemutar media."
@@ -27529,6 +27749,10 @@
   "cca215a39bfa83ba": {
    "source": "<g1>Less memory in the notification area</g1> (<g2>#72</g2>): closed to the tray, or minimized there (on by default), MDM gives the memory it isn't using back to Windows. Task Manager's <g3>Memory</g3> drops from about 50 MB to under 10 MB (with 500 downloads in the list, from 58 to about 14 MB). It gives it back again 2 minutes after hiding, when the clock's ticks and a one-time allocation have brought some back, then every 10 minutes while MDM stays there. After the language list (which needs a font for every script) closes, those fonts are let go: about 70 MB less than before. On Linux the heap's free memory goes back to the system the same way. <g4>MDM uses a lot of memory</g4> explains Task Manager's figures.",
    "text": "<g1>Lebih sedikit memori di area notifikasi</g1> (<g2>#72</g2>): ditutup ke baki, atau diminimalkan di sana (aktif secara default), MDM mengembalikan memori yang tidak digunakannya ke Windows. <g3>Memori</g3> Pengelola Tugas turun dari sekitar 50 MB menjadi di bawah 10 MB (dengan 500 unduhan dalam daftar, dari 58 menjadi sekitar 14 MB). Ini mengembalikannya lagi 2 menit setelah disembunyikan, ketika detak jam dan alokasi satu kali telah mengembalikan sebagian, lalu setiap 10 menit selama MDM tetap di sana. Setelah daftar bahasa (yang membutuhkan font untuk setiap skrip) ditutup, font-font tersebut dilepaskan: sekitar 70 MB lebih sedikit dari sebelumnya. Di Linux, memori bebas heap kembali ke sistem dengan cara yang sama. <g4>MDM menggunakan banyak memori</g4> menjelaskan angka-angka Pengelola Tugas."
+  },
+  "cca6ea1e67fc3930": {
+   "source": "<g1>Archives:</g1> an archive downloaded again under the same name is extracted again. With \"delete the archive after extracting\" on, the new download had the path of the one extracted before, and MDM skipped it as already done, without a word (#3389).",
+   "text": "<g1>Arsip:</g1> arsip yang diunduh ulang dengan nama yang sama kini diekstrak kembali. Saat opsi \"hapus arsip setelah mengekstrak\" aktif, unduhan baru sebelumnya memakai jalur arsip yang sudah diekstrak, dan MDM melewatinya begitu saja karena dianggap sudah selesai (#3389)."
   },
   "ccac18041a0a55cb": {
    "source": "In <g1>Download File Info</g1>, click <g2>Download Later</g2>.",
@@ -28217,6 +28441,10 @@
   "d1d2e4e66ad3b5b3": {
    "source": "Press the combination: two or three keys, at least one of them Ctrl, Alt, Shift (or Cmd on a Mac), such as <g1>Ctrl+Alt+D</g1>.",
    "text": "Tekan kombinasinya: dua atau tiga tombol, setidaknya salah satunya Ctrl, Alt, Shift (atau Cmd di Mac), seperti <g1>Ctrl+Alt+D</g1>."
+  },
+  "d1d7f3678cb2048c": {
+   "source": "Download Mister Download Manager 0.6.1, the free, open-source download manager: Windows installer and portable zip, macOS .dmg and Linux AppImage, .deb and .rpm, plus the browser extension. No ads, no bundled software.",
+   "text": "Unduh Mister Download Manager 0.6.1, pengelola unduhan gratis dan sumber terbuka: alat penginstal dan zip portabel Windows, .dmg macOS, serta AppImage, .deb, dan .rpm Linux, ditambah ekstensi browser. Tanpa iklan, tanpa perangkat lunak bundel."
   },
   "d1da74fa51d7a4d1": {
    "source": "The rubber band's edge",
@@ -28966,6 +29194,10 @@
    "source": "A torrent in a queue that gets no data for 5 minutes (no peers, or none that send) keeps looking for peers, but stops holding its queue's place: the queue's next download starts meanwhile, so one torrent without peers never holds up the rest. Its event log says so, and it counts again once data comes (<g1>Queues and scheduler</g1>).",
    "text": "Torrent dalam antrean yang tidak menerima data selama 5 menit (tidak ada peer, atau tidak ada yang mengirim) akan terus mencari peer, tetapi melepaskan posisinya dalam antrean: unduhan berikutnya dalam antrean akan dimulai sementara itu, sehingga satu torrent tanpa peer tidak menghambat unduhan lainnya. Log peristiwa akan mencatatnya, dan torrent akan kembali diperhitungkan setelah data masuk (<g1>Antrean dan penjadwal</g1>)."
   },
+  "d6e52c275346d4e6": {
+   "source": "<g1>Android browser: an \"open in app\" link MDM itself would take stays in the browser</g1> (<g2>#2736</g2>): a file's address a page handed to apps reached MDM as if another app had shared it, without the page's cookies or the tab's private mode, and left the browser for the downloads list. It now opens in the tab like any link, so the file goes through the browser's own download and you come back to the page.",
+   "text": "<g1>Browser Android: tautan \"buka di aplikasi\" yang bisa ditangani MDM tetap berada di browser</g1> (<g2>#2736</g2>): alamat file yang dialihkan halaman ke aplikasi sebelumnya diterima MDM seolah dibagikan dari aplikasi lain, tanpa cookie halaman atau mode pribadi tab, dan langsung keluar dari browser ke daftar unduhan. Sekarang tautan terbuka di tab seperti tautan biasa, sehingga file diunduh melalui browser sendiri dan Anda tetap berada di halaman tersebut."
+  },
   "d6e7579e50d8b0d9": {
    "source": "<g1>Regular expressions</g1>, for those who want them, in the same two boxes.",
    "text": "<g1>Ekspresi reguler</g1>, bagi yang menginginkannya, di dua kotak yang sama."
@@ -29541,6 +29773,10 @@
   "db334e330a34756c": {
    "source": "<g1>Downloads → Statistics...</g1> (also in the <g2>Help</g2> menu) shows what MDM has downloaded for you: how much, how fast, from where and how reliably. Choose a period at the top: <g3>Today</g3>, <g4>Last 7 days</g4>, <g5>Last 30 days</g5>, <g6>This year</g6> or <g7>All time</g7>.",
    "text": "<g1>Unduhan → Statistics...</g1> (juga ada di menu <g2>Bantuan</g2>) menampilkan apa saja yang telah diunduh MDM untuk Anda: seberapa banyak, seberapa cepat, dari mana asalnya, dan tingkat keandalannya. Pilih periode di bagian atas: <g3>Today</g3>, <g4>Last 7 days</g4>, <g5>Last 30 days</g5>, <g6>This year</g6>, atau <g7>All time</g7>."
+  },
+  "db465f7dcabc6af7": {
+   "source": "<g1>Going back to an older MDM and then forward again no longer loses your download list</g1> (<g2>#3043</g2>): MDM 0.5.2 can't read a list 0.6 saved with something it doesn't know (a TorBox or Mega-Debrid account), put it aside and started an empty one, and 0.6 then kept that empty list. Now MDM keeps a copy of its list that older versions never touch, and when it starts after one that couldn't read the list, it brings the list back, settings included, with the downloads added meanwhile. The downloads of a list 0.6.0 saved come back too, from the copy 0.5.2 put aside. The older version still removes the passwords and keys its own list doesn't name from the keychain, so those may need typing again.",
+   "text": "<g1>Kembali ke versi MDM yang lebih lama lalu memperbaruinya lagi tidak lagi menghilangkan daftar unduhan Anda</g1> (<g2>#3043</g2>): MDM 0.5.2 tidak dapat membaca daftar yang disimpan versi 0.6 berisi entri asing (akun TorBox atau Mega-Debrid), lalu menyisihkannya dan membuat daftar kosong baru, yang kemudian dipertahankan oleh versi 0.6. Kini MDM menyimpan salinan daftar yang tidak akan disentuh oleh versi lama, dan saat MDM berjalan setelah versi yang gagal membaca daftar, MDM memulihkan daftar tersebut beserta pengaturannya, termasuk unduhan yang ditambahkan sebelumnya. Unduhan dari daftar yang disimpan versi 0.6.0 juga dipulihkan dari salinan yang disisihkan oleh 0.5.2. Versi lama tetap menghapus kata sandi dan kunci yang tidak tercantum dalam daftarnya dari gantungan kunci, sehingga Anda mungkin perlu mengetiknya kembali."
   },
   "db4c2a14ffb844bb": {
    "source": "Its styles",
@@ -30250,6 +30486,10 @@
    "source": "A running queue starts its downloads in list order, a few at a time (four by default). When one fails, it moves to the end of the queue and is tried again 30 seconds later. The queue stops when nothing is left to download.",
    "text": "Antrean yang berjalan memulai unduhannya sesuai urutan daftar, beberapa sekaligus (empat secara default). Ketika satu gagal, ia berpindah ke akhir antrean dan dicoba lagi 30 detik kemudian. Antrean berhenti ketika tidak ada lagi yang perlu diunduh."
   },
+  "e0fe4dd8eb0feeba": {
+   "source": "<g1>macOS: every window besides the main one has its title bar again</g1> (<g2>#2735</g2>): on macOS 26 and later, Download status, Check for updates and the other dialogs showed their title and their three buttons over whatever was behind them, and the bar didn't respond properly to clicks or drags. They are opaque windows with macOS's own title bar again, as the main window is.",
+   "text": "<g1>macOS: setiap jendela selain jendela utama kini memiliki bilah judul kembali</g1> (<g2>#2735</g2>): pada macOS 26 dan yang lebih baru, Status unduhan, Periksa pembaruan, dan dialog lainnya menampilkan judul serta ketiga tombolnya langsung di atas konten di belakangnya, dan bilah tersebut tidak merespons klik atau seretan dengan benar. Jendela-jendela tersebut kini kembali buram dengan bilah judul bawaan macOS, sama seperti jendela utama."
+  },
   "e0fefafc3ced4b15": {
    "source": "<g1>Image galleries</g1><g2>Paste a gallery's address and MDM saves all its pictures into a folder of their own.</g2>",
    "text": "<g1>Galeri gambar</g1><g2>Tempel alamat galeri dan MDM akan menyimpan semua gambarnya ke dalam folder tersendiri.</g2>"
@@ -30521,6 +30761,10 @@
   "e2fd0caab888deaf": {
    "source": "<g1>No more crash when MDM draws with OpenGL and the graphics driver can't switch between its windows for a moment.</g1> Some drivers (an Intel HD Graphics 520 under Windows 11) now and then refuse to let MDM draw in one of its windows, often while a dialog opens or closes, and MDM closed with an error (<x2/>, or <x3/>). That window's frame is now skipped and drawn again a moment later, and the other windows go on. A window that still can't be drawn after a few seconds counts as a lost graphics card: MDM starts again, and if that happens twice within 10 minutes, MDM on Windows draws with Direct3D 12 for a while instead, as when OpenGL fails as MDM starts (<g4>#1448</g4>).",
    "text": "<g1>Tidak ada lagi crash saat MDM merender dengan OpenGL dan driver grafis tidak dapat beralih antarjendelanya untuk sesaat.</g1> Sejumlah driver (seperti Intel HD Graphics 520 di Windows 11) terkadang menolak permintaan MDM untuk merender di salah satu jendelanya, sering kali saat dialog dibuka atau ditutup, sehingga MDM tertutup dengan pesan kesalahan (<x2/>, atau <x3/>). Bingkai jendela tersebut kini dilewati dan dirender ulang sesaat kemudian, sementara jendela lain tetap berjalan normal. Jendela yang masih belum dapat dirender setelah beberapa detik dianggap sebagai hilangnya kartu grafis: MDM dimulai ulang, dan jika hal itu terjadi dua kali dalam 10 menit, MDM di Windows akan beralih merender dengan Direct3D 12 untuk sementara waktu, sama seperti saat OpenGL gagal saat MDM dibuka (<g4>#1448</g4>)."
+  },
+  "e2fd3ebab72c00a1": {
+   "source": "<g1>Local website builds</g1> check for Git history once. In a shallow checkout the build used to start Git and print the same warning for every help page.",
+   "text": "<g1>Build situs web lokal</g1> memeriksa riwayat Git sekali saja. Pada shallow checkout, proses build sebelumnya memanggil Git dan menampilkan peringatan yang sama untuk setiap halaman bantuan."
   },
   "e300155917e63d97": {
    "source": "<g1>Choose the DNS</g1> (<g2>#36</g2>): <g3>Options → Connection → DNS</g3> picks who turns names into addresses for downloads, FTP, MDM's own downloads and the update check. The system's (the default), Cloudflare, Google, Quad9, AdGuard, NextDNS (with your configuration ID) or your own, asked over HTTPS (the default), TLS, or plain over TCP. <g4>Test</g4> shows how long it takes to answer. When it can't be reached, the download stops with a message naming it, unless you allow falling back to the system's DNS; your hosts file and local names stay with the system's. The command line's <x5/> takes <x6/>. Torrent trackers still use the system's DNS, and so do video pages and galleries unless a network adapter is chosen.",
@@ -31045,6 +31289,10 @@
   "e688a5ef3f935184": {
    "source": "Import lists with their names",
    "text": "Impor daftar beserta namanya"
+  },
+  "e69b956b437d5803": {
+   "source": "<g1>Android 8 and 9: the app starts again</g1> (<g2>#2736</g2>, <g3>discussion #3281</g3>): 0.6.0 stopped as it started on Android 8.0 to 9, before its first screen, while it set up what screen readers read.",
+   "text": "<g1>Android 8 dan 9: aplikasi dapat dibuka kembali</g1> (<g2>#2736</g2>, <g3>diskusi #3281</g3>): versi 0.6.0 langsung terhenti saat baru dibuka di Android 8.0 hingga 9, sebelum layar pertama muncul, ketika menyiapkan data pembaca layar."
   },
   "e6a274a5f0118ef4": {
    "source": "<g1>One summary, and a tray panel</g1><g2>One Downloads complete window, and every running download one click away.</g2>",
@@ -32490,6 +32738,10 @@
    "source": "<g1>Test archives when their download completes, up to</g1> (4 GB at first), on by default, reads a ZIP, 7z or RAR archive back and checks every file in it before the download counts as done. A damaged archive is offered for <g2>Redownload</g2>.",
    "text": "<g1>Uji arsip saat unduhan selesai, hingga</g1> (awalnya 4 GB), aktif secara default, membaca ulang arsip ZIP, 7z, atau RAR dan memeriksa setiap file di dalamnya sebelum unduhan dianggap selesai. Arsip yang rusak akan ditawarkan untuk <g2>Unduh ulang</g2>."
   },
+  "f08ff918f4fa3439": {
+   "source": "<g1>Downloads you paused stay paused when you add more</g1> (<g2>#2736</g2>): starting a playlist, Batch download's links or Link grabber's links resumed every download paused by hand in the same queue first, and the new ones waited behind them. Now only the new ones start; a queue's own Start still starts everything in it.",
+   "text": "<g1>Unduhan yang Anda jeda tetap terjeda saat Anda menambahkan unduhan lain</g1> (<g2>#2736</g2>): memulai daftar putar, tautan Unduh batch, atau tautan Link grabber sebelumnya melanjutkan setiap unduhan yang dijeda manual di antrean yang sama terlebih dahulu, dan unduhan baru menunggu di belakangnya. Sekarang hanya unduhan baru yang dimulai; tombol Mulai milik antrean tetap memulai semua unduhan di dalamnya."
+  },
   "f09a7e7e0cc71c2e": {
    "source": "In the system's keychain, as are Sites Logins' passwords and the proxy's. MDM's settings keep only a reference to it. <g1>Options → Accounts</g1> says where they are on your computer.",
    "text": "Di rantai kunci sistem, seperti kata sandi Login Situs dan proksi. Pengaturan MDM hanya menyimpan referensi ke sana. <g1>Opsi → Akun</g1> menunjukkan lokasi penyimpanannya di komputer Anda."
@@ -32497,6 +32749,10 @@
   "f09d8a183f62958e": {
    "source": "The computer has to be asleep, not shut down. On Windows the power plan must allow wake timers: the Scheduler says when it doesn't, and <g1>Change</g1> opens the setting. On Linux an administrator allows it once. On macOS only an administrator can schedule a wake, so the option is greyed there. MDM never asks for an administrator's password.",
    "text": "Komputer harus dalam keadaan tidur, bukan mati. Di Windows, rencana daya harus mengizinkan pengatur waktu bangun: Penjadwal akan memberi tahu jika tidak, dan <g1>Ubah</g1> akan membuka pengaturan. Di Linux, administrator mengizinkannya sekali. Di macOS, hanya administrator yang dapat menjadwalkan bangun, jadi opsi tersebut berwarna abu-abu di sana. MDM tidak pernah meminta kata sandi administrator."
+  },
+  "f0a48195999515a5": {
+   "source": "<g1>Video helpers: MDM uses its own yt-dlp, ffmpeg and gallery-dl, not whatever it finds on the computer</g1> (<g2>#2731</g2>): a copy on the <x3/> (an old pip install, say) was used in place of MDM's own, and a yt-dlp that old made every video look-up fail (\"no such option: --no-exec\"). Wherever MDM has a copy of its own for the system, it now offers and keeps that one; a program you pick with <g4>Use another program...</g4> is still used, and the system's only where MDM has none.",
+   "text": "<g1>Pembantu video: MDM menggunakan yt-dlp, ffmpeg, dan gallery-dl miliknya sendiri, bukan yang ditemukan di komputer</g1> (<g2>#2731</g2>): salinan pada <x3/> (misalnya instalasi lama dari pip) sebelumnya digunakan menggantikan versi MDM sendiri, dan yt-dlp usang tersebut menyebabkan pencarian video gagal (\"no such option: --no-exec\"). Jika MDM memiliki salinan sendiri untuk sistem tersebut, MDM kini menyediakan dan mempertahankan salinan itu; program yang Anda pilih dengan <g4>Gunakan program lain...</g4> tetap digunakan, dan program sistem hanya dipakai jika MDM tidak menyediakannya."
   },
   "f0af16f8827248d2": {
    "source": "<g1>.AppImage</g1> · <g2>.deb</g2> · <g3>.rpm</g3> · <g4>.tar.gz</g4>",
@@ -33285,6 +33541,10 @@
   "f754f9d62d5f6ee6": {
    "source": "Encryption",
    "text": "Enkripsi"
+  },
+  "f7558c9279e0a2c2": {
+   "source": "<g1>Android: tapping or typing in a search box no longer risks closing the app</g1> (<g2>#2736</g2>): until the keyboard had sent any text, the app read an empty text the wrong way (Settings → Language → Find, for one).",
+   "text": "<g1>Android: mengetuk atau mengetik di kotak pencarian tidak lagi berisiko menutup aplikasi</g1> (<g2>#2736</g2>): sebelum keyboard mengirim teks apa pun, aplikasi salah membaca teks kosong (salah satunya di Pengaturan → Bahasa → Cari)."
   },
   "f755cffac2f4994b": {
    "source": "Leave one download to the browser",
