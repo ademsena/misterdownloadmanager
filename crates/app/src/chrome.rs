@@ -969,6 +969,12 @@ fn keyboard<C: Clone>(
     // A letter's key ran an item (or opened a submenu): the text it typed, next, is the same
     // press, not another.
     let mut typed_by_key = false;
+    // A key that goes to a row brings a long list to it, the row it is on already too (Home on
+    // the first row, after the wheel).
+    let to_row = keys.iter().any(|press| {
+        use egui::Key::{ArrowDown, ArrowUp, End, Home};
+        matches!(press, Press::Key(ArrowDown | ArrowUp | End | Home))
+    });
     for press in keys {
         let children: Option<&[MenuEntry<C>]> = open_sub.and_then(|i| match entries.get(i) {
             Some(MenuEntry::Sub(_, _, c)) => Some(c.as_slice()),
@@ -1062,6 +1068,10 @@ fn keyboard<C: Clone>(
     }
     ctx.data_mut(|d| {
         d.insert_temp(kb_key, (hl0, hl1));
+        if to_row && let Some(mut list) = d.get_temp::<ListScroll>(ListScroll::key(sub_key)) {
+            list.row = None;
+            d.insert_temp(ListScroll::key(sub_key), list);
+        }
         match open_sub {
             Some(i) => {
                 d.insert_temp(sub_key, i);
@@ -1957,8 +1967,8 @@ fn level_columns(view: Rect, inset: f32, scrolls: bool) -> (Rect, Rect) {
 struct ListScroll {
     /// How far down the rows are scrolled, in points.
     at: f32,
-    /// The keyboard's row the list last followed: it follows a row once, when the row changes,
-    /// so the wheel and the bar can move the list away from it.
+    /// The keyboard's row the list last followed (none: a key was pressed since, [`keyboard`]).
+    /// It follows a row once, so the wheel and the bar can move the list away from it.
     row: Option<usize>,
     /// The press that is down, when it started on the list.
     press: Option<ListPress>,
@@ -4525,6 +4535,7 @@ mod tests {
                 ui.ctx()
                     .data_mut(|d| d.insert_temp(super::list_anchor_key("t-long"), Self::BOX));
                 if open {
+                    super::keyboard(ui.ctx(), &self.entries, self.sub_key, false);
                     super::popup_level_in(
                         ui.ctx(),
                         MenuKind::List,
@@ -4818,6 +4829,26 @@ mod tests {
         l.pass(vec![button(p, false)]);
         assert!(l.view().contains(p), "the list covers its box");
         assert_eq!(l.chosen, None);
+    }
+
+    /// Home on the first row, the list scrolled away from it: the list is on it again.
+    #[test]
+    fn home_brings_a_long_list_back_to_the_first_row() {
+        let mut l = LongList::new(0);
+        l.open();
+        l.light(0);
+        l.pass(vec![]);
+        let p = l.middle();
+        l.pass(vec![egui::Event::PointerMoved(p)]);
+        l.light(0);
+        for _ in 0..30 {
+            l.pass(vec![wheel(1.0)]);
+        }
+        assert_eq!(l.shown().last(), Some(&59), "{:?}", l.shown());
+        l.light(0);
+        l.pass(vec![]);
+        l.pass(vec![key(egui::Key::Home, egui::Modifiers::NONE)]);
+        assert_eq!(l.shown().first(), Some(&0), "{:?}", l.shown());
     }
 
     /// The menu told in the window for screen readers has a long list's rows where the list
