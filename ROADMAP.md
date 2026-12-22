@@ -3763,6 +3763,9 @@ Released on 2026-12-20: everything below is in version 0.6.1.
 
 These ship in the next version.
 
+- ✅ Videos: when a piece server answers 429 or 503, a stream's connections wait out the server's pause
+  together and go on in parallel (no more last pieces crawling at 99 %); a busy moment counts as one
+  pause, not one per connection
 - ✅ Thousands of finished downloads deleted at once, with their files, no longer freeze or crash
   MDM ([#3368](https://github.com/anefzaoui/misterdownloadmanager/issues/3368))
 - ✅ Translations live in the repository only: Weblate is no longer used, its gettext copies and the
