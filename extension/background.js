@@ -1895,6 +1895,9 @@ function streamOf(sender) {
   return (master || first).url;
 }
 
+// How many playlists `streamFor` reads at most to find one that is no preview.
+const PREVIEWS_READ = 3;
+
 // The same for a player that plays from a blob: (asked by the button over it or the right-click
 // menu), reading the tab's possible manifests when no stream is known (#171): the frame's own
 // first, then the tab's other frames'.
@@ -1905,6 +1908,15 @@ async function streamFor(sender) {
   const own = () => ((media.get(tabId) || { items: [] }).items.some((it) => isStream(it) && it.frameId === frameId));
   if (!own()) await sniffTab(tabId, new Set([frameId]));
   if (!own() && !streamOf(sender)) await sniffTab(tabId, null);
+  // Several streams there: the one that would go is read first, as a player's hover preview often
+  // loads before its video. A tab's only stream goes as it is, nothing more asked of its site.
+  const streams = ((media.get(tabId) || { items: [] }).items).filter(isStream);
+  for (let i = 0; i < PREVIEWS_READ && streams.length > 1; i++) {
+    const it = streams.find((s) => s.url === streamOf(sender));
+    if (!it || it.info || it.kind !== "hls") break;
+    it.info = await probe(it);
+    keepMedia();
+  }
   return streamOf(sender);
 }
 

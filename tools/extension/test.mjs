@@ -8614,6 +8614,21 @@ const until = async (what, ms, check) => {
   assert.deepEqual(await message({ type: "video-played", duration: 4, height: 480 }), { several: 2 });
   assert.equal((await message({ type: "video-lookup", url: page, title: "Episode 1" })).show, "https://streams.test/w/index.m3u8");
   ok("video button: a preview alone is no video, and two players that load together stay two");
+
+  // Nothing read before (no popup, no question what played): the button's look-up reads the
+  // stream it would send, finds a preview, and sends the video. A tab's only stream isn't read.
+  const fresh = async (urls) => {
+    listeners.tabUpdated(4, { url: "https://elsewhere.test/" });
+    listeners.tabUpdated(4, { url: page });
+    await settle();
+    for (const u of urls) listeners.responseStarted(res(u, "xmlhttprequest", H("application/vnd.apple.mpegurl"), { tabId: 4 }));
+    await settle();
+    return (await message({ type: "video-lookup", url: page, title: "Episode 1" })).show;
+  };
+  const video = "https://streams.test/v/master.m3u8";
+  assert.equal(await fresh(["https://streams.test/preview.m3u8", video, "https://streams.test/v/720p/index.m3u8"]), video);
+  assert.equal(await fresh(["https://streams.test/preview.m3u8"]), "https://streams.test/preview.m3u8", "the only stream, not read");
+  ok("video button: a preview that loaded first is read at the look-up, and the video sent");
 }
 assert.deepEqual(complaints, [], "nothing written to the console as an error or warning");
 

@@ -3837,7 +3837,7 @@ These ship in the next version.
   browsing data) no longer load the home page under them, so they no longer freeze where the
   browser's page does (clearing the data itself still starts the browser's engine); Back returns
   to Settings ([#3532](https://github.com/anefzaoui/misterdownloadmanager/issues/3532))
-- ✅ Videos: a player's **trick-play (I-frames only) preview playlist** is never taken for the video, and
+- ✅ Videos: a player's **trick-play (I-frames only) preview playlist** is no longer taken for the video, and
   a master playlist stands for its own variants and sound playlists when the browser add-on picks the
   stream the button over a video sends or asks what the tab played (two players on a page stay two)
 - ✅ Without a window (`--headless`), the browser's **Download video** button works: the quality
