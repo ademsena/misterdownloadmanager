@@ -3763,11 +3763,13 @@ Released on 2026-12-20: everything below is in version 0.6.1.
 
 These ship in the next version.
 
-- ✅ **Drop-down lists that are too long for the screen** (the Subtitles list and the rest) stay inside the
-  window, scroll with the mouse wheel and the arrow keys, and show a scroll bar, so a page with dozens
-  of subtitle languages can still be chosen
 - ✅ Thousands of finished downloads deleted at once, with their files, no longer freeze or crash
   MDM ([#3368](https://github.com/anefzaoui/misterdownloadmanager/issues/3368))
+- ✅ **Drop-down lists that are too long for the screen** (the Subtitles list and the rest) stay inside
+  the screen and scroll: with the mouse wheel, a scroll bar, a finger and the arrow keys. They open on
+  the chosen row, and a screen reader reaches every row, so a page with dozens of subtitle languages
+  can still be chosen from
+  ([#3628](https://github.com/anefzaoui/misterdownloadmanager/pull/3628))
 - ✅ Translations live in the repository only: Weblate is no longer used, its gettext copies and the
   tools for them are gone, and a translation is fixed in `i18n/<code>.tsv` with a pull request
   ([#3319](https://github.com/anefzaoui/misterdownloadmanager/issues/3319))
