@@ -4551,6 +4551,12 @@ mod tests {
             self.frame(true, events);
         }
 
+        /// Opened: egui only measures an area in its first pass, and shows it in the next.
+        fn open(&mut self) {
+            self.pass(vec![]);
+            self.pass(vec![]);
+        }
+
         /// The keyboard's row, as the arrow keys leave it.
         fn light(&self, row: usize) {
             let kb: (Option<usize>, Option<usize>) = (Some(row), None);
@@ -4611,6 +4617,7 @@ mod tests {
             unit: egui::MouseWheelUnit::Line,
             delta: vec2(0.0, -notches),
             phase: egui::TouchPhase::Move,
+            source: egui::MouseWheelSource::Wheel,
             modifiers: Default::default(),
         }
     }
@@ -4620,7 +4627,7 @@ mod tests {
     #[test]
     fn a_long_list_keeps_where_the_wheel_left_it_after_a_key() {
         let mut l = LongList::new(0);
-        l.pass(vec![]);
+        l.open();
         l.light(45);
         l.pass(vec![]);
         assert!(l.shown().contains(&45), "row 45 in {:?}", l.shown());
@@ -4645,7 +4652,7 @@ mod tests {
     #[test]
     fn every_row_of_a_long_list_is_reached() {
         let mut l = LongList::new(0);
-        l.pass(vec![]);
+        l.open();
         for i in (0..60).chain((0..60).rev()) {
             l.light(i);
             l.pass(vec![]);
@@ -4666,7 +4673,7 @@ mod tests {
     #[test]
     fn a_long_list_opens_on_its_chosen_row() {
         let mut l = LongList::new(40);
-        l.pass(vec![]);
+        l.open();
         assert!(l.shown().contains(&40), "row 40 in {:?}", l.shown());
         let p = l.middle();
         l.pass(vec![egui::Event::PointerMoved(p)]);
@@ -4679,7 +4686,7 @@ mod tests {
         assert_eq!(l.shown().first(), Some(&0), "{:?}", l.shown());
         l.frame(false, vec![]);
         l.frame(false, vec![]);
-        l.pass(vec![]);
+        l.open();
         assert!(l.shown().contains(&40), "row 40 in {:?}", l.shown());
     }
 
@@ -4688,8 +4695,7 @@ mod tests {
     #[test]
     fn a_long_lists_scroll_bar_is_dragged_and_clicked() {
         let mut l = LongList::new(0);
-        l.pass(vec![]);
-        l.pass(vec![]);
+        l.open();
         let view = l.view();
         let x = view.right() - 9.0;
         // The thumb, near the top, to the bottom; let go over the rows.
@@ -4741,7 +4747,7 @@ mod tests {
     #[test]
     fn a_screen_reader_reaches_a_long_lists_rows_out_of_view() {
         let mut l = LongList::new(40);
-        l.pass(vec![]);
+        l.open();
         let told: Vec<usize> = (0..60).filter(|i| l.told(*i).is_some()).collect();
         assert_eq!(told, (0..60).collect::<Vec<_>>());
         let (top, bottom) = l.told(0).expect("told");
@@ -4765,7 +4771,7 @@ mod tests {
             force: None,
         };
         let mut l = LongList::new(0);
-        l.pass(vec![]);
+        l.open();
         let from = l.middle();
         let row = l.row_under(from);
         let down = |p| {
