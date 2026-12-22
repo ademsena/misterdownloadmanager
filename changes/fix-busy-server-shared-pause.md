@@ -1,3 +1,3 @@
 ### Fixed
 
-- **A stream's last pieces no longer crawl at 99 %**: when a piece server answers 429 or 503, all of a stream's connections wait out the pause together and then go on in parallel, instead of closing one by one and leaving a single connection to fetch the last pieces. A busy moment counts as one pause however many connections the server turned away in it, so a pause does not end the download early.
+- **A stream's last pieces no longer crawl at 99 %**: when a piece server answers 429 or 503, the connections it turned away wait out the pause it asks for and go on in parallel, instead of closing down to a single one. Each time it is busy again after a pause, half of the connections go on, never fewer than two, so a server that takes two at a time isn't asked by eight again and again. A busy moment counts as one pause however many connections were turned away in it.
