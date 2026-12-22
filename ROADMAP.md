@@ -3763,9 +3763,6 @@ Released on 2026-12-20: everything below is in version 0.6.1.
 
 These ship in the next version.
 
-- ✅ **A declared video that is gone (404, 410)** (a stale player or a made-up address in the page's
-  metadata) leaves the page's own find standing, so the look-up offers the video yt-dlp found on the
-  page instead of failing
 - ✅ Thousands of finished downloads deleted at once, with their files, no longer freeze or crash
   MDM ([#3368](https://github.com/anefzaoui/misterdownloadmanager/issues/3368))
 - ✅ Translations live in the repository only: Weblate is no longer used, its gettext copies and the
@@ -3794,6 +3791,9 @@ These ship in the next version.
   processor; Google Play still gets its bundle with every processor), and the website rebuilds
   itself as soon as a release's APK is attached, so its Android button links it at once
 - ✅ Website: the new help guides, the **Is it safe?** page, installing on a Mac and the three comparisons translated into all 21 other languages
+- ✅ **A declared video that is gone (404, 410)** (a stale player or a made-up address in the page's
+  metadata) leaves the page's own find standing, so the look-up offers the video yt-dlp found on the
+  page instead of failing
 - ✅ Browser add-on: **Media on this page** lists the sounds a page played from MDM's Options →
   File types → **Don't take files smaller than**, 0 included, instead of a fixed 64 KB (short
   sound effects were missing); while MDM can't be reached it keeps 64 KB, so a page's clicks and
