@@ -3763,6 +3763,9 @@ Released on 2026-12-20: everything below is in version 0.6.1.
 
 These ship in the next version.
 
+- ✅ **Drop-down lists that are too long for the screen** (the Subtitles list and the rest) stay inside the
+  window, scroll with the mouse wheel and the arrow keys, and show a scroll bar, so a page with dozens
+  of subtitle languages can still be chosen
 - ✅ Thousands of finished downloads deleted at once, with their files, no longer freeze or crash
   MDM ([#3368](https://github.com/anefzaoui/misterdownloadmanager/issues/3368))
 - ✅ Translations live in the repository only: Weblate is no longer used, its gettext copies and the
