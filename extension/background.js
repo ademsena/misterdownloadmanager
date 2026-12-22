@@ -1883,9 +1883,15 @@ const mediaBack = session
 
 // The stream a frame's player loaded first (its master playlist), else the tab's.
 function streamOf(sender) {
-  const list = ((sender.tab && media.get(sender.tab.id)) || { items: [] }).items.filter(isStream);
-  const mine = list.find((s) => s.frameId === sender.frameId);
-  return (mine || list[0] || {}).url || "";
+  const all = ((sender.tab && media.get(sender.tab.id)) || { items: [] }).items.filter(isStream);
+  // A trick-play (I-frames only) playlist is a player's hover preview, never the video.
+  const list = all.filter((s) => !(s.info && s.info.frames));
+  const pool = list.length ? list : all;
+  // A master playlist names every quality: it stands for its variants and sound playlists.
+  const master = (arr) => arr.find((s) => s.info && !s.info.failed && s.info.children && s.info.children.length);
+  const mine = pool.filter((s) => s.frameId === sender.frameId);
+  const pick = mine.length ? master(mine) || mine[0] : master(pool) || pool[0];
+  return (pick || {}).url || "";
 }
 
 // The same for a player that plays from a blob: (asked by the button over it or the right-click
@@ -1935,7 +1941,10 @@ function parseHls(text, base) {
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
     const value = l.slice(l.indexOf(":") + 1);
-    if (l.startsWith("#EXT-X-STREAM-INF:")) {
+    if (l.startsWith("#EXT-X-I-FRAMES-ONLY")) {
+      // A trick-play playlist (the player's hover preview): frames only, never the video.
+      info.frames = true;
+    } else if (l.startsWith("#EXT-X-STREAM-INF:")) {
       const h = Number((/x(\d+)$/.exec(hlsAttrs(value).RESOLUTION || "") || [])[1]);
       if (h) info.heights.push(h);
       const uri = lines.slice(i + 1).find((x) => x && !x.startsWith("#"));
@@ -2285,6 +2294,7 @@ function playedCandidates(tab, frameId) {
       live,
       tracks: null,
       height: info && info.heights.length ? Math.max(...info.heights) : 0,
+      master: Boolean(info && info.children.length),
       drm: Boolean(info && info.drm),
     });
   }
@@ -2399,7 +2409,16 @@ function playedChoice(cands, v) {
     const pool = streams.length ? streams : list;
     if (pool.length === 1) return pool[0];
     const tall = pool.filter((c) => c.height && c.height === v.height);
-    return tall.length === 1 ? tall[0] : null;
+    if (tall.length === 1) return tall[0];
+    // One stream load: a master playlist and its variants or sound playlists the probe couldn't
+    // join (refused or unread) are one video's, the master (loaded first) standing for them.
+    if (streams.length > 1) {
+      const at = streams.map((c) => c.at).filter((t) => t > 0);
+      if (at.length === streams.length && Math.max(...at) - Math.min(...at) <= 1500) {
+        return [...streams].sort((a, b) => a.at - b.at || Number(b.master) - Number(a.master))[0];
+      }
+    }
+    return null;
   };
   const ok = newestLoads(cands.filter(kindFits), v);
   const sure = ok.filter((c) => lengthFits(c) === "yes");

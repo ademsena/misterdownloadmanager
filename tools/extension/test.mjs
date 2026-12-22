@@ -8526,6 +8526,52 @@ const until = async (what, ms, check) => {
   offset = 0;
   ok("Chrome 109: a native port keeps the worker up while a download is handed over, and only then");
 }
+{
+  // A trick-play (I-frames only) playlist is a player\'s hover preview, never the video; a master
+  // playlist stands for its variants and sound playlists, also when several loaded at once.
+  served = {
+    "https://streams.test/preview.m3u8": {
+      body: "#EXTM3U\n#EXT-X-I-FRAMES-ONLY\n#EXT-X-TARGETDURATION:4\n#EXTINF:4.0,\nf0.ts\n#EXT-X-ENDLIST\n",
+    },
+    "https://streams.test/v/master.m3u8": {
+      body: "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720\n720p/index.m3u8\n",
+    },
+    "https://streams.test/v/720p/index.m3u8": {
+      body: "#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:4.0,\na.ts\n#EXT-X-ENDLIST\n",
+    },
+  };
+  const page = "https://watch.test/ep/1";
+  const tabs = { 4: { id: 4, url: page, title: "Episode 1", incognito: false } };
+  const { api, listeners } = fakeApi({
+    firefox: false,
+    tabs,
+    rules: { videoLookup: true },
+    lookup: () => ({ ok: true, lookup: { state: "pending", token: "t1" } }),
+  });
+  load(api, false);
+  listeners.tabUpdated(4, { url: page });
+  await settle();
+  for (const u of [
+    "https://streams.test/preview.m3u8",
+    "https://streams.test/v/master.m3u8",
+    "https://streams.test/v/720p/index.m3u8",
+  ]) {
+    listeners.responseStarted(res(u, "xmlhttprequest", H("application/vnd.apple.mpegurl"), { tabId: 4 }));
+  }
+  await settle();
+  await popupAsk(listeners, { type: "media", tab: 4 });
+  const message = (m, frameId = 0) =>
+    new Promise((r) => listeners.message(m, { id: "ours", url: page, frameId, tab: tabs[4] }, (x) => r(JSON.parse(JSON.stringify(x)))));
+  const looked = await message({ type: "video-lookup", url: page, title: "Episode 1" });
+  assert.deepEqual(looked, {
+    lookup: { state: "pending", token: "t1" },
+    show: "https://streams.test/v/master.m3u8",
+  });
+  const played = await message({ type: "video-played", duration: 4, height: 720 });
+  assert.equal(played.played.url, "https://streams.test/v/master.m3u8");
+  assert.equal(played.played.stream, true);
+  ok("video button: a trick-play preview is skipped and the master playlist preferred");
+}
 assert.deepEqual(complaints, [], "nothing written to the console as an error or warning");
 
 console.log(`extension: ${passed} checks passed`);
