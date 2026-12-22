@@ -689,63 +689,6 @@ fn subtitle_streams(ffprobe: &Path, file: &Path) -> usize {
         .unwrap_or(0)
 }
 
-/// A language code as MP4's and MKV's track metadata keep it: three-letter ISO 639-2 when
-/// given an ISO 639-1 two-letter code (ffmpeg drops a two-letter code from an MP4's subtitle
-/// track, leaving the track "und"), else as written.
-fn track_language(code: &str) -> String {
-    let c = code.trim().to_ascii_lowercase();
-    if c.len() == 3 {
-        return c;
-    }
-    let three = match c.as_str() {
-        "ar" => "ara",
-        "bn" => "ben",
-        "bs" => "bos",
-        "bg" => "bul",
-        "zh" => "zho",
-        "hr" => "hrv",
-        "cs" => "ces",
-        "da" => "dan",
-        "nl" => "nld",
-        "en" => "eng",
-        "et" => "est",
-        "fa" => "fas",
-        "fi" => "fin",
-        "fr" => "fra",
-        "de" => "deu",
-        "el" => "ell",
-        "he" => "heb",
-        "hi" => "hin",
-        "hu" => "hun",
-        "id" => "ind",
-        "it" => "ita",
-        "ja" => "jpn",
-        "ko" => "kor",
-        "lv" => "lav",
-        "lt" => "lit",
-        "ms" => "msa",
-        "no" => "nor",
-        "pl" => "pol",
-        "pt" => "por",
-        "ro" => "ron",
-        "ru" => "rus",
-        "sr" => "srp",
-        "sk" => "slk",
-        "sl" => "slv",
-        "es" => "spa",
-        "sv" => "swe",
-        "ta" => "tam",
-        "te" => "tel",
-        "th" => "tha",
-        "tr" => "tur",
-        "uk" => "ukr",
-        "ur" => "urd",
-        "vi" => "vie",
-        _ => return c,
-    };
-    three.to_owned()
-}
-
 fn mux_sidecars(
     f: &Path,
     sidecars: &[(PathBuf, String, String)],
@@ -802,7 +745,10 @@ fn mux_sidecars(
     for (i, (_, lang, title)) in sidecars.iter().enumerate() {
         let stream_idx = existing_subs + i;
         if !lang.is_empty() {
-            let l: String = track_language(lang).chars().take(16).collect();
+            let l: String = crate::language::track_language(lang)
+                .chars()
+                .take(16)
+                .collect();
             cmd.args([
                 &format!("-metadata:s:s:{stream_idx}"),
                 &format!("language={l}"),
@@ -828,12 +774,12 @@ fn mux_sidecars(
     cmd.arg(ff_file(&temp));
     // A copy runs at the disk's speed: a minute, and a second for every 2 MB (as cover::embed).
     let timeout = Duration::from_secs(60 + in_len / (2 << 20));
-    // A remux can come out a little smaller than what it came from (another muxer's overhead):
-    // an exact "no smaller than before" threw away every subtitle put into an MKV. A fifth off
-    // is a run that went wrong. (`existing_subs` still says where each track's metadata goes.)
-    let floor = in_len - in_len / 5;
+    // ffmpeg can end well on a damaged file it stopped reading early: what it made takes the
+    // video's place only when it holds all of it. Its size alone doesn't say so: the same
+    // streams come out a little smaller when another program wrote the file before.
     let ok = crate::proc::output(cmd, "ffmpeg", timeout).is_ok()
-        && std::fs::metadata(&temp).is_ok_and(|m| m.len() > 0 && m.len() >= floor);
+        && std::fs::metadata(&temp).is_ok_and(|m| m.len() > 0)
+        && holds_all(ffprobe_of(ff).as_deref(), &temp, f);
     if ok && crate::cover::replace(&temp, f).is_ok() {
         for (p, _, _) in sidecars {
             let _ = std::fs::remove_file(p);
@@ -2075,7 +2021,7 @@ fn probed(ffprobe: &Path, file: &Path) -> Option<Probed> {
         "-v",
         "warning",
         "-show_entries",
-        "format=duration:stream=codec_type,duration",
+        "format=duration:stream=codec_type,duration:stream_tags=DURATION",
         "-of",
         "json",
     ])
@@ -2095,12 +2041,45 @@ fn probed(ffprobe: &Path, file: &Path) -> Option<Probed> {
         .into_iter()
         .flatten()
         .filter(|s| matches!(s["codec_type"].as_str(), Some("audio" | "video")))
-        .map(|s| seconds(&s["duration"]))
+        // An MKV or a WebM says it in a tag of the stream's.
+        .map(|s| seconds(&s["duration"]).or_else(|| clock(s["tags"]["DURATION"].as_str()?)))
         .collect();
     Some(Probed {
         plays: seconds(&v["format"]["duration"])?,
         streams,
     })
+}
+
+/// The seconds of an MKV's `DURATION` tag, `00:01:02.345000000`.
+fn clock(tag: &str) -> Option<f64> {
+    let parts: Vec<f64> = tag
+        .trim()
+        .split(':')
+        .map(|p| p.parse().ok().filter(|p: &f64| p.is_finite() && *p >= 0.0))
+        .collect::<Option<_>>()?;
+    match parts.as_slice() {
+        [h, m, s] => Some(h * 3600.0 + m * 60.0 + s),
+        _ => None,
+    }
+}
+
+/// Whether `copy`, made of `original`'s own streams (and more subtitles), holds all of them, so
+/// it may take its place: by ffprobe's durations, each audio and video stream plays as long as
+/// it did, within [`SLACK`]. The whole file's length says less: a subtitle that goes on after
+/// the picture hides a picture cut short. A length ffprobe can't read (or no ffprobe): nine
+/// tenths of the size at least, as [`whole`].
+fn holds_all(ffprobe: Option<&Path>, copy: &Path, original: &Path) -> bool {
+    let tracks = |file: &Path| -> Option<Vec<f64>> {
+        let streams = probed(ffprobe?, file)?.streams;
+        streams.into_iter().collect::<Option<Vec<f64>>>()
+    };
+    if let (Some(had), Some(has)) = (tracks(original), tracks(copy))
+        && !had.is_empty()
+    {
+        return has.len() == had.len() && had.iter().zip(&has).all(|(a, b)| *b >= a - SLACK);
+    }
+    let size = |file: &Path| std::fs::metadata(file).map_or(0, |m| m.len());
+    size(copy).saturating_mul(10) >= size(original).saturating_mul(9)
 }
 
 /// The codecs of `file`'s audio and video streams, as ffprobe names them (`h264`, `aac_latm`).
@@ -6351,11 +6330,6 @@ mod tests {
         ] {
             assert!(mux_log.contains(flag), "missing {flag} in:\n{mux_log}");
         }
-        // The three-letter code: a two-letter one is dropped from an MP4's subtitle track.
-        assert_eq!(track_language("tr"), "tur");
-        assert_eq!(track_language("de"), "deu");
-        assert_eq!(track_language("eng"), "eng");
-        assert_eq!(track_language("xx-yy"), "xx-yy");
         assert!(
             progress
                 .lock()
@@ -7624,6 +7598,144 @@ mod tests {
         let frames = String::from_utf8_lossy(&frames.stdout).trim().to_owned();
         println!("frames counted in the index: {frames}");
         assert_eq!(frames, "200");
+    }
+
+    #[test]
+    fn an_mkvs_stream_length_is_read_from_its_tag() {
+        assert_eq!(clock("00:01:02.500000000"), Some(62.5));
+        assert_eq!(clock("01:00:00"), Some(3600.0));
+        assert_eq!(clock("62.5"), None);
+        assert_eq!(clock("00:xx:01"), None);
+    }
+
+    /// Each subtitle track of `file` as ffprobe reads it: its language, and its name (MP4's
+    /// handler, MKV's title).
+    fn subtitle_names(probe: &Path, file: &Path) -> Vec<(String, String)> {
+        let out = std::process::Command::new(probe)
+            .args(["-v", "error", "-select_streams", "s", "-show_entries"])
+            .args(["stream_tags=language,title,handler_name", "-of", "json"])
+            .arg(file)
+            .output()
+            .unwrap();
+        let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+        let text = |t: &serde_json::Value| t.as_str().unwrap_or("-").to_owned();
+        let mp4 = file.extension().is_some_and(|e| e == "mp4");
+        v["streams"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|s| {
+                let t = &s["tags"];
+                let name = if mp4 { &t["handler_name"] } else { &t["title"] };
+                (text(&t["language"]), text(name))
+            })
+            .collect()
+    }
+
+    /// Real ffmpeg (see [`ffmpeg_made`]): subtitles put into an MP4 and an MKV that have a
+    /// subtitle track already. That one keeps its name and language, the new ones carry theirs,
+    /// the picture and the sound stay whole.
+    #[test]
+    #[ignore]
+    fn real_subtitles_put_in_keep_their_names() {
+        let (ffmpeg, probe) = real_ffmpeg();
+        let dir = tempfile::tempdir().unwrap();
+        let d = dir.path();
+        let srt = |name: &str| {
+            let p = d.join(name);
+            std::fs::write(&p, b"1\n00:00:01,000 --> 00:00:02,000\nHi\n").unwrap();
+            p
+        };
+        let first = srt("first.srt");
+        for (ext, codec) in [("mp4", "mov_text"), ("mkv", "srt")] {
+            let video = d.join(format!("Talk.{ext}"));
+            let mut args = PICTURE.to_vec();
+            args.extend(SOUND);
+            args.extend(["-i", first.to_str().unwrap(), "-map", "0", "-map", "1"]);
+            args.extend(["-map", "2", "-c:s", codec]);
+            args.extend(["-metadata:s:s:0", "language=fra"]);
+            args.extend(["-metadata:s:s:0", "title=French"]);
+            args.extend(["-metadata:s:s:0", "handler_name=French"]);
+            ffmpeg_made(&ffmpeg, &args, &video);
+            let before = std::fs::metadata(&video).unwrap().len();
+            let had = probed(&probe, &video).unwrap().streams;
+            let new = [
+                (srt("a.srt"), "pt-BR", "Portuguese (Brazil)"),
+                (srt("b.srt"), "zh-Hans", "Chinese (Simplified)"),
+                (srt("c.srt"), "tr", "Turkish"),
+            ]
+            .map(|(p, code, name)| (p, code.to_owned(), name.to_owned()));
+            let progress = Mutex::new(Progress::default());
+            assert!(
+                mux_sidecars(&video, &new, Some(&ffmpeg), &progress),
+                "{ext}: {:?}",
+                log(&progress)
+            );
+            let names = subtitle_names(&probe, &video);
+            let has = probed(&probe, &video).unwrap().streams;
+            println!(
+                "{ext}: {before} -> {} bytes, streams {had:?} -> {has:?}, subtitles {names:?}",
+                std::fs::metadata(&video).unwrap().len()
+            );
+            // MKV keeps ISO 639-2's bibliographic codes.
+            let codes = match ext {
+                "mp4" => ["fra", "por", "zho", "tur"],
+                _ => ["fre", "por", "chi", "tur"],
+            };
+            let titles = [
+                "French",
+                "Portuguese (Brazil)",
+                "Chinese (Simplified)",
+                "Turkish",
+            ];
+            let wanted: Vec<(String, String)> = codes
+                .iter()
+                .zip(titles)
+                .map(|(c, t)| ((*c).to_owned(), t.to_owned()))
+                .collect();
+            assert_eq!(names, wanted, "{ext}");
+        }
+    }
+
+    /// Real ffmpeg: a copy that lost the end of its picture isn't taken for the whole, though a
+    /// long subtitle makes it play as long as before, and though it lost less than a fifth of
+    /// its bytes; the same streams copied whole are.
+    #[test]
+    #[ignore]
+    fn real_a_copy_cut_short_never_takes_the_videos_place() {
+        let (ffmpeg, probe) = real_ffmpeg();
+        let dir = tempfile::tempdir().unwrap();
+        let d = dir.path();
+        let long = d.join("long.srt");
+        std::fs::write(&long, b"1\n00:00:01,000 --> 00:01:00,000\nHi\n").unwrap();
+        for (ext, codec) in [("mp4", "mov_text"), ("mkv", "srt")] {
+            let video = d.join(format!("Talk.{ext}"));
+            let mut args = PICTURE.to_vec();
+            args.extend(SOUND);
+            ffmpeg_made(&ffmpeg, &args, &video);
+            for (seconds, all) in [("60", true), ("54", false)] {
+                let copy = d.join(format!("copy-{seconds}.{ext}"));
+                let from = ["-t", seconds, "-i", video.to_str().unwrap()];
+                let mut args = from.to_vec();
+                args.extend(["-i", long.to_str().unwrap(), "-map", "0", "-map", "1"]);
+                args.extend(["-c", "copy", "-c:s", codec]);
+                ffmpeg_made(&ffmpeg, &args, &copy);
+                let size = |p: &Path| std::fs::metadata(p).unwrap().len();
+                let made = probed(&probe, &copy).unwrap();
+                println!(
+                    "{ext}, {seconds} s: {} of {} bytes, plays {:.1} s, streams {:?}",
+                    size(&copy),
+                    size(&video),
+                    made.plays,
+                    made.streams
+                );
+                assert_eq!(
+                    holds_all(Some(&probe), &copy, &video),
+                    all,
+                    "{ext} {seconds}"
+                );
+            }
+        }
     }
 
     fn real_ffmpeg() -> (PathBuf, PathBuf) {
