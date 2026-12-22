@@ -3763,6 +3763,9 @@ Released on 2026-12-20: everything below is in version 0.6.1.
 
 These ship in the next version.
 
+- ✅ **A declared video that is gone (404, 410)** (a stale player or a made-up address in the page's
+  metadata) leaves the page's own find standing, so the look-up offers the video yt-dlp found on the
+  page instead of failing
 - ✅ Thousands of finished downloads deleted at once, with their files, no longer freeze or crash
   MDM ([#3368](https://github.com/anefzaoui/misterdownloadmanager/issues/3368))
 - ✅ Translations live in the repository only: Weblate is no longer used, its gettext copies and the
