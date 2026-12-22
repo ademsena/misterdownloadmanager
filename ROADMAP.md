@@ -3763,9 +3763,6 @@ Released on 2026-12-20: everything below is in version 0.6.1.
 
 These ship in the next version.
 
-- ✅ Videos: a player's **trick-play (I-frames only) preview playlist** is never taken for the video, and
-  a master playlist is preferred to its variants and sound playlists when the browser add-on picks the
-  stream the button over a video sends or asks what the tab played
 - ✅ Thousands of finished downloads deleted at once, with their files, no longer freeze or crash
   MDM ([#3368](https://github.com/anefzaoui/misterdownloadmanager/issues/3368))
 - ✅ Translations live in the repository only: Weblate is no longer used, its gettext copies and the
@@ -3821,6 +3818,9 @@ These ship in the next version.
   Resume, instead of "yt-dlp said it saved the file, but it isn't there" at 99.9 % every time;
   an ffmpeg picked in Helpers under another name than `ffmpeg` is used
   ([#3540](https://github.com/anefzaoui/misterdownloadmanager/issues/3540))
+- ✅ Videos: a player's **trick-play (I-frames only) preview playlist** is never taken for the video, and
+  a master playlist stands for its own variants and sound playlists when the browser add-on picks the
+  stream the button over a video sends or asks what the tab played (two players on a page stay two)
 - ✅ Windows: browser integration is set up on PCs where Windows' registry tools are turned off
   (an organization's or a school's policy, some tuned copies of Windows) or stopped by security
   software: setup, **Set it up** and the repair at each start no longer go through them
