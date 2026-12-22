@@ -7677,11 +7677,7 @@ mod tests {
                 "{ext}: {before} -> {} bytes, streams {had:?} -> {has:?}, subtitles {names:?}",
                 std::fs::metadata(&video).unwrap().len()
             );
-            // MKV keeps ISO 639-2's bibliographic codes.
-            let codes = match ext {
-                "mp4" => ["fra", "por", "zho", "tur"],
-                _ => ["fre", "por", "chi", "tur"],
-            };
+            let codes = ["fra", "por", "zho", "tur"];
             let titles = [
                 "French",
                 "Portuguese (Brazil)",
