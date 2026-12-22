@@ -689,9 +689,66 @@ fn subtitle_streams(ffprobe: &Path, file: &Path) -> usize {
         .unwrap_or(0)
 }
 
+/// A language code as MP4's and MKV's track metadata keep it: three-letter ISO 639-2 when
+/// given an ISO 639-1 two-letter code (ffmpeg drops a two-letter code from an MP4's subtitle
+/// track, leaving the track "und"), else as written.
+fn track_language(code: &str) -> String {
+    let c = code.trim().to_ascii_lowercase();
+    if c.len() == 3 {
+        return c;
+    }
+    let three = match c.as_str() {
+        "ar" => "ara",
+        "bn" => "ben",
+        "bs" => "bos",
+        "bg" => "bul",
+        "zh" => "zho",
+        "hr" => "hrv",
+        "cs" => "ces",
+        "da" => "dan",
+        "nl" => "nld",
+        "en" => "eng",
+        "et" => "est",
+        "fa" => "fas",
+        "fi" => "fin",
+        "fr" => "fra",
+        "de" => "deu",
+        "el" => "ell",
+        "he" => "heb",
+        "hi" => "hin",
+        "hu" => "hun",
+        "id" => "ind",
+        "it" => "ita",
+        "ja" => "jpn",
+        "ko" => "kor",
+        "lv" => "lav",
+        "lt" => "lit",
+        "ms" => "msa",
+        "no" => "nor",
+        "pl" => "pol",
+        "pt" => "por",
+        "ro" => "ron",
+        "ru" => "rus",
+        "sr" => "srp",
+        "sk" => "slk",
+        "sl" => "slv",
+        "es" => "spa",
+        "sv" => "swe",
+        "ta" => "tam",
+        "te" => "tel",
+        "th" => "tha",
+        "tr" => "tur",
+        "uk" => "ukr",
+        "ur" => "urd",
+        "vi" => "vie",
+        _ => return c,
+    };
+    three.to_owned()
+}
+
 fn mux_sidecars(
     f: &Path,
-    sidecars: &[(PathBuf, String)],
+    sidecars: &[(PathBuf, String, String)],
     ffmpeg: Option<&Path>,
     progress: &Mutex<Progress>,
 ) -> bool {
@@ -734,7 +791,7 @@ fn mux_sidecars(
     let mut cmd = crate::proc::program(ff);
     cmd.args(["-nostdin", "-y", "-v", "error", "-i"])
         .arg(ff_file(f));
-    for (p, _) in sidecars {
+    for (p, _, _) in sidecars {
         cmd.arg("-i").arg(ff_file(p));
     }
     cmd.args(["-map", "0"]);
@@ -742,23 +799,43 @@ fn mux_sidecars(
         cmd.args(["-map", &format!("{}", i + 1)]);
     }
     cmd.args(["-c", "copy", "-c:s", codec]);
-    for (i, (_, lang)) in sidecars.iter().enumerate() {
+    for (i, (_, lang, title)) in sidecars.iter().enumerate() {
+        let stream_idx = existing_subs + i;
         if !lang.is_empty() {
-            let l: String = lang.chars().take(16).collect();
-            let stream_idx = existing_subs + i;
+            let l: String = track_language(lang).chars().take(16).collect();
             cmd.args([
                 &format!("-metadata:s:s:{stream_idx}"),
                 &format!("language={l}"),
             ]);
         }
+        // The track's name, so a player (its Subtitle menu) names each one instead of
+        // showing every stream by its codec (`mov_text`): MP4 keeps it as handler_name, MKV
+        // as title.
+        if !title.is_empty() {
+            let t: String = title.chars().take(120).collect();
+            cmd.args([
+                &format!("-metadata:s:s:{stream_idx}"),
+                &format!("title={t}"),
+            ]);
+            if matches!(vext.as_str(), "mp4" | "m4v" | "mov") {
+                cmd.args([
+                    &format!("-metadata:s:s:{stream_idx}"),
+                    &format!("handler_name={t}"),
+                ]);
+            }
+        }
     }
     cmd.arg(ff_file(&temp));
     // A copy runs at the disk's speed: a minute, and a second for every 2 MB (as cover::embed).
     let timeout = Duration::from_secs(60 + in_len / (2 << 20));
+    // A remux can come out a little smaller than what it came from (another muxer's overhead):
+    // an exact "no smaller than before" threw away every subtitle put into an MKV. A fifth off
+    // is a run that went wrong. (`existing_subs` still says where each track's metadata goes.)
+    let floor = in_len - in_len / 5;
     let ok = crate::proc::output(cmd, "ffmpeg", timeout).is_ok()
-        && std::fs::metadata(&temp).is_ok_and(|m| m.len() > 0 && m.len() >= in_len);
+        && std::fs::metadata(&temp).is_ok_and(|m| m.len() > 0 && m.len() >= floor);
     if ok && crate::cover::replace(&temp, f).is_ok() {
-        for (p, _) in sidecars {
+        for (p, _, _) in sidecars {
             let _ = std::fs::remove_file(p);
         }
         note(progress, "Embedded subtitles into the video".into());
@@ -788,7 +865,7 @@ fn finish_external_subs(
         .map(|s| s.to_string_lossy().into_owned())
         .unwrap_or_else(|| "video".into());
 
-    let mut sidecars: Vec<(PathBuf, String)> = Vec::new();
+    let mut sidecars: Vec<(PathBuf, String, String)> = Vec::new();
     for (idx, sub) in selected {
         let Some(bytes) = by.engine.handle.block_on(fetch_external_sub_bytes(
             sub,
@@ -805,10 +882,10 @@ fn finish_external_subs(
             continue;
         }
         let final_path = convert_sub_to_srt(&raw_path, dir, &stem, &tag, idx, ffmpeg);
-        sidecars.push((
-            final_path,
-            sub.lang.as_deref().map(str::trim).unwrap_or("").to_owned(),
-        ));
+        let name = sub.name.as_deref().map(str::trim).filter(|s| !s.is_empty());
+        let code = sub.lang.as_deref().map(str::trim).filter(|s| !s.is_empty());
+        let title = name.or(code).unwrap_or(&tag).to_owned();
+        sidecars.push((final_path, code.unwrap_or("").to_owned(), title));
     }
 
     if sidecars.is_empty() {
@@ -6248,7 +6325,7 @@ mod tests {
         let progress = Mutex::new(Progress::default());
         assert!(mux_sidecars(
             &video,
-            &[(converted.clone(), "tr".into())],
+            &[(converted.clone(), "tr".into(), "Turkish".into())],
             Some(&ffmpeg),
             &progress
         ));
@@ -6264,9 +6341,21 @@ mod tests {
         );
         assert_eq!(std::fs::read(&theirs).unwrap(), b"THEIRS");
         let mux_log = std::fs::read_to_string(&log).unwrap();
-        for flag in ["-map", "mov_text", "-metadata:s:s:2", "language=tr"] {
+        for flag in [
+            "-map",
+            "mov_text",
+            "-metadata:s:s:2",
+            "language=tur",
+            "title=Turkish",
+            "handler_name=Turkish",
+        ] {
             assert!(mux_log.contains(flag), "missing {flag} in:\n{mux_log}");
         }
+        // The three-letter code: a two-letter one is dropped from an MP4's subtitle track.
+        assert_eq!(track_language("tr"), "tur");
+        assert_eq!(track_language("de"), "deu");
+        assert_eq!(track_language("eng"), "eng");
+        assert_eq!(track_language("xx-yy"), "xx-yy");
         assert!(
             progress
                 .lock()
@@ -6285,7 +6374,7 @@ mod tests {
         std::fs::write(&extra_sub, b"1\n00:00:01,000 --> 00:00:02,000\nHi\n").unwrap();
         assert!(!mux_sidecars(
             &big_video,
-            &[(extra_sub.clone(), "en".into())],
+            &[(extra_sub.clone(), "en".into(), "English".into())],
             Some(&ffmpeg),
             &progress
         ));
